@@ -16,6 +16,7 @@
     "test": "vitest run",
     "sync": "node src/cli.ts sync",
     "sources": "node src/cli.ts sources",
+    "list": "node src/cli.ts list",
     "catch-up": "node src/cli.ts catch-up",
     "schedule": "node src/cli.ts schedule"
   },

@@ -5,6 +5,7 @@ import { ConfigError, loadConfig } from "./config/load.ts";
 import { openDb } from "./db/index.ts";
 import { localDate } from "./events/time.ts";
 import { PoliteFetcher } from "./fetch/polite.ts";
+import { Geocoder, resolveHome } from "./geo/geocode.ts";
 import { resolvePaths } from "./paths.ts";
 import {
   installScript,
@@ -13,6 +14,8 @@ import {
   statusScript,
   TASK_NAME,
 } from "./schedule/windows.ts";
+import { type RankedEvent, rankUpcoming } from "./scoring/rank.ts";
+import { enrichUpcoming } from "./sync/enrich.ts";
 import { isSyncDue, lastGoodRunAt, sourceHealth } from "./sync/health.ts";
 import { acquireLock, LockHeldError } from "./sync/lock.ts";
 import { runSync, type SourceReport, type Trigger } from "./sync/run.ts";
@@ -21,6 +24,8 @@ const USAGE = `Usage:
   outings sync [--trigger manual|scheduled|catch-up]   fetch every source now
   outings catch-up [--trigger ...]                     sync only if the last good run is old
   outings sources                                      health of each source
+  outings list [--kid NAME] [--age-months N] [--days 14] [--all]
+                                                       ranked events for a kid
   outings schedule install [--time HH:MM] | remove | status`;
 
 const paths = resolvePaths();
@@ -81,6 +86,11 @@ async function sync(trigger: Trigger): Promise<number> {
       trigger,
       onSourceDone: printReportRow,
     });
+    const extra = await enrichUpcoming(db, config.settings, fetcher);
+    log(
+      `Duplicates grouped: ${extra.grouped}. Places located: ${extra.located}, unknown: ${extra.unknown} (${extra.lookups} new lookups).`,
+    );
+    if (extra.geocodeError) log(`  Geocoding stopped early: ${extra.geocodeError}`);
     log(`Run ${report.runId}: ${report.status}. Database: ${paths.dbFile}`);
     return report.status === "failed" ? 1 : 0;
   } finally {
@@ -140,6 +150,80 @@ function sources(): number {
   }
 }
 
+function describe(r: RankedEvent, timeZone: string): string {
+  const e = r.event;
+  const when = e.starts_at.includes("T")
+    ? new Intl.DateTimeFormat("en-US", {
+        weekday: "short",
+        month: "short",
+        day: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+        timeZone,
+      }).format(new Date(e.starts_at))
+    : `${r.date} (all day)`;
+  const drive = r.driveMinutes === null ? "drive ?" : `${r.driveMinutes} min`;
+  const tags = [
+    r.worthTheDrive ? "WORTH THE DRIVE" : "",
+    r.regular ? "regular" : "",
+    r.napConflict ? "nap clash" : "",
+    e.cost_text ? e.cost_text.slice(0, 30) : "",
+    e.age_text ? `ages: ${e.age_text.slice(0, 30)}` : "",
+  ].filter(Boolean);
+  return `${pad(String(r.score), 4)}/${pad(String(r.required), 5)}${pad(when, 24)}${pad(drive, 9)}${e.title.slice(0, 70)}
+${" ".repeat(42)}${e.venue_name ?? e.town ?? e.source_name}${tags.length ? `  [${tags.join(", ")}]` : ""}`;
+}
+
+async function list(args: string[]): Promise<number> {
+  const config = loadConfig(paths.configDir);
+  const { settings } = config;
+  const kidName = flag(args, "--kid");
+  const kid = kidName
+    ? (settings.kids.find((k) => k.name.toLowerCase() === kidName.toLowerCase()) ?? null)
+    : (settings.kids[0] ?? null);
+  if (kidName && !kid) throw new ConfigError(`No kid named "${kidName}" in settings.yaml.`);
+  const ageText = flag(args, "--age-months");
+  const ageMonths = ageText === undefined ? null : Number(ageText);
+  if (ageMonths !== null && !(Number.isInteger(ageMonths) && ageMonths >= 0 && ageMonths < 300)) {
+    throw new ConfigError(`--age-months must be a whole number like 36, not "${ageText}"`);
+  }
+  const days = Number(flag(args, "--days") ?? 14);
+  if (!(Number.isInteger(days) && days > 0 && days <= 120)) {
+    throw new ConfigError("--days must be a whole number from 1 to 120");
+  }
+  const db = openDb(paths.dbFile);
+  try {
+    const fetcher = new PoliteFetcher({
+      cacheDir: paths.cacheDir,
+      minIntervalMs: settings.request_interval_ms,
+    });
+    const home = await resolveHome(new Geocoder(db, fetcher, settings), settings);
+    const today = localDate(new Date(), settings.timezone);
+    const ranked = rankUpcoming(db, settings, { today, days, kid, ageMonths, home });
+    const who = kid
+      ? `${kid.name}${kid.birthdate ? "" : " (no birthdate set)"}`
+      : "no kid configured";
+    console.log(
+      `Next ${days} days for ${ageMonths !== null ? `a ${ageMonths} month old` : who}, from ${settings.home.label}${home ? "" : " (home not located, drive times unknown)"}`,
+    );
+    if (!kid?.birthdate && ageMonths === null) {
+      console.log(
+        "Ages can't be matched. Add a kid with a birthdate to settings.yaml, or pass --age-months.",
+      );
+    }
+    console.log(`${pad("SCORE/NEED", 10)}${pad("WHEN", 24)}${pad("DRIVE", 9)}EVENT`);
+    const shown = args.includes("--all") ? ranked : ranked.filter((r) => r.recommended);
+    for (const r of shown) console.log(describe(r, settings.timezone));
+    console.log(
+      `
+${shown.length} shown of ${ranked.length} upcoming${args.includes("--all") ? "" : " (use --all to see everything)"}.`,
+    );
+    return 0;
+  } finally {
+    db.close();
+  }
+}
+
 function schedule(args: string[]): number {
   const sub = args[0];
   if (sub === "install") {
@@ -189,6 +273,8 @@ async function main(argv: string[]): Promise<number> {
       return catchUp(readTrigger(rest, "catch-up"));
     case "sources":
       return sources();
+    case "list":
+      return list(rest);
     case "schedule":
       return schedule(rest);
     default:

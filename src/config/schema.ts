@@ -52,6 +52,20 @@ export const sourcesFileSchema = z
     });
   });
 
+const hhmm = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "use 24 hour time like 13:00");
+
+export const kidSchema = z
+  .object({
+    name: z.string().min(1),
+    /** YYYY-MM-DD. Null until the family fills it in; age matching then needs --age-months. */
+    birthdate: z.iso.date("use a date like 2022-05-17").nullable().default(null),
+    /** Usual nap, local time. Events whose trip overlaps it are flagged. */
+    nap: z.object({ start: hhmm, end: hhmm }).strict().nullable().default(null),
+  })
+  .strict();
+
+export type Kid = z.infer<typeof kidSchema>;
+
 export const settingsSchema = z
   .object({
     /** How far ahead to collect events, in months after the current one. */
@@ -61,12 +75,37 @@ export const settingsSchema = z
     /** Sync again on start or logon when the last good run is older than this. */
     catch_up_hours: z.number().positive().default(20),
     /** Daily scheduled run time, 24 hour HH:MM. Afternoon, since many home PCs are off in the morning. */
-    schedule_time: z
-      .string()
-      .regex(/^([01]\d|2[0-3]):[0-5]\d$/, "use 24 hour time like 13:00")
-      .default("13:00"),
+    schedule_time: hhmm.default("13:00"),
     /** Minimum gap between two requests to the same host. */
     request_interval_ms: z.number().int().min(250).default(1000),
+    /** Where drives start. With lat/lng null, the label is geocoded (a town is fine). */
+    home: z
+      .object({
+        label: z.string().min(1),
+        lat: z.number().min(-90).max(90).nullable().default(null),
+        lng: z.number().min(-180).max(180).nullable().default(null),
+      })
+      .strict()
+      .prefault({ label: "Hyde Park, NY" }),
+    kids: z.array(kidSchema).default([]),
+    drive: z
+      .object({
+        /** Events farther than this are left out. */
+        max_minutes: z.number().int().min(5).max(240).default(60),
+        /** Roads are longer than a straight line; 1.3 suits the Hudson Valley. */
+        road_factor: z.number().min(1).max(3).default(1.3),
+        /** Average driving speed for the estimate, door to door. */
+        average_mph: z.number().min(10).max(80).default(40),
+      })
+      .strict()
+      .prefault({}),
+    geocoding: z
+      .object({
+        /** Look venues up with OpenStreetMap Nominatim (free, no key). Off means no distances. */
+        enabled: z.boolean().default(true),
+      })
+      .strict()
+      .prefault({}),
   })
   .strict();
 
