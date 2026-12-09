@@ -1,0 +1,22 @@
+node_modules/
+coverage/
+
+# User data never lives in the repo, but guard against stray copies.
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+sync.lock
+
+# Personal config (the examples in config/ are committed).
+config/sources.yaml
+config/settings.yaml
+.env
+.env.*
+
+# HTTP cache and logs.
+http-cache/
+.cache/
+logs/
+*.log
