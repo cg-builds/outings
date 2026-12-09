@@ -86,13 +86,13 @@ is explained in [config/settings.example.yaml](config/settings.example.yaml).
 Sources live in `%APPDATA%\Outings\sources.yaml`. Outings prefers generic readers, so most places
 need no code:
 
-| Adapter      | Reads                                                                    |
-| ------------ | ------------------------------------------------------------------------ |
-| `ics`        | any iCal feed (most library and town calendars offer one)                |
-| `tec-rest`   | any WordPress site running The Events Calendar                           |
-| `dutchess`   | the Destination Dutchess tourism calendar                                |
-| `llm-page`   | an events page with no feed, read by a local model (see below)           |
-| `newsletter` | event newsletters in a Gmail label, read over IMAP with an app password  |
+| Adapter      | Reads                                                                   |
+| ------------ | ----------------------------------------------------------------------- |
+| `ics`        | any iCal feed (most library and town calendars offer one)               |
+| `tec-rest`   | any WordPress site running The Events Calendar                          |
+| `dutchess`   | the Destination Dutchess tourism calendar                               |
+| `llm-page`   | an events page with no feed, read by a local model (see below)          |
+| `newsletter` | event newsletters in a Gmail label, read over IMAP with an app password |
 
 It is a polite guest: a named user agent, at most one request per second per site, robots.txt
 respected, and responses cached so unchanged pages aren't downloaded again. One source failing
@@ -147,19 +147,19 @@ daily time catches up when it wakes or at the next logon.
 
 ## Commands
 
-| Command                                  | What it does                                            |
-| ---------------------------------------- | ------------------------------------------------------- |
-| `npm run serve`                          | the board at http://localhost:4517                      |
-| `npm run sync`                           | fetch every enabled source now                          |
-| `npm run catch-up`                       | sync only if the last good run is over 20 hours old     |
-| `npm run sources`                        | health of each source                                   |
-| `npm run list -- --days 14`              | ranked events in the terminal                           |
-| `npm run plan`                           | this weekend's plan with weather                        |
-| `npm run digest -- --preview`            | write the weekly email to an HTML file to look at       |
-| `npm run export-ics -- --going`          | one calendar file of the outings marked "we're going"   |
-| `npm run pack -- export` / `import FILE` | share or add public calendars                           |
-| `npm run demo`                           | build `demo/index.html`, a read-only snapshot           |
-| `npm run check`                          | typecheck, lint and tests                               |
+| Command                                  | What it does                                          |
+| ---------------------------------------- | ----------------------------------------------------- |
+| `npm run serve`                          | the board at http://localhost:4517                    |
+| `npm run sync`                           | fetch every enabled source now                        |
+| `npm run catch-up`                       | sync only if the last good run is over 20 hours old   |
+| `npm run sources`                        | health of each source                                 |
+| `npm run list -- --days 14`              | ranked events in the terminal                         |
+| `npm run plan`                           | this weekend's plan with weather                      |
+| `npm run digest -- --preview`            | write the weekly email to an HTML file to look at     |
+| `npm run export-ics -- --going`          | one calendar file of the outings marked "we're going" |
+| `npm run pack -- export` / `import FILE` | share or add public calendars                         |
+| `npm run demo`                           | build `demo/index.html`, a read-only snapshot         |
+| `npm run check`                          | typecheck, lint and tests                             |
 
 ## Privacy
 
