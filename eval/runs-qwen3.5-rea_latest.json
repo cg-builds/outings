@@ -1,0 +1,2140 @@
+[
+ {
+  "id": "page-67",
+  "model": "qwen3.5-rea:latest",
+  "ms": 10925,
+  "error": null,
+  "events": [
+   {
+    "title": "Heartwood Holiday Market",
+    "date": "2026-12-12",
+    "start_time": "14:00",
+    "end_time": "17:00",
+    "venue_name": "The Heartwood at Vassar",
+    "address": "165 College Avenue",
+    "town": "Poughkeepsie",
+    "cost_text": "Free admission!",
+    "age_text": "all ages",
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "page-100",
+  "model": "qwen3.5-rea:latest",
+  "ms": 3422,
+  "error": null,
+  "events": [
+   {
+    "title": "Gingerbread Person Decorating Workshop",
+    "date": "2026-12-18",
+    "start_time": "10:30",
+    "end_time": "11:30",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Members $8; Non-members $10 with museum admission",
+    "age_text": null,
+    "registration": "required"
+   },
+   {
+    "title": "Gingerbread Person Decorating Workshop",
+    "date": "2026-12-18",
+    "start_time": "13:00",
+    "end_time": "14:00",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Members $8; Non-members $10 with museum admission",
+    "age_text": null,
+    "registration": "required"
+   },
+   {
+    "title": "Gingerbread Person Decorating Workshop",
+    "date": "2026-12-22",
+    "start_time": "13:00",
+    "end_time": "14:00",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Members $8; Non-members $10 with museum admission",
+    "age_text": null,
+    "registration": "required"
+   },
+   {
+    "title": "Gingerbread Person Decorating Workshop",
+    "date": "2026-12-23",
+    "start_time": "10:30",
+    "end_time": "11:30",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Members $8; Non-members $10 with museum admission",
+    "age_text": null,
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "page-103",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1042,
+  "error": null,
+  "events": [
+   {
+    "title": "Snow Globe Workshop",
+    "date": "2026-12-26",
+    "start_time": "10:30",
+    "end_time": "11:30",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Members $3; non-members $5 with museum admission",
+    "age_text": "ages 5 and up",
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "page-75",
+  "model": "qwen3.5-rea:latest",
+  "ms": 2067,
+  "error": null,
+  "events": [
+   {
+    "title": "Nut/Cracked",
+    "date": "2026-12-13",
+    "start_time": "16:00",
+    "end_time": null,
+    "venue_name": "Black Box Theater",
+    "address": "120 Broadway",
+    "town": "Tivoli",
+    "cost_text": "$45 General Admission | $30 Student Admission",
+    "age_text": null,
+    "registration": null
+   },
+   {
+    "title": "Nut/Cracked",
+    "date": "2026-12-14",
+    "start_time": "18:30",
+    "end_time": null,
+    "venue_name": "Black Box Theater",
+    "address": "120 Broadway",
+    "town": "Tivoli",
+    "cost_text": "$45 General Admission | $30 Student Admission",
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "page-78",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1289,
+  "error": null,
+  "events": [
+   {
+    "title": "Museum Melodies",
+    "date": "2026-12-15",
+    "start_time": "10:30",
+    "end_time": "11:15",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Included with museum admission!",
+    "age_text": "ages 0-5 and their caregivers",
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "page-59",
+  "model": "qwen3.5-rea:latest",
+  "ms": 3418,
+  "error": null,
+  "events": [
+   {
+    "title": "Holiday Book Fair",
+    "date": "2026-12-12",
+    "start_time": "13:00",
+    "end_time": "16:00",
+    "venue_name": "FDR Library and Museum",
+    "address": "4079 Albany Post Road, Hyde Park, NY 12538",
+    "town": "Hyde Park",
+    "cost_text": "Free!",
+    "age_text": "children",
+    "registration": "none"
+   },
+   {
+    "title": "Open House",
+    "date": "2026-12-12",
+    "start_time": "09:00",
+    "end_time": "17:00",
+    "venue_name": "FDR Library and Museum",
+    "address": "4079 Albany Post Road, Hyde Park, NY 12538",
+    "town": "Hyde Park",
+    "cost_text": "Free!",
+    "age_text": "all ages",
+    "registration": "none"
+   },
+   {
+    "title": "Holiday Cards for Sailors",
+    "date": "2026-12-12",
+    "start_time": "12:00",
+    "end_time": "17:00",
+    "venue_name": "FDR Library and Museum",
+    "address": "4079 Albany Post Road, Hyde Park, NY 12538",
+    "town": "Hyde Park",
+    "cost_text": "Free!",
+    "age_text": "children",
+    "registration": "none"
+   },
+   {
+    "title": "Free Photo Time with Santa",
+    "date": "2026-12-12",
+    "start_time": "13:00",
+    "end_time": "15:00",
+    "venue_name": "FDR Library and Museum",
+    "address": "4079 Albany Post Road, Hyde Park, NY 12538",
+    "town": "Hyde Park",
+    "cost_text": "Free!",
+    "age_text": "all ages",
+    "registration": "none"
+   }
+  ]
+ },
+ {
+  "id": "page-82",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1008,
+  "error": null,
+  "events": [
+   {
+    "title": "Gingerbread Person Decorating Workshop",
+    "date": "2026-12-18",
+    "start_time": "10:30",
+    "end_time": "11:30",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Members $8; Non-members $10 with museum admission",
+    "age_text": null,
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "page-68",
+  "model": "qwen3.5-rea:latest",
+  "ms": 56840,
+  "error": "Unterminated string in JSON at position 20242 (line 728 column 61)",
+  "events": []
+ },
+ {
+  "id": "page-66",
+  "model": "qwen3.5-rea:latest",
+  "ms": 3080,
+  "error": null,
+  "events": [
+   {
+    "title": "The Nutcracker",
+    "date": "2026-12-12",
+    "start_time": "14:00",
+    "end_time": "15:30",
+    "venue_name": "Bardavon 1869 Opera House",
+    "address": "35 Market Street",
+    "town": "Poughkeepsie",
+    "cost_text": null,
+    "age_text": null,
+    "registration": null
+   },
+   {
+    "title": "The Nutcracker",
+    "date": "2026-12-12",
+    "start_time": "19:30",
+    "end_time": "21:30",
+    "venue_name": "Bardavon 1869 Opera House",
+    "address": "35 Market Street",
+    "town": "Poughkeepsie",
+    "cost_text": null,
+    "age_text": null,
+    "registration": null
+   },
+   {
+    "title": "The Nutcracker",
+    "date": "2026-12-13",
+    "start_time": "15:00",
+    "end_time": "17:00",
+    "venue_name": "Bardavon 1869 Opera House",
+    "address": "35 Market Street",
+    "town": "Poughkeepsie",
+    "cost_text": null,
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "page-76",
+  "model": "qwen3.5-rea:latest",
+  "ms": 2038,
+  "error": null,
+  "events": [
+   {
+    "title": "Nut/Cracked",
+    "date": "2026-12-13",
+    "start_time": "16:00",
+    "end_time": null,
+    "venue_name": "Black Box Theater",
+    "address": "120 Broadway",
+    "town": "Tivoli",
+    "cost_text": "$45 General Admission | $30 Student Admission",
+    "age_text": null,
+    "registration": null
+   },
+   {
+    "title": "Nut/Cracked",
+    "date": "2026-12-14",
+    "start_time": "18:30",
+    "end_time": null,
+    "venue_name": "Black Box Theater",
+    "address": "120 Broadway",
+    "town": "Tivoli",
+    "cost_text": "$45 General Admission | $30 Student Admission",
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "page-106",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1410,
+  "error": null,
+  "events": [
+   {
+    "title": "LEGO Robotics",
+    "date": "2026-12-28",
+    "start_time": "11:00",
+    "end_time": "12:00",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Free for MHDM members! $5 per child for non-members (plus museum admission)",
+    "age_text": "Program lessons are designed for children ages 5–7 and 8–12",
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "page-102",
+  "model": "qwen3.5-rea:latest",
+  "ms": 3622,
+  "error": null,
+  "events": [
+   {
+    "title": "Tilt",
+    "date": "2026-12-23",
+    "start_time": "13:00",
+    "end_time": "15:00",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Free for MHDM members! $5 plus museum admission for non-members.",
+    "age_text": "Children must be 4 or older to be admitted and must be accompanied by an adult.",
+    "registration": null
+   },
+   {
+    "title": "Tilt",
+    "date": "2026-12-23",
+    "start_time": "14:00",
+    "end_time": "16:00",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Free for MHDM members! $5 plus museum admission for non-members.",
+    "age_text": "Children must be 4 or older to be admitted and must be accompanied by an adult.",
+    "registration": null
+   },
+   {
+    "title": "Tilt",
+    "date": "2026-12-23",
+    "start_time": "15:00",
+    "end_time": "17:00",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Free for MHDM members! $5 plus museum admission for non-members.",
+    "age_text": "Children must be 4 or older to be admitted and must be accompanied by an adult.",
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "page-57",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1477,
+  "error": null,
+  "events": [
+   {
+    "title": "Evening Hours at the Mansion",
+    "date": "2026-12-11",
+    "start_time": "18:00",
+    "end_time": "20:00",
+    "venue_name": "Staatsburgh State Historic Site",
+    "address": "75 Mills Mansion Dr. #1, Staatsburg, NY 12580",
+    "town": "Staatsburg",
+    "cost_text": "$12 Adults; $10 seniors/students; $2 children ages 3 to 12.",
+    "age_text": null,
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "page-63",
+  "model": "qwen3.5-rea:latest",
+  "ms": 946,
+  "error": null,
+  "events": [
+   {
+    "title": "American Girls of Clermont",
+    "date": "2026-12-12",
+    "start_time": "11:00",
+    "end_time": "12:30",
+    "venue_name": "Clermont State Historic Site",
+    "address": "1 Clermont Ave.",
+    "town": "Germantown",
+    "cost_text": "Free!",
+    "age_text": "Kids and their grownups",
+    "registration": "none"
+   }
+  ]
+ },
+ {
+  "id": "page-93",
+  "model": "qwen3.5-rea:latest",
+  "ms": 2211,
+  "error": null,
+  "events": [
+   {
+    "title": "Winter Paw-ty with Clifford the Big Red Dog",
+    "date": "2026-12-19",
+    "start_time": "10:00",
+    "end_time": "15:00",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Included with museum admission!",
+    "age_text": null,
+    "registration": null
+   },
+   {
+    "title": "Winter Paw-ty with Clifford the Big Red Dog",
+    "date": "2026-12-20",
+    "start_time": "11:00",
+    "end_time": "15:00",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Included with museum admission!",
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "page-81",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1289,
+  "error": null,
+  "events": [
+   {
+    "title": "Hot Cocoa with Santa",
+    "date": "2026-12-17",
+    "start_time": "18:00",
+    "end_time": "20:00",
+    "venue_name": "The Heartwood at Vassar",
+    "address": "165 College Avenue",
+    "town": "Poughkeepsie",
+    "cost_text": "Free!",
+    "age_text": "Kids and parents alike",
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "page-88",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1744,
+  "error": null,
+  "events": [
+   {
+    "title": "Winter Paw-ty with Clifford the Big Red Dog",
+    "date": "2026-12-19",
+    "start_time": "10:00",
+    "end_time": "15:00",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Included with museum admission!",
+    "age_text": null,
+    "registration": null
+   },
+   {
+    "title": "Winter Paw-ty with Clifford the Big Red Dog",
+    "date": "2026-12-20",
+    "start_time": "11:00",
+    "end_time": "15:00",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Included with museum admission!",
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "page-62",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1245,
+  "error": null,
+  "events": [
+   {
+    "title": "Fall Kill Creative Works' Winter Craft Market",
+    "date": "2026-12-12",
+    "start_time": "10:00",
+    "end_time": "16:00",
+    "venue_name": "The Trolley Barn",
+    "address": "489 Main Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Free!",
+    "age_text": "all ages",
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "page-90",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1270,
+  "error": null,
+  "events": [
+   {
+    "title": "Meet the Makers",
+    "date": "2026-12-19",
+    "start_time": "11:00",
+    "end_time": "15:00",
+    "venue_name": "Fishkill Farms Farm Store",
+    "address": "9 Fishkill Farm Road",
+    "town": "Hopewell Junction",
+    "cost_text": "Parking and admission are free; no tickets are required!",
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "page-108",
+  "model": "qwen3.5-rea:latest",
+  "ms": 2561,
+  "error": null,
+  "events": [
+   {
+    "title": "Warming Snowman Workshop",
+    "date": "2026-12-27",
+    "start_time": "11:30",
+    "end_time": "12:30",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Included with museum admission!",
+    "age_text": "For ages 5 and up",
+    "registration": "required"
+   },
+   {
+    "title": "Warming Snowman Workshop",
+    "date": "2026-12-27",
+    "start_time": "14:30",
+    "end_time": "15:30",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Included with museum admission!",
+    "age_text": "For ages 5 and up",
+    "registration": "required"
+   },
+   {
+    "title": "Warming Snowman Workshop",
+    "date": "2026-12-29",
+    "start_time": "14:30",
+    "end_time": "15:30",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Included with museum admission!",
+    "age_text": "For ages 5 and up",
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "page-80",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1004,
+  "error": null,
+  "events": [
+   {
+    "title": "Junior Chefs Cooking Class",
+    "date": "2026-12-17",
+    "start_time": "16:30",
+    "end_time": "18:00",
+    "venue_name": "Apex Kitchen Rx",
+    "address": "2660 E Main Street",
+    "town": "Wappingers Falls",
+    "cost_text": "$65 per child",
+    "age_text": "ages 9-15",
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "page-89",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1112,
+  "error": null,
+  "events": [
+   {
+    "title": "All-Natural Body Lotion Workshop",
+    "date": "2026-12-19",
+    "start_time": "10:30",
+    "end_time": "11:30",
+    "venue_name": "Clover Brooke Llama and Alpaca Farm",
+    "address": "175 Ruskey Lane",
+    "town": "Hyde Park",
+    "cost_text": "$35",
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "page-98",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1309,
+  "error": null,
+  "events": [
+   {
+    "title": "Family Free Night at the Mid-Hudson Discovery Museum",
+    "date": "2026-12-20",
+    "start_time": "17:30",
+    "end_time": "19:30",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Free!",
+    "age_text": "children ages 12 and younger",
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "page-65",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1425,
+  "error": null,
+  "events": [
+   {
+    "title": "Beginner Needle-Felting Workshop at Clover Brooke Llama and Alpaca Farm: Gnomes",
+    "date": "2026-12-12",
+    "start_time": "14:00",
+    "end_time": "15:00",
+    "venue_name": "Clover Brooke Llama and Alpaca Farm",
+    "address": "175 Ruskey Lane",
+    "town": "Hyde Park",
+    "cost_text": "$65",
+    "age_text": "ages 8+",
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "page-97",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1244,
+  "error": null,
+  "events": [
+   {
+    "title": "Super Smash Bros. Tournament",
+    "date": "2026-12-20",
+    "start_time": "16:00",
+    "end_time": "19:00",
+    "venue_name": "Happy Valley Arcade Bar",
+    "address": "296 Main Street",
+    "town": "Beacon",
+    "cost_text": "Free!",
+    "age_text": "all-ages",
+    "registration": "none"
+   }
+  ]
+ },
+ {
+  "id": "page-74",
+  "model": "qwen3.5-rea:latest",
+  "ms": 3045,
+  "error": null,
+  "events": [
+   {
+    "title": "The Nutcracker",
+    "date": "2026-12-12",
+    "start_time": "14:00",
+    "end_time": "15:30",
+    "venue_name": "Bardavon 1869 Opera House",
+    "address": "35 Market Street",
+    "town": "Poughkeepsie",
+    "cost_text": null,
+    "age_text": null,
+    "registration": null
+   },
+   {
+    "title": "The Nutcracker",
+    "date": "2026-12-12",
+    "start_time": "19:30",
+    "end_time": "21:30",
+    "venue_name": "Bardavon 1869 Opera House",
+    "address": "35 Market Street",
+    "town": "Poughkeepsie",
+    "cost_text": null,
+    "age_text": null,
+    "registration": null
+   },
+   {
+    "title": "The Nutcracker",
+    "date": "2026-12-13",
+    "start_time": "15:00",
+    "end_time": "17:00",
+    "venue_name": "Bardavon 1869 Opera House",
+    "address": "35 Market Street",
+    "town": "Poughkeepsie",
+    "cost_text": null,
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "page-60",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1288,
+  "error": null,
+  "events": [
+   {
+    "title": "Holiday Hootenanny",
+    "date": "2026-12-12",
+    "start_time": "10:00",
+    "end_time": "10:30",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Included with museum admission!",
+    "age_text": "ages 0-12",
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "page-104",
+  "model": "qwen3.5-rea:latest",
+  "ms": 2549,
+  "error": null,
+  "events": [
+   {
+    "title": "Warming Snowman Workshop",
+    "date": "2026-12-27",
+    "start_time": "11:30",
+    "end_time": "12:30",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Included with museum admission!",
+    "age_text": "For ages 5 and up",
+    "registration": "required"
+   },
+   {
+    "title": "Warming Snowman Workshop",
+    "date": "2026-12-27",
+    "start_time": "14:30",
+    "end_time": "15:30",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Included with museum admission!",
+    "age_text": "For ages 5 and up",
+    "registration": "required"
+   },
+   {
+    "title": "Warming Snowman Workshop",
+    "date": "2026-12-29",
+    "start_time": "14:30",
+    "end_time": "15:30",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Included with museum admission!",
+    "age_text": "For ages 5 and up",
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "page-107",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1024,
+  "error": null,
+  "events": [
+   {
+    "title": "Snow Globe Workshop",
+    "date": "2026-12-28",
+    "start_time": "14:30",
+    "end_time": "15:30",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Members $3; non-members $5 with museum admission",
+    "age_text": "ages 5 and up",
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "page-111",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1353,
+  "error": null,
+  "events": [
+   {
+    "title": "New Year's at Noon",
+    "date": "2026-12-31",
+    "start_time": "10:30",
+    "end_time": "12:30",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "$18 per person; $12 for MHDM members.",
+    "age_text": "whole family",
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "page-86",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1175,
+  "error": null,
+  "events": [
+   {
+    "title": "Holiday Glow Skate with Santa",
+    "date": "2026-12-18",
+    "start_time": "19:15",
+    "end_time": "21:15",
+    "venue_name": "McCann Ice Arena",
+    "address": "14 Civic Center Plaza",
+    "town": "Poughkeepsie",
+    "cost_text": null,
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "page-84",
+  "model": "qwen3.5-rea:latest",
+  "ms": 908,
+  "error": null,
+  "events": [
+   {
+    "title": "Movie Thyme: Elf",
+    "date": "2026-12-18",
+    "start_time": "18:00",
+    "end_time": "23:59",
+    "venue_name": "Julian's Room at The Village Pancake Factory",
+    "address": "1099 Route 9",
+    "town": "Fishkill",
+    "cost_text": null,
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "page-77",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1228,
+  "error": null,
+  "events": [
+   {
+    "title": "Reading of 'The Polar Express' Holiday Gathering",
+    "date": "2026-12-14",
+    "start_time": "18:30",
+    "end_time": "20:00",
+    "venue_name": "Hyde Park Railroad Station Museum",
+    "address": "34 River Road",
+    "town": "Hyde Park",
+    "cost_text": "Free!",
+    "age_text": "families and kids of all ages",
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "page-94",
+  "model": "qwen3.5-rea:latest",
+  "ms": 2261,
+  "error": null,
+  "events": [
+   {
+    "title": "Meet the Makers at Fishkill Farms",
+    "date": "2026-12-19",
+    "start_time": "11:00",
+    "end_time": "15:00",
+    "venue_name": "Fishkill Farms Farm Store",
+    "address": "9 Fishkill Farm Road",
+    "town": "Hopewell Junction",
+    "cost_text": "Parking and admission are free; no tickets are required!",
+    "age_text": null,
+    "registration": null
+   },
+   {
+    "title": "Meet the Makers at Fishkill Farms",
+    "date": "2026-12-20",
+    "start_time": "11:00",
+    "end_time": "15:00",
+    "venue_name": "Fishkill Farms Farm Store",
+    "address": "9 Fishkill Farm Road",
+    "town": "Hopewell Junction",
+    "cost_text": "Parking and admission are free; no tickets are required!",
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "page-79",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1013,
+  "error": null,
+  "events": [
+   {
+    "title": "Toddler & Me Yoga",
+    "date": "2026-12-16",
+    "start_time": "10:30",
+    "end_time": "11:30",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Included with museum admission!",
+    "age_text": "seasoned walkers up to 3 years old",
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "page-72",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1501,
+  "error": null,
+  "events": [
+   {
+    "title": "The Holiday Whodunit",
+    "date": "2026-12-13",
+    "start_time": "13:00",
+    "end_time": "14:30",
+    "venue_name": "Staatsburgh State Historic Site",
+    "address": "75 Mills Mansion Drive, Staatsburg, NY 12580",
+    "town": "Staatsburg",
+    "cost_text": "$10 Adults; $8 seniors/students; children 12 & under are free!",
+    "age_text": "Children ages 6 to 11 become detectives",
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "page-83",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1270,
+  "error": null,
+  "events": [
+   {
+    "title": "Storytime with Mrs. Claus",
+    "date": "2026-12-18",
+    "start_time": "16:00",
+    "end_time": "18:00",
+    "venue_name": "Inn at Bellefield",
+    "address": "25 Old Vineyard Place",
+    "town": "Hyde Park",
+    "cost_text": "Hot chocolate and holiday treats available for purchase",
+    "age_text": "all ages",
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "page-58",
+  "model": "qwen3.5-rea:latest",
+  "ms": 56611,
+  "error": "Unexpected end of JSON input",
+  "events": []
+ },
+ {
+  "id": "page-70",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1074,
+  "error": null,
+  "events": [
+   {
+    "title": "Dinner Theater at Curry Estate: 'A Christmas Carol' (2 Shows)",
+    "date": "2026-12-13",
+    "start_time": "11:30",
+    "end_time": "11:30",
+    "venue_name": "Curry Estate",
+    "address": "2737 Route 52",
+    "town": "Hopewell Junction",
+    "cost_text": null,
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "page-61",
+  "model": "qwen3.5-rea:latest",
+  "ms": 2056,
+  "error": null,
+  "events": [
+   {
+    "title": "Santa's Farm Visit",
+    "date": "2026-12-12",
+    "start_time": "10:00",
+    "end_time": "13:00",
+    "venue_name": "Fishkill Farms",
+    "address": "9 Fishkill Farm Road",
+    "town": "Hopewell Junction",
+    "cost_text": "Free parking and admission!",
+    "age_text": null,
+    "registration": null
+   },
+   {
+    "title": "Santa's Farm Visit",
+    "date": "2026-12-13",
+    "start_time": "10:00",
+    "end_time": "13:00",
+    "venue_name": "Fishkill Farms",
+    "address": "9 Fishkill Farm Road",
+    "town": "Hopewell Junction",
+    "cost_text": "Free parking and admission!",
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "page-71",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1074,
+  "error": null,
+  "events": [
+   {
+    "title": "Jingle Bells and Holiday Tales",
+    "date": "2026-12-13",
+    "start_time": "13:00",
+    "end_time": "17:00",
+    "venue_name": "Mount Gulian Historic Site",
+    "address": "145 Sterling St.",
+    "town": "Beacon",
+    "cost_text": "$20 adult; $18 senior; $10 child",
+    "age_text": "ages 4 and up",
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "page-64",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1372,
+  "error": null,
+  "events": [
+   {
+    "title": "East Fishkill Historical Society's Annual Holiday Tea",
+    "date": "2026-12-12",
+    "start_time": "12:00",
+    "end_time": "16:00",
+    "venue_name": "The Brinckerhoff House - East Fishkill Historical Society",
+    "address": "68 Kensington Drive",
+    "town": "Hopewell Junction",
+    "cost_text": "$20 for adults; $10 for children under 13.",
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "page-99",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1067,
+  "error": null,
+  "events": [
+   {
+    "title": "Toddler & Me: Learning Lab",
+    "date": "2026-12-22",
+    "start_time": "10:30",
+    "end_time": "11:30",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Included with museum admission!",
+    "age_text": "children ages 1–5 years old and their parent or caregiver",
+    "registration": "recommended"
+   }
+  ]
+ },
+ {
+  "id": "page-105",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1151,
+  "error": null,
+  "events": [
+   {
+    "title": "Pinball Tournament",
+    "date": "2026-12-27",
+    "start_time": "16:30",
+    "end_time": "19:00",
+    "venue_name": "Happy Valley Arcade Bar",
+    "address": "296 Main Street",
+    "town": "Beacon",
+    "cost_text": "$5 buy-in",
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "page-55",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1298,
+  "error": null,
+  "events": [
+   {
+    "title": "Toddler & Me Dance and Movement",
+    "date": "2026-12-09",
+    "start_time": "10:30",
+    "end_time": "11:30",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Included with museum admission!",
+    "age_text": "children ages 1–3 and their caregivers",
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "page-56",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1266,
+  "error": null,
+  "events": [
+   {
+    "title": "Sensory-Friendly Performance of 'The Nutcracker'",
+    "date": "2026-12-11",
+    "start_time": "18:00",
+    "end_time": "null",
+    "venue_name": "Bardavon 1869 Opera House",
+    "address": "35 Market Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Free!",
+    "age_text": "all ages",
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "page-92",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1278,
+  "error": null,
+  "events": [
+   {
+    "title": "Loofah-Making Class",
+    "date": "2026-12-19",
+    "start_time": "14:30",
+    "end_time": "15:30",
+    "venue_name": "Clover Brooke Llama and Alpaca Farm",
+    "address": "175 Ruskey Lane",
+    "town": "Hyde Park",
+    "cost_text": "$35 per person",
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "blurb-187",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1135,
+  "error": null,
+  "events": [
+   {
+    "title": "Great Decisions Meeting",
+    "date": "2027-01-11",
+    "start_time": "18:30",
+    "end_time": "19:30",
+    "venue_name": "Hyde Park Free Library",
+    "address": "2 Main Street",
+    "town": "Hyde Park",
+    "cost_text": null,
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "blurb-50",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1043,
+  "error": null,
+  "events": [
+   {
+    "title": "NEW YEAR'S @ NOON",
+    "date": "2026-12-31",
+    "start_time": "10:30",
+    "end_time": "12:30",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "$12 per person for MHDM members; $18 per person for non-members",
+    "age_text": null,
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "blurb-124",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1109,
+  "error": null,
+  "events": [
+   {
+    "title": "Free Chair Yoga",
+    "date": "2026-12-10",
+    "start_time": "10:00",
+    "end_time": "11:00",
+    "venue_name": "Hyde Park Free Library",
+    "address": "2 Main Street",
+    "town": "Hyde Park",
+    "cost_text": null,
+    "age_text": null,
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "blurb-22",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1370,
+  "error": null,
+  "events": [
+   {
+    "title": "Homeschool STEAM Club: Grades 3-5",
+    "date": "2026-12-10",
+    "start_time": "14:00",
+    "end_time": "15:30",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Free for MHDM members, $5 for non-members with museum admission",
+    "age_text": "Grades 3-5",
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "blurb-26",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1096,
+  "error": null,
+  "events": [
+   {
+    "title": "Homeschool STEAM Club: Grades K-2",
+    "date": "2026-12-15",
+    "start_time": "14:00",
+    "end_time": "15:30",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Free for MHDM members, $5 for non-members with museum admission",
+    "age_text": "Grades K-2",
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "blurb-48",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1080,
+  "error": null,
+  "events": [
+   {
+    "title": "LEGO Robotics",
+    "date": "2026-12-30",
+    "start_time": "11:00",
+    "end_time": "12:00",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "FREE for members, $5 per child for non-members with museum admission",
+    "age_text": "ages 8-12",
+    "registration": "recommended"
+   }
+  ]
+ },
+ {
+  "id": "blurb-37",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1244,
+  "error": null,
+  "events": [
+   {
+    "title": "Planetarium Show: Tilt",
+    "date": "2026-12-23",
+    "start_time": "13:00",
+    "end_time": "15:00",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "FREE for MHDM members, $5 for non-members with museum admission; pay at the door.",
+    "age_text": "Ages: 4+ (must be 4 or older to be admitted and children must be accompanied by an adult)",
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "blurb-27",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1003,
+  "error": null,
+  "events": [
+   {
+    "title": "Toddler & Me Yoga",
+    "date": "2026-12-16",
+    "start_time": "10:30",
+    "end_time": "11:30",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Included with museum admission",
+    "age_text": "seasoned walkers up to three years old",
+    "registration": "recommended"
+   }
+  ]
+ },
+ {
+  "id": "blurb-40",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1302,
+  "error": null,
+  "events": [
+   {
+    "title": "Make Your Own Snow Globe",
+    "date": "2026-12-26",
+    "start_time": "10:30",
+    "end_time": "11:30",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "$3 for MHDM members; $5 plus museum admission for non-members",
+    "age_text": "ages 5 and up",
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "blurb-34",
+  "model": "qwen3.5-rea:latest",
+  "ms": 951,
+  "error": null,
+  "events": [
+   {
+    "title": "Toddler & Me: Learning Lab",
+    "date": "2026-12-22",
+    "start_time": "10:30",
+    "end_time": "11:30",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Included with museum admission",
+    "age_text": "children ages 1 – 5 years old and their parent or caregiver",
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "blurb-25",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1205,
+  "error": null,
+  "events": [
+   {
+    "title": "Emily Music for Kids!",
+    "date": "2026-12-15",
+    "start_time": "10:30",
+    "end_time": "11:15",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Included with museum admission",
+    "age_text": "ages 0-5 and their caregivers",
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "blurb-29",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1282,
+  "error": null,
+  "events": [
+   {
+    "title": "Gingerbread Person Decorating",
+    "date": "2026-12-18",
+    "start_time": "10:30",
+    "end_time": "11:30",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Members: $8; Non-members: $10 with museum admission",
+    "age_text": "all ages",
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "blurb-53",
+  "model": "qwen3.5-rea:latest",
+  "ms": 863,
+  "error": null,
+  "events": [
+   {
+    "title": "Member Morning",
+    "date": "2027-02-07",
+    "start_time": "09:30",
+    "end_time": "11:00",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": null,
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "blurb-33",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1340,
+  "error": null,
+  "events": [
+   {
+    "title": "Family Free Night",
+    "date": "2026-12-20",
+    "start_time": "17:30",
+    "end_time": "19:30",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "FREE from 5:30 pm to 7:30 pm",
+    "age_text": "children ages 0 – 12",
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "blurb-21",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1357,
+  "error": null,
+  "events": [
+   {
+    "title": "Wellness Wednesday: Toddler & Me – Dance and Movement",
+    "date": "2026-12-09",
+    "start_time": "10:30",
+    "end_time": "11:30",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Included with museum admission",
+    "age_text": "children ages 1-3 and their caregivers",
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "blurb-24",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1235,
+  "error": null,
+  "events": [
+   {
+    "title": "Holiday Hootenanny!",
+    "date": "2026-12-12",
+    "start_time": "10:00",
+    "end_time": "10:30",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Included with museum admission",
+    "age_text": "ages 0-12",
+    "registration": "none"
+   }
+  ]
+ },
+ {
+  "id": "blurb-230",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1174,
+  "error": null,
+  "events": [
+   {
+    "title": "Crafty Connections: Watercolor Workshop",
+    "date": "2027-02-06",
+    "start_time": "10:30",
+    "end_time": "11:30",
+    "venue_name": "Hyde Park Library Annex",
+    "address": "2 Main St",
+    "town": "Hyde Park",
+    "cost_text": null,
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "blurb-31",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1158,
+  "error": null,
+  "events": [
+   {
+    "title": "Winter Paw-ty with Clifford",
+    "date": "2026-12-19",
+    "start_time": "10:00",
+    "end_time": "15:00",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Included with museum admission",
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "blurb-188",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1109,
+  "error": null,
+  "events": [
+   {
+    "title": "Friends of the Library Meeting",
+    "date": "2027-01-12",
+    "start_time": "15:00",
+    "end_time": "16:00",
+    "venue_name": "Hyde Park Free Library",
+    "address": "2 Main Street",
+    "town": "Hyde Park",
+    "cost_text": null,
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "blurb-23",
+  "model": "qwen3.5-rea:latest",
+  "ms": 944,
+  "error": null,
+  "events": [
+   {
+    "title": "Watercolor Invisible Ink",
+    "date": "2026-12-11",
+    "start_time": "11:00",
+    "end_time": "13:00",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Included with museum admission",
+    "age_text": "all ages",
+    "registration": "none"
+   }
+  ]
+ },
+ {
+  "id": "blurb-142",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1110,
+  "error": null,
+  "events": [
+   {
+    "title": "Cookbook Book Club",
+    "date": "2026-12-14",
+    "start_time": "18:15",
+    "end_time": "19:30",
+    "venue_name": "Hyde Park Library Annex",
+    "address": "2 Main St",
+    "town": "Hyde Park",
+    "cost_text": null,
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "blurb-42",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1223,
+  "error": null,
+  "events": [
+   {
+    "title": "Make a Warming Snowman",
+    "date": "2026-12-27",
+    "start_time": "11:30",
+    "end_time": "12:30",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": "Included with museum admission",
+    "age_text": "ages 5 and up",
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "blurb-184",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1202,
+  "error": null,
+  "events": [
+   {
+    "title": "Centennial Event: The Roosevelts and Libraries: Defenders of Democracy",
+    "date": "2027-01-09",
+    "start_time": "14:00",
+    "end_time": "16:30",
+    "venue_name": "Hyde Park Free Library",
+    "address": "2 Main Street",
+    "town": "Hyde Park",
+    "cost_text": null,
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "blurb-38",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1122,
+  "error": null,
+  "events": [
+   {
+    "title": "Museum Closed for Christmas Holiday",
+    "date": "2026-12-24",
+    "start_time": "09:30",
+    "end_time": "17:00",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": null,
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "blurb-183",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1110,
+  "error": null,
+  "events": [
+   {
+    "title": "Breaking the Loop: The Science of Habits & The Art of Personal Reinvention",
+    "date": "2027-01-09",
+    "start_time": "11:00",
+    "end_time": "11:45",
+    "venue_name": "Hyde Park Library Annex",
+    "address": "2 Main St Hyde Park New York 12538",
+    "town": "Hyde Park",
+    "cost_text": null,
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "blurb-39",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1154,
+  "error": null,
+  "events": [
+   {
+    "title": "Museum Closed for Christmas Day",
+    "date": "2026-12-25",
+    "start_time": "09:30",
+    "end_time": "17:00",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": null,
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "blurb-194",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1176,
+  "error": null,
+  "events": [
+   {
+    "title": "Introduction to Medicare",
+    "date": "2027-01-23",
+    "start_time": "10:30",
+    "end_time": "12:30",
+    "venue_name": "Hyde Park Library Annex",
+    "address": "2 Main St",
+    "town": "Hyde Park",
+    "cost_text": "Registration required. Register here!",
+    "age_text": null,
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "blurb-51",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1208,
+  "error": null,
+  "events": [
+   {
+    "title": "Museum Closed for New Year's Day",
+    "date": "2027-01-01",
+    "start_time": "09:30",
+    "end_time": "17:00",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": null,
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "blurb-140",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1071,
+  "error": null,
+  "events": [
+   {
+    "title": "Tai Chi",
+    "date": "2026-12-11",
+    "start_time": "11:30",
+    "end_time": "12:30",
+    "venue_name": "Hyde Park Library Annex",
+    "address": "2 Main St",
+    "town": "Hyde Park",
+    "cost_text": null,
+    "age_text": null,
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "blurb-44",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1093,
+  "error": null,
+  "events": [
+   {
+    "title": "Museum Open",
+    "date": "2026-12-28",
+    "start_time": "09:30",
+    "end_time": "17:00",
+    "venue_name": "Mid-Hudson Discovery Museum",
+    "address": "75 North Water Street",
+    "town": "Poughkeepsie",
+    "cost_text": null,
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "blurb-178",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1151,
+  "error": null,
+  "events": [
+   {
+    "title": "Cardmaking with Lorabeth of Nana's Notes",
+    "date": "2027-01-07",
+    "start_time": "17:30",
+    "end_time": "19:30",
+    "venue_name": "Hyde Park Free Library",
+    "address": "2 Main Street",
+    "town": "Hyde Park",
+    "cost_text": null,
+    "age_text": "adults and teens",
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "blurb-195",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1211,
+  "error": null,
+  "events": [
+   {
+    "title": "Local Author Talk: A History Lover's Guide to the Hudson Valley",
+    "date": "2027-01-23",
+    "start_time": "13:30",
+    "end_time": "15:30",
+    "venue_name": "Hyde Park Library Annex",
+    "address": "2 Main St",
+    "town": "Hyde Park",
+    "cost_text": null,
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "blurb-191",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1127,
+  "error": null,
+  "events": [
+   {
+    "title": "Granny Square Project",
+    "date": "2027-01-16",
+    "start_time": "10:00",
+    "end_time": "12:00",
+    "venue_name": "Hyde Park Free Library",
+    "address": "2 Main Street",
+    "town": "Hyde Park",
+    "cost_text": null,
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "blurb-238",
+  "model": "qwen3.5-rea:latest",
+  "ms": 937,
+  "error": null,
+  "events": [
+   {
+    "title": "Defensive Driving Course",
+    "date": "2027-02-13",
+    "start_time": "10:00",
+    "end_time": "16:00",
+    "venue_name": "Hyde Park Free Library",
+    "address": "2 Main Street",
+    "town": "Hyde Park",
+    "cost_text": "$40 Fee to be paid at the beginning of class. Cash",
+    "age_text": null,
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "blurb-146",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1114,
+  "error": null,
+  "events": [
+   {
+    "title": "Writer's Group",
+    "date": "2026-12-28",
+    "start_time": "18:00",
+    "end_time": "19:30",
+    "venue_name": "Hyde Park Library Annex",
+    "address": "2 Main St",
+    "town": "Hyde Park",
+    "cost_text": null,
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "blurb-138",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1241,
+  "error": null,
+  "events": [
+   {
+    "title": "Adult Book Club Meeting",
+    "date": "2026-12-09",
+    "start_time": "13:00",
+    "end_time": "14:00",
+    "venue_name": "Hyde Park Library Annex",
+    "address": "2 Main St Hyde Park New York 12538",
+    "town": "Hyde Park",
+    "cost_text": "Contact us to join!",
+    "age_text": "adults",
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "blurb-189",
+  "model": "qwen3.5-rea:latest",
+  "ms": 799,
+  "error": null,
+  "events": [
+   {
+    "title": "Art in the Annex: 3D Snowflakes",
+    "date": "2027-01-14",
+    "start_time": "18:00",
+    "end_time": "19:30",
+    "venue_name": "Hyde Park Library Annex",
+    "address": "2 Main St",
+    "town": "Hyde Park",
+    "cost_text": "Free!",
+    "age_text": "all ages",
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "blurb-237",
+  "model": "qwen3.5-rea:latest",
+  "ms": 904,
+  "error": null,
+  "events": [
+   {
+    "title": "Art in the Annex: Gnome Candy Jars",
+    "date": "2027-02-11",
+    "start_time": "18:00",
+    "end_time": "19:30",
+    "venue_name": "Hyde Park Library Annex",
+    "address": "2 Main St",
+    "town": "Hyde Park",
+    "cost_text": null,
+    "age_text": null,
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "blurb-139",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1144,
+  "error": null,
+  "events": [
+   {
+    "title": "Art in the Annex: Decoupage Ornament",
+    "date": "2026-12-10",
+    "start_time": "18:00",
+    "end_time": "19:30",
+    "venue_name": "Hyde Park Library Annex",
+    "address": "2 Main St",
+    "town": "Hyde Park",
+    "cost_text": null,
+    "age_text": null,
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "blurb-8",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1180,
+  "error": null,
+  "events": [
+   {
+    "title": "Holiday Cookie Decorating Workshop",
+    "date": "2026-12-12",
+    "start_time": "13:00",
+    "end_time": "14:00",
+    "venue_name": "Hyde Park Library Annex",
+    "address": "2 Main St",
+    "town": "Hyde Park",
+    "cost_text": null,
+    "age_text": "All ages",
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "blurb-4",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1085,
+  "error": null,
+  "events": [
+   {
+    "title": "Chess Club",
+    "date": "2026-12-15",
+    "start_time": "17:00",
+    "end_time": "19:30",
+    "venue_name": "Hyde Park Free Library",
+    "address": "2 Main Street",
+    "town": "Hyde Park",
+    "cost_text": null,
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "blurb-225",
+  "model": "qwen3.5-rea:latest",
+  "ms": 861,
+  "error": null,
+  "events": [
+   {
+    "title": "Simply Books: Book Club",
+    "date": "2027-02-05",
+    "start_time": "10:30",
+    "end_time": "12:00",
+    "venue_name": "Hyde Park Free Library",
+    "address": "2 Main Street",
+    "town": "Hyde Park",
+    "cost_text": null,
+    "age_text": "All are welcome!",
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "blurb-153",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1164,
+  "error": null,
+  "events": [
+   {
+    "title": "Mother Goose Storytime",
+    "date": "2027-01-04",
+    "start_time": "09:30",
+    "end_time": "10:30",
+    "venue_name": "Hyde Park Free Library",
+    "address": "2 Main Street",
+    "town": "Hyde Park",
+    "cost_text": null,
+    "age_text": "babies through 36 months",
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "blurb-7",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1192,
+  "error": null,
+  "events": [
+   {
+    "title": "Gingerbread House Craft",
+    "date": "2026-12-10",
+    "start_time": "16:30",
+    "end_time": "17:30",
+    "venue_name": "Hyde Park Library",
+    "address": "2 Main St",
+    "town": "Hyde Park",
+    "cost_text": null,
+    "age_text": "grades 1 and above",
+    "registration": "required"
+   }
+  ]
+ },
+ {
+  "id": "blurb-185",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1148,
+  "error": null,
+  "events": [
+   {
+    "title": "Miss Lindy's Swing Dancing",
+    "date": "2027-01-09",
+    "start_time": "14:00",
+    "end_time": "15:30",
+    "venue_name": "Hyde Park Free Library",
+    "address": "2 Main Street",
+    "town": "Hyde Park",
+    "cost_text": null,
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "blurb-128",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1169,
+  "error": null,
+  "events": [
+   {
+    "title": "Woolsevelts Knit & Crochet Circle",
+    "date": "2026-12-10",
+    "start_time": "14:00",
+    "end_time": "16:00",
+    "venue_name": "Hyde Park Free Library",
+    "address": "2 Main Street",
+    "town": "Hyde Park",
+    "cost_text": null,
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "blurb-1",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1137,
+  "error": null,
+  "events": [
+   {
+    "title": "Pre-K Storytime",
+    "date": "2026-12-15",
+    "start_time": "10:30",
+    "end_time": "11:30",
+    "venue_name": "Hyde Park Free Library",
+    "address": "2 Main Street",
+    "town": "Hyde Park",
+    "cost_text": null,
+    "age_text": "ages 3 and up",
+    "registration": null
+   }
+  ]
+ },
+ {
+  "id": "blurb-199",
+  "model": "qwen3.5-rea:latest",
+  "ms": 1101,
+  "error": null,
+  "events": [
+   {
+    "title": "Board of Trustees Meeting",
+    "date": "2027-01-28",
+    "start_time": "18:00",
+    "end_time": "19:00",
+    "venue_name": "Hyde Park Free Library",
+    "address": "2 Main Street",
+    "town": "Hyde Park",
+    "cost_text": null,
+    "age_text": null,
+    "registration": null
+   }
+  ]
+ }
+]
