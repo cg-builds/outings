@@ -1,0 +1,481 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:spatie/icalendar-generator
+DESCRIPTION:Events from Hyde Park Library
+X-WR-CALDESC:Events from Hyde Park Library
+REFRESH-INTERVAL;VALUE=DURATION:PT1440M
+X-PUBLISHED-TTL:PT1440M
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+DTSTART:20260308T020000Z
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+END:DAYLIGHT
+BEGIN:STANDARD
+DTSTART:20261101T020000Z
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:20270314T020000Z
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VTIMEZONE
+TZID:UTC
+BEGIN:STANDARD
+DTSTART:20260314T002818Z
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:5799-13
+DTSTAMP:20261209T002818Z
+SUMMARY:Free Chair Yoga
+LOCATION:
+RRULE:FREQ=WEEKLY;UNTIL=20350130T000000Z
+DTSTART;TZID=America/New_York:20261201T100000
+DTEND;TZID=America/New_York:20261201T110000
+X-ALT-DESC;FMTTYPE=TEXT/HTML:<p>Mary Ellen has successfully used gentle “
+ chair yoga” and fascia maneuvers in her battle with various ailments\, i
+ ncluding head injury\; pinched nerves in the neck\; torn rotator cuff\; lo
+ w back\, hip and knee pain and drop foot.</p>\n<p>Her motto is “You can 
+ breathe and move your way through anything!” Join her for weekly session
+ s in the Library’s Annex.</p>\n<p>*Call 845-206-1623 or email marymebail
+ ey@aol.com to register.</p>\n
+CATEGORIES:Community,  Adult,  Teen
+URL;VALUE=URI:https://hydeparklibrary.org/mc-events/free-chair-yoga-2/?mc_i
+ d=5799
+METHOD:PUBLISH
+END:VEVENT
+BEGIN:VEVENT
+UID:12069-369
+DTSTAMP:20261209T002818Z
+SUMMARY:Pre-K Storytime
+LOCATION:
+RRULE:FREQ=WEEKLY;UNTIL=20270126T000000Z
+DTSTART;TZID=America/New_York:20261201T103000
+DTEND;TZID=America/New_York:20261201T113000
+X-ALT-DESC;FMTTYPE=TEXT/HTML:Storytime for preschoolers\, ages 3 and up. St
+ ories\, crafts\, activities\, and a monthly visit with Shylo the therapy d
+ og!
+CATEGORIES:Children
+URL;VALUE=URI:https://hydeparklibrary.org/mc-events/pre-k-storytime/?mc_id=
+ 12069
+METHOD:PUBLISH
+END:VEVENT
+BEGIN:VEVENT
+UID:4749-11
+DTSTAMP:20261209T002818Z
+SUMMARY:Woolsevelts Knit &amp;amp\; Crochet Circle
+LOCATION:
+RRULE:FREQ=WEEKLY;UNTIL=20350130T000000Z
+DTSTART;TZID=America/New_York:20261201T140000
+DTEND;TZID=America/New_York:20261201T160000
+X-ALT-DESC;FMTTYPE=TEXT/HTML:<p>No need to register or call ahead\, just co
+ me on by! Meets every Tuesday and Thursday in the Library’s Annex from 2
+ -4pm.</p>\n
+CATEGORIES:Community,  Adult,  Teen
+URL;VALUE=URI:https://hydeparklibrary.org/mc-events/woolsevelts-knit-croche
+ t-circle/?mc_id=4749
+METHOD:PUBLISH
+END:VEVENT
+BEGIN:VEVENT
+UID:8216-10
+DTSTAMP:20261209T002818Z
+SUMMARY:Hyde Park Library Chess Club
+LOCATION:
+RRULE:FREQ=WEEKLY;UNTIL=20350101T000000Z
+DTSTART;TZID=America/New_York:20261201T170000
+DTEND;TZID=America/New_York:20261201T193000
+X-ALT-DESC;FMTTYPE=TEXT/HTML:<p>Join us to play some chess in the library
+ ’s S. June Keyes Memorial Annex at 5PM on Tuesdays. We do have a limited
+  supply of boards and pieces so if you have a set and are able\, please br
+ ing it. Game playing ends at 7:30PM.</p>\n
+CATEGORIES:Community,  Adult,  Children,  Teen
+URL;VALUE=URI:https://hydeparklibrary.org/mc-events/hyde-park-library-chess
+ -club/?mc_id=8216
+METHOD:PUBLISH
+END:VEVENT
+BEGIN:VEVENT
+UID:11484-379
+DTSTAMP:20261209T002818Z
+SUMMARY:Mahjong Club
+LOCATION:
+RRULE:FREQ=WEEKLY;UNTIL=20261216T000000Z
+DTSTART;TZID=America/New_York:20261202T130000
+DTEND;TZID=America/New_York:20261202T160000
+X-ALT-DESC;FMTTYPE=TEXT/HTML:Experienced players are welcome.
+CATEGORIES:Adult
+URL;VALUE=URI:https://hydeparklibrary.org/mc-events/mahjong-club-3/?mc_id=1
+ 1484
+METHOD:PUBLISH
+END:VEVENT
+BEGIN:VEVENT
+UID:6324-14
+DTSTAMP:20261209T002818Z
+SUMMARY:Free Chair Yoga
+LOCATION:
+RRULE:FREQ=WEEKLY;UNTIL=20350130T000000Z
+DTSTART;TZID=America/New_York:20261203T100000
+DTEND;TZID=America/New_York:20261203T110000
+X-ALT-DESC;FMTTYPE=TEXT/HTML:<p>Mary Ellen has successfully used gentle “
+ chair yoga” and fascia maneuvers in her battle with various ailments\, i
+ ncluding head injury\; pinched nerves in the neck\; torn rotator cuff\; lo
+ w back\, hip and knee pain and drop foot.</p>\n<p>Her motto is “You can 
+ breathe and move your way through anything!” Join her for weekly session
+ s in the Library’s Annex.</p>\n<p>*Call 845-206-1623 or email marymebail
+ ey@aol.com to register.</p>\n
+CATEGORIES:Community,  Adult,  Teen
+URL;VALUE=URI:https://hydeparklibrary.org/mc-events/free-chair-yoga/?mc_id=
+ 6324
+METHOD:PUBLISH
+END:VEVENT
+BEGIN:VEVENT
+UID:5274-12
+DTSTAMP:20261209T002818Z
+SUMMARY:Woolsevelts Knit &amp;amp\; Crochet Circle
+LOCATION:
+RRULE:FREQ=WEEKLY;UNTIL=20350130T000000Z
+DTSTART;TZID=America/New_York:20261203T140000
+DTEND;TZID=America/New_York:20261203T160000
+X-ALT-DESC;FMTTYPE=TEXT/HTML:<p>No need to register or call ahead\, just co
+ me on by! Meets every Tuesday and Thursday in the Library’s Annex from 2
+ -4pm.</p>\n
+CATEGORIES:Community,  Adult,  Teen
+URL;VALUE=URI:https://hydeparklibrary.org/mc-events/woolsevelts-knit-croche
+ t-circle-2/?mc_id=5274
+METHOD:PUBLISH
+END:VEVENT
+BEGIN:VEVENT
+UID:7300-18
+DTSTAMP:20261209T002818Z
+SUMMARY:Simply Books: Book Club
+LOCATION:
+RRULE:FREQ=MONTHLY;BYDAY=1FR;UNTIL=20350105T000000Z
+DTSTART;TZID=America/New_York:20261204T103000
+DTEND;TZID=America/New_York:20261204T120000
+X-ALT-DESC;FMTTYPE=TEXT/HTML:<p>All are welcome! Meetings are on the 1st Fr
+ iday of the month @ 10:30 AM in the Annex. Members are responsible for obt
+ aining their own book. To join or for more info please contact: Cathy Lane
+  at akitalane@optonline.net</p>\n
+CATEGORIES:Community,  Adult
+URL;VALUE=URI:https://hydeparklibrary.org/mc-events/simply-books-book-club/
+ ?mc_id=7300
+METHOD:PUBLISH
+END:VEVENT
+BEGIN:VEVENT
+UID:11945-184
+DTSTAMP:20261209T002818Z
+SUMMARY:Canasta Club
+LOCATION:Hyde Park Library Annex 2 Main St  Hyde Park New York 12538
+RRULE:FREQ=WEEKLY;UNTIL=20271231T000000Z
+DTSTART;TZID=America/New_York:20261204T130000
+DTEND;TZID=America/New_York:20261204T160000
+X-ALT-DESC;FMTTYPE=TEXT/HTML:
+CATEGORIES:Adult
+URL;VALUE=URI:https://hydeparklibrary.org/mc-events/canasta-club/?mc_id=119
+ 45
+METHOD:PUBLISH
+END:VEVENT
+BEGIN:VEVENT
+UID:11563-399
+DTSTAMP:20261209T002818Z
+SUMMARY:Granny Square Project
+LOCATION:Hyde Park Library Annex 2 Main St  Hyde Park New York 12538
+DTSTART;TZID=America/New_York:20261205T100000
+DTEND;TZID=America/New_York:20261205T120000
+X-ALT-DESC;FMTTYPE=TEXT/HTML: The Granny Square Project A Community Outrea
+ ch Program at the Hyde Park Library Help us keep our community warm! We ar
+ e collecting handmade granny squares to assemble into blankets for our loc
+ al unhoused neighbors. Whether you are a master of the hook or have never 
+ touched yarn before all skill levels are welcome!
+CATEGORIES:Community
+URL;VALUE=URI:https://hydeparklibrary.org/mc-events/granny-square-project-3
+ /
+METHOD:PUBLISH
+END:VEVENT
+BEGIN:VEVENT
+UID:11569-365
+DTSTAMP:20261209T002818Z
+SUMMARY:Paint &amp;amp\; Sip with Art Party
+LOCATION:Hyde Park Library Annex 2 Main St  Hyde Park New York 12538
+DTSTART;TZID=America/New_York:20261205T140000
+DTEND;TZID=America/New_York:20261205T160000
+X-ALT-DESC;FMTTYPE=TEXT/HTML:Come paint\, sip\, and get creative! Adults ar
+ e invited to join us for a festive Paint &amp;amp\; Sip Art Party at the Hyde 
+ Park Library. Escape the chill and holiday stress and enjoy a relaxing aft
+ ernoon of creativity\, conversation\, and fun as you’re guided step-by-s
+ tep in painting your very own adorable winter raccoon masterpiece. No&amp;hell
+ ip\;
+CATEGORIES:Adult
+URL;VALUE=URI:https://hydeparklibrary.org/mc-events/paint-sip-with-art-part
+ y/
+METHOD:PUBLISH
+END:VEVENT
+BEGIN:VEVENT
+UID:102-2
+DTSTAMP:20261209T002818Z
+SUMMARY:CLOSED
+LOCATION:
+RRULE:FREQ=WEEKLY;UNTIL=20330130T000000Z
+DTSTART;TZID=America/New_York;VALUE=DATE:20261206
+DTEND;TZID=America/New_York;VALUE=DATE:20261207
+X-ALT-DESC;FMTTYPE=TEXT/HTML:
+CATEGORIES:General
+URL;VALUE=URI:https://hydeparklibrary.org/mc-events/closed/?mc_id=102
+METHOD:PUBLISH
+END:VEVENT
+BEGIN:VEVENT
+UID:12050-368
+DTSTAMP:20261209T002818Z
+SUMMARY:Mother Goose Storytime
+LOCATION:
+RRULE:FREQ=WEEKLY;UNTIL=20261214T000000Z
+DTSTART;TZID=America/New_York:20261207T093000
+DTEND;TZID=America/New_York:20261207T103000
+X-ALT-DESC;FMTTYPE=TEXT/HTML:An early literacy program for babies through 3
+ 6 months\, featuring stories\, songs\, fingerplays\, and movement activiti
+ es. The hour continues with Stay and Play\, a socialization time for both 
+ babies and their caregivers.
+CATEGORIES:Children
+URL;VALUE=URI:https://hydeparklibrary.org/mc-events/mother-goose-storytime-
+ 2/?mc_id=12050
+METHOD:PUBLISH
+END:VEVENT
+BEGIN:VEVENT
+UID:11703-413
+DTSTAMP:20261209T002818Z
+SUMMARY:Cornelius Vanderbilt - Gilded Age Tycoon
+LOCATION:
+DTSTART;TZID=America/New_York:20261207T180000
+DTEND;TZID=America/New_York:20261207T190000
+X-ALT-DESC;FMTTYPE=TEXT/HTML:This online program will feature the life of C
+ ornelius Vanderbilt\, from 16-year-old ferry operator to Gilded Age tycoon
+  and robber baron. Fine out what happened to his fortune. Register here: h
+ ttps://beekmanlibrary.assabetinteractive.com/calendar/zoom-program-corneli
+ us-vanderbilt-first-gilded-age-tycoon/ &amp;nbsp\;
+CATEGORIES:Adult
+URL;VALUE=URI:https://hydeparklibrary.org/mc-events/cornelius-vanderbilt-gi
+ lded-age-tycoon/
+METHOD:PUBLISH
+END:VEVENT
+BEGIN:VEVENT
+UID:8664-29
+DTSTAMP:20261209T002818Z
+SUMMARY:Friends of the Library Meeting
+LOCATION:
+RRULE:FREQ=MONTHLY;BYDAY=2TU;UNTIL=20351230T000000Z
+DTSTART;TZID=America/New_York:20261208T150000
+DTEND;TZID=America/New_York:20261208T160000
+X-ALT-DESC;FMTTYPE=TEXT/HTML:<p>The Friends of the Hyde Park Library is an 
+ organization that enlists the support of volunteers to help in fundraising
+  events\, securing grants\, and to help at the library during regular hour
+ s or at special events. If you are interested in joining the Friends of th
+ e Hyde Park Library\, please contact the library at 845 229-7791.</p>\n<p>
+ Meets the 2nd Tuesday of Each Month @3pm in the Library Annex.</p>\n
+CATEGORIES:Community
+URL;VALUE=URI:https://hydeparklibrary.org/mc-events/friends-of-the-library-
+ meeting/?mc_id=8664
+METHOD:PUBLISH
+END:VEVENT
+BEGIN:VEVENT
+UID:8841-409
+DTSTAMP:20261209T002818Z
+SUMMARY:Adult Book Club Meeting
+LOCATION:Hyde Park Library Annex 2 Main St  Hyde Park New York 12538
+DTSTART;TZID=America/New_York:20261209T130000
+DTEND;TZID=America/New_York:20261209T140000
+X-ALT-DESC;FMTTYPE=TEXT/HTML:The Adult Book Club meets on the last Wednesda
+ y of each month at 1pm to discuss the latest selection. Contact us to join
+ ! 2026 Selections March: All the Colors of the Dark\, by Chris Whitaker Ap
+ ril: Left Neglected\, by Lisa Genova May: The Lions of Fifth Avenue\, by F
+ iona Davis June: The Queens of Crime\,&amp;hellip\;
+CATEGORIES:Adult,  Community
+URL;VALUE=URI:https://hydeparklibrary.org/mc-events/adult-book-club-meeting
+ -9/
+METHOD:PUBLISH
+END:VEVENT
+BEGIN:VEVENT
+UID:11705-415
+DTSTAMP:20261209T002818Z
+SUMMARY:Gingerbread House Craft
+LOCATION:Hyde Park Library  2 Main St  Hyde Park New York 12538
+DTSTART;TZID=America/New_York:20261210T163000
+DTEND;TZID=America/New_York:20261210T173000
+X-ALT-DESC;FMTTYPE=TEXT/HTML:Decorate your own holiday cookie house! All su
+ pplies will be provided. Suitable for grades 1 and above. Registration is 
+ required! &amp;nbsp\; Sign up here.
+CATEGORIES:Children
+URL;VALUE=URI:https://hydeparklibrary.org/mc-events/gingerbread-house-craft
+ /
+METHOD:PUBLISH
+END:VEVENT
+BEGIN:VEVENT
+UID:10922-383
+DTSTAMP:20261209T002818Z
+SUMMARY:Art in the Annex: Decoupage Ornament
+LOCATION:Hyde Park Library Annex 2 Main St  Hyde Park New York 12538
+DTSTART;TZID=America/New_York:20261210T180000
+DTEND;TZID=America/New_York:20261210T193000
+X-ALT-DESC;FMTTYPE=TEXT/HTML:🎨 Art in the Annex Craft Night Decoupage Or
+ nament Join us for a fun and creative evening as we use winter themed napk
+ ins to create a mixed media decoupage ornament. ✨ All supplies are provi
+ ded! No experience necessary—just bring your creativity. Registration is
+  required. Register here!
+CATEGORIES:Adult,  Teen
+URL;VALUE=URI:https://hydeparklibrary.org/mc-events/art-in-the-annex-decoup
+ age-ornament/
+METHOD:PUBLISH
+END:VEVENT
+BEGIN:VEVENT
+UID:11047-248
+DTSTAMP:20261209T002818Z
+SUMMARY:Tai Chi
+LOCATION:Hyde Park Library Annex 2 Main St  Hyde Park New York 12538
+RRULE:FREQ=WEEKLY;UNTIL=20261219T000000Z
+DTSTART;TZID=America/New_York:20261211T113000
+DTEND;TZID=America/New_York:20261211T123000
+X-ALT-DESC;FMTTYPE=TEXT/HTML:Due to the popularity\, we're now offering Tai
+  Chi on a regular basis! Tai Chi at the Library: Discover balance\, relax
+ ation\, and gentle movement Program Details Every Friday except the first 
+ Friday of the month 11:30AM-12:30PM in the Annex All levels welcome Focus 
+ on gentle movements\, balance\, and mindfulness Registration is required -
+  to sign up\,&amp;hellip\;
+CATEGORIES:Adult
+URL;VALUE=URI:https://hydeparklibrary.org/mc-events/tai-chi-2/?mc_id=11047
+METHOD:PUBLISH
+END:VEVENT
+BEGIN:VEVENT
+UID:11704-414
+DTSTAMP:20261209T002818Z
+SUMMARY:Holiday Cookie Decorating Workshop
+LOCATION:Hyde Park Library Annex 2 Main St  Hyde Park New York 12538
+DTSTART;TZID=America/New_York:20261212T130000
+DTEND;TZID=America/New_York:20261212T140000
+X-ALT-DESC;FMTTYPE=TEXT/HTML:\"Artlady\" Theresa Corrigan provides the cook
+ ies and LOTS of decorations to create special holiday treats! All ages (pl
+ ease notify us ahead of time if you have any dietary concerns by calling 8
+ 45-229-7791\, ext. 203). &amp;nbsp\; Registration required. Sign up here.
+CATEGORIES:Children
+URL;VALUE=URI:https://hydeparklibrary.org/mc-events/holiday-cookie-decorati
+ ng-workshop/
+METHOD:PUBLISH
+END:VEVENT
+BEGIN:VEVENT
+UID:11706-416
+DTSTAMP:20261209T002818Z
+SUMMARY:Cookbook Book Club
+LOCATION:Hyde Park Library Annex 2 Main St  Hyde Park New York 12538
+DTSTART;TZID=America/New_York:20261214T181500
+DTEND;TZID=America/New_York:20261214T193000
+X-ALT-DESC;FMTTYPE=TEXT/HTML:Cookbook Book Club! Calling all food lovers\, 
+ home cooks\, curious beginners\, and anyone who simply enjoys discovering 
+ delicious recipes! Unlike a traditional book club\, this group is all abou
+ t exploring cookbooks\, sharing recipes\, and connecting with others throu
+ gh food. Each month\, we’ll choose a cookbook or food-related theme to e
+ xplore together. Dec theme: Holiday desserts&amp;hellip\;
+CATEGORIES:Adult
+URL;VALUE=URI:https://hydeparklibrary.org/mc-events/cookbook-book-club-3/
+METHOD:PUBLISH
+END:VEVENT
+BEGIN:VEVENT
+UID:11696-422
+DTSTAMP:20261209T002818Z
+SUMMARY:Board of Trustees Meeting
+LOCATION:
+DTSTART;TZID=America/New_York:20261217T180000
+DTEND;TZID=America/New_York:20261217T190000
+X-ALT-DESC;FMTTYPE=TEXT/HTML:The public is always welcome to attend these m
+ onthly meetings.
+CATEGORIES:Board
+URL;VALUE=URI:https://hydeparklibrary.org/mc-events/board-of-trustees-meeti
+ ng-2/
+METHOD:PUBLISH
+END:VEVENT
+BEGIN:VEVENT
+UID:11485-433
+DTSTAMP:20261209T002818Z
+SUMMARY:Mahjong Club
+LOCATION:
+DTSTART;TZID=America/New_York:20261223T130000
+DTEND;TZID=America/New_York:20261223T160000
+X-ALT-DESC;FMTTYPE=TEXT/HTML:Experienced players are welcome.
+CATEGORIES:Adult
+URL;VALUE=URI:https://hydeparklibrary.org/mc-events/mahjong-club-6/
+METHOD:PUBLISH
+END:VEVENT
+BEGIN:VEVENT
+UID:10846-256
+DTSTAMP:20261209T002818Z
+SUMMARY:Christmas - Library Closed
+LOCATION:
+DTSTART;TZID=America/New_York;VALUE=DATE:20261224
+DTEND;TZID=America/New_York;VALUE=DATE:20261226
+X-ALT-DESC;FMTTYPE=TEXT/HTML:
+CATEGORIES:General
+URL;VALUE=URI:https://hydeparklibrary.org/mc-events/christmas-library-close
+ d/
+METHOD:PUBLISH
+END:VEVENT
+BEGIN:VEVENT
+UID:10846-256
+DTSTAMP:20261209T002818Z
+SUMMARY:Christmas - Library Closed
+LOCATION:
+DTSTART;TZID=America/New_York;VALUE=DATE:20261224
+DTEND;TZID=America/New_York;VALUE=DATE:20261226
+X-ALT-DESC;FMTTYPE=TEXT/HTML:
+CATEGORIES:General
+URL;VALUE=URI:https://hydeparklibrary.org/mc-events/christmas-library-close
+ d/
+METHOD:PUBLISH
+END:VEVENT
+BEGIN:VEVENT
+UID:11774-243
+DTSTAMP:20261209T002818Z
+SUMMARY:Writer's Group
+LOCATION:Hyde Park Library Annex 2 Main St  Hyde Park New York 12538
+RRULE:FREQ=MONTHLY;BYDAY=4MO;UNTIL=20271231T000000Z
+DTSTART;TZID=America/New_York:20261228T180000
+DTEND;TZID=America/New_York:20261228T193000
+X-ALT-DESC;FMTTYPE=TEXT/HTML:Share Your Writing • Receive Feedback • Bu
+ ild Community &amp;nbsp\; How It Works Bring printed copies of a piece you'd l
+ ike feedback on. You may share one of the following: A poem A short essa
+ y (5 pages or fewer) A short short story (5 pages or fewer) Each participa
+ nt will read their work aloud\, followed by a group&amp;hellip\;
+CATEGORIES:Adult
+URL;VALUE=URI:https://hydeparklibrary.org/mc-events/writers-group-2/?mc_id=
+ 11774
+METHOD:PUBLISH
+END:VEVENT
+BEGIN:VEVENT
+UID:10849-257
+DTSTAMP:20261209T002818Z
+SUMMARY:New Year's - Library Closed
+LOCATION:
+DTSTART;TZID=America/New_York;VALUE=DATE:20261231
+DTEND;TZID=America/New_York;VALUE=DATE:20270102
+X-ALT-DESC;FMTTYPE=TEXT/HTML:
+CATEGORIES:General
+URL;VALUE=URI:https://hydeparklibrary.org/mc-events/new-years-library-close
+ d/
+METHOD:PUBLISH
+END:VEVENT
+BEGIN:VEVENT
+UID:10849-257
+DTSTAMP:20261209T002818Z
+SUMMARY:New Year's - Library Closed
+LOCATION:
+DTSTART;TZID=America/New_York;VALUE=DATE:20261231
+DTEND;TZID=America/New_York;VALUE=DATE:20270102
+X-ALT-DESC;FMTTYPE=TEXT/HTML:
+CATEGORIES:General
+URL;VALUE=URI:https://hydeparklibrary.org/mc-events/new-years-library-close
+ d/
+METHOD:PUBLISH
+END:VEVENT
+END:VCALENDAR
