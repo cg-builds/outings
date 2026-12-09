@@ -88,9 +88,11 @@ function readFeed(feed: Feed, ctx: AdapterContext): EventInput[] {
     }
 
     const iterator = event.iterator();
+    let produced = 0;
     for (let i = 0; i < MAX_OCCURRENCES_PER_EVENT; i++) {
       const next = iterator.next();
       if (!next) break;
+      produced++;
       const day = dateOf(next);
       if (day > feed.to) break;
       if (day < feed.from) continue;
@@ -106,6 +108,12 @@ function readFeed(feed: Feed, ctx: AdapterContext): EventInput[] {
           vevent,
         ),
       );
+    }
+    // RFC 5545: DTSTART is always the first instance. Some feeds (My Calendar) send an RRULE
+    // whose UNTIL is before DTSTART, which makes the rule yield nothing; keep the DTSTART date.
+    const start = event.startDate;
+    if (produced === 0 && start && inRange(dateOf(start), feed)) {
+      out.push(toEvent(event, vevent, start, event.endDate, categories, ctx));
     }
   }
   return out;
