@@ -138,8 +138,14 @@ async function runSource(
     const valid: EventInput[] = [];
     for (const raw of output.events) {
       const parsed = eventInputSchema.safeParse(raw);
-      if (parsed.success) valid.push(parsed.data);
-      else report.invalid++;
+      if (parsed.success) {
+        const e = parsed.data;
+        valid.push(
+          e.indoor_outdoor === null && source.venue_setting
+            ? { ...e, indoor_outdoor: source.venue_setting }
+            : e,
+        );
+      } else report.invalid++;
     }
     report.found = valid.length;
     if (report.invalid > 0) messages.push(`${report.invalid} events failed validation`);

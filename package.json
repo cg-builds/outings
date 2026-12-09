@@ -22,7 +22,10 @@
     "catch-up": "node src/cli.ts catch-up",
     "schedule": "node src/cli.ts schedule",
     "eval": "node src/cli.ts eval",
-    "extract": "node src/cli.ts extract"
+    "extract": "node src/cli.ts extract",
+    "plan": "node src/cli.ts plan",
+    "digest": "node src/cli.ts digest",
+    "export-ics": "node src/cli.ts export-ics"
   },
   "dependencies": {
     "better-sqlite3": "^13.2.0",

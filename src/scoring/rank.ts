@@ -41,6 +41,9 @@ export interface EventRow {
   registration_url: string | null;
   image_url: string | null;
   first_seen: string;
+  all_day: number | null;
+  /** "indoor", "outdoor" or "both" when the source says; null otherwise. */
+  indoor_outdoor: string | null;
   /** 1 when the family marked it "we're going". */
   going: number;
 }
@@ -89,7 +92,7 @@ export function rankUpcoming(db: Db, settings: Settings, options: RankOptions): 
         e.starts_at, e.ends_at, e.status, e.venue_name, e.address, e.town, e.lat, e.lng,
         e.cost_type, e.cost_amount_cents, e.cost_text, e.age_min_months, e.age_max_months,
         e.age_text, e.series_key, e.registration, e.registration_opens_at, e.registration_url,
-        e.image_url, e.first_seen, COALESCE(p.going, 0) AS going
+        e.image_url, e.first_seen, e.all_day, e.indoor_outdoor, COALESCE(p.going, 0) AS going
        FROM events e JOIN sources s ON s.id = e.source_id
        LEFT JOIN plans p ON p.event_id = e.id
        WHERE COALESCE(e.ends_at, e.starts_at) >= ? AND e.starts_at < ?

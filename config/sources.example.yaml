@@ -7,6 +7,8 @@
 #
 # categories: keep only events with at least one of these categories (leave out to keep all).
 # default_venue: used when an event does not name its own venue.
+# venue_setting: indoor or outdoor, for sources whose events are all in one kind of place
+#   (a library). Listings that say otherwise win. Used by the rain plan.
 
 sources:
   - id: hyde-park-library
@@ -14,6 +16,7 @@ sources:
     adapter: ics
     url: https://hydeparklibrary.org/feed/my-calendar-ics/
     month_params: true
+    venue_setting: indoor
     default_venue:
       name: Hyde Park Free Library
       address: 2 Main Street, Hyde Park, NY 12538
@@ -23,6 +26,7 @@ sources:
     name: Mid-Hudson Discovery Museum
     adapter: tec-rest
     url: https://mhdm.org/wp-json/tribe/events/v1/events
+    venue_setting: indoor
     default_venue:
       name: Mid-Hudson Discovery Museum
       address: 75 North Water Street, Poughkeepsie, NY 12601

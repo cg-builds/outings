@@ -28,6 +28,8 @@ export const sourceSchema = z
     category_id: z.number().int().positive().optional(),
     /** Used when an event gives no venue of its own. */
     default_venue: venueSchema.optional(),
+    /** Events from this source are indoors (or outdoors) unless the listing says otherwise. */
+    venue_setting: z.enum(["indoor", "outdoor"]).optional(),
     /** newsletter: the mail address to log in with. The app password is a saved secret. */
     user: z.string().min(3).optional(),
     /** newsletter: read messages from the last this many days. */
@@ -110,6 +112,10 @@ export const settingsSchema = z
       .strict()
       .prefault({ label: "Hyde Park, NY" }),
     kids: z.array(kidSchema).default([]),
+    /** Meal windows the weekend planner keeps free. Empty means no meal check. */
+    meals: z
+      .array(z.object({ name: z.string().min(1), start: hhmm, end: hhmm }).strict())
+      .default([]),
     drive: z
       .object({
         /** Events farther than this are left out. */
@@ -118,6 +124,23 @@ export const settingsSchema = z
         road_factor: z.number().min(1).max(3).default(1.3),
         /** Average driving speed for the estimate, door to door. */
         average_mph: z.number().min(10).max(80).default(40),
+      })
+      .strict()
+      .prefault({}),
+    digest: z
+      .object({
+        /** Send the weekly email from the daily task. Off until the setup wizard fills this in. */
+        enabled: z.boolean().default(false),
+        /** Your address; the email is sent from and to it. Placeholder until set. */
+        from: z.string().min(3).nullable().default(null),
+        to: z.string().min(3).nullable().default(null),
+        smtp_host: z.string().min(1).default("smtp.gmail.com"),
+        /** Implicit TLS. Gmail: 465. */
+        smtp_port: z.number().int().min(1).max(65535).default(465),
+        /** Days between digests. */
+        every_days: z.number().int().min(1).max(31).default(7),
+        /** Address of the board for "open in Outings" links. */
+        board_url: z.url().default("http://localhost:4517"),
       })
       .strict()
       .prefault({}),

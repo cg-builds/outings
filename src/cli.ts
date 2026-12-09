@@ -9,8 +9,11 @@ import {
 } from "node:fs";
 import { dirname, join } from "node:path";
 import { pageText } from "./adapters/llm-page.ts";
+import { toIcs } from "./calendar/ics.ts";
 import { ConfigError, loadConfig } from "./config/load.ts";
+import type { Kid, Settings } from "./config/schema.ts";
 import { openDb } from "./db/index.ts";
+import { digestFor, isDigestDue, sendDigest, writePreview } from "./digest/send.ts";
 import { localDate } from "./events/time.ts";
 import { PoliteFetcher } from "./fetch/polite.ts";
 import { Geocoder, resolveHome } from "./geo/geocode.ts";
@@ -21,6 +24,8 @@ import { Ollama } from "./llm/ollama.ts";
 import { parseMessage } from "./mail/mime.ts";
 import { getSecret } from "./mail/secrets.ts";
 import { resolvePaths } from "./paths.ts";
+import { buildWeek, type Week } from "./planner/week.ts";
+import { clock } from "./planner/weekend.ts";
 import {
   installScript,
   removeScript,
@@ -29,6 +34,7 @@ import {
   TASK_NAME,
 } from "./schedule/windows.ts";
 import { type RankedEvent, rankUpcoming } from "./scoring/rank.ts";
+import { ageInMonths } from "./scoring/score.ts";
 import { enrichUpcoming } from "./sync/enrich.ts";
 import { isSyncDue, lastGoodRunAt, sourceHealth } from "./sync/health.ts";
 import { acquireLock, LockHeldError } from "./sync/lock.ts";
@@ -42,7 +48,12 @@ const USAGE = `Usage:
   outings list [--kid NAME] [--age-months N] [--days 14] [--all]
                                                        ranked events for a kid
   outings serve [--port 4517]                          open the board at http://localhost:4517
-  outings schedule install [--time HH:MM] | remove | status`;
+  outings schedule install [--time HH:MM] | remove | status
+  outings plan [--kid NAME]                            this weekend's plan with weather
+  outings digest --preview | --send                    weekly email (preview writes an HTML file)
+  outings export-ics [--going] [--days 14] [--out FILE] calendar file of picks or "we're going"
+  outings extract --url URL | --file PATH              try the local LLM on a page, email or flyer
+  outings eval build | run --models a,b | report       LLM extraction eval`;
 
 const paths = resolvePaths();
 
@@ -132,7 +143,129 @@ async function catchUp(trigger: Trigger): Promise<number> {
     return 0;
   }
   log(`Catch-up: last good run ${last ?? "never"}. Syncing.`);
-  return sync(trigger === "manual" ? "catch-up" : trigger);
+  const code = await sync(trigger === "manual" ? "catch-up" : trigger);
+  if (isDigestDue(config.settings, paths.dataDir, new Date())) {
+    try {
+      await digest(["--send"]);
+    } catch (err) {
+      log(`Digest not sent: ${(err as Error).message}`);
+    }
+  }
+  return code;
+}
+
+function pickKid(settings: Settings, name: string | undefined): Kid | null {
+  if (!name) return settings.kids[0] ?? null;
+  const kid = settings.kids.find((k) => k.name.toLowerCase() === name.toLowerCase());
+  if (!kid) throw new ConfigError(`No kid named "${name}" in settings.yaml.`);
+  return kid;
+}
+
+async function loadWeek(args: string[]): Promise<{ week: Week; settings: Settings }> {
+  const { settings } = loadConfig(paths.configDir);
+  const db = openDb(paths.dbFile);
+  try {
+    const fetcher = new PoliteFetcher({
+      cacheDir: paths.cacheDir,
+      minIntervalMs: settings.request_interval_ms,
+    });
+    const home = await resolveHome(new Geocoder(db, fetcher, settings), settings);
+    const week = await buildWeek({
+      db,
+      settings,
+      fetcher,
+      home,
+      now: new Date(),
+      kid: pickKid(settings, flag(args, "--kid")),
+    });
+    return { week, settings };
+  } finally {
+    db.close();
+  }
+}
+
+async function plan(args: string[]): Promise<number> {
+  const { week } = await loadWeek(args);
+  if (week.weatherNote) console.log(`Weather: ${week.weatherNote}`);
+  for (const day of week.plan) {
+    const wx = day.weather
+      ? `  ${day.weather.forecast}, ${day.weather.precipChance ?? "?"}% rain${day.weather.wet ? "  (rain plan)" : ""}`
+      : "";
+    console.log(`
+${day.date}${wx}`);
+    if (day.stops.length === 0 && day.anyTime.length === 0)
+      console.log("  Nothing recommended yet.");
+    for (const s of day.stops) {
+      const leave = s.leaveBy !== null ? `leave ${clock(s.leaveBy)}, ` : "";
+      const drive =
+        s.driveFromPrevious !== null ? `${s.driveFromPrevious} min drive` : "drive unknown";
+      console.log(
+        `  ${s.start !== null ? clock(s.start) : "any time"}  ${s.ranked.event.title}  (${leave}${drive})`,
+      );
+      for (const w of s.warnings) console.log(`      ! ${w}`);
+    }
+    for (const r of day.anyTime) console.log(`  any time  ${r.event.title}`);
+    for (const r of day.rainPlan) console.log(`  rain plan  ${r.event.title} (indoors)`);
+  }
+  if (week.radar.length > 0) {
+    console.log("\nBook ahead");
+    for (const x of week.radar)
+      console.log(
+        `  ${x.when}  ${x.kind}  ${x.ranked.event.title}${x.moreDates.length ? `  (+${x.moreDates.length} more date${x.moreDates.length === 1 ? "" : "s"})` : ""}`,
+      );
+  }
+  return 0;
+}
+
+async function digest(args: string[]): Promise<number> {
+  const { week, settings } = await loadWeek(args);
+  const d = digestFor(week, settings);
+  if (args.includes("--send")) {
+    await sendDigest(
+      d,
+      settings,
+      getSecret(paths.configDir, "smtp:digest"),
+      paths.dataDir,
+      new Date(),
+    );
+    log(`Digest sent to ${settings.digest.to}: ${d.subject}`);
+    return 0;
+  }
+  const file = writePreview(d, paths.dataDir);
+  console.log(`${d.subject}
+Preview: ${file}
+Nothing was sent. Use --send to email it.`);
+  return 0;
+}
+
+function exportIcs(args: string[]): number {
+  const { settings } = loadConfig(paths.configDir);
+  const days = Number(flag(args, "--days") ?? 14);
+  if (!(Number.isInteger(days) && days > 0 && days <= 120))
+    throw new ConfigError("--days must be 1 to 120");
+  const db = openDb(paths.dbFile);
+  try {
+    const today = localDate(new Date(), settings.timezone);
+    const kid = pickKid(settings, flag(args, "--kid"));
+    const ranked = rankUpcoming(db, settings, {
+      today,
+      days,
+      kid,
+      ageMonths: kid?.birthdate ? ageInMonths(kid.birthdate, today) : null,
+      home: null,
+    });
+    const going = args.includes("--going");
+    const events = ranked
+      .filter((r) => (going ? r.event.going === 1 : r.recommended))
+      .map((r) => r.event);
+    const out =
+      flag(args, "--out") ?? join(paths.dataDir, going ? "outings-going.ics" : "outings-picks.ics");
+    writeFileSync(out, toIcs(events));
+    console.log(`Wrote ${events.length} events to ${out}`);
+    return 0;
+  } finally {
+    db.close();
+  }
 }
 
 function sources(): number {
@@ -449,6 +582,12 @@ async function main(argv: string[]): Promise<number> {
       return evaluate(rest);
     case "extract":
       return extract(rest);
+    case "plan":
+      return plan(rest);
+    case "digest":
+      return digest(rest);
+    case "export-ics":
+      return exportIcs(rest);
     default:
       console.log(USAGE);
       return command ? 2 : 0;

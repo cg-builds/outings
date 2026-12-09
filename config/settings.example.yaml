@@ -33,6 +33,10 @@ kids:
     # nap:
     #   start: "13:00"
     #   end: "15:00"
+# Meal windows the weekend planner keeps free (placeholders; leave empty for no check).
+meals: []
+# meals:
+#   - { name: lunch, start: "12:00", end: "13:00" }
 # Drive time is estimated as straight line distance times road_factor at average_mph.
 # Events beyond max_minutes are left out; long drives need a very high score.
 drive:
@@ -44,3 +48,18 @@ drive:
 # Turn off to skip all lookups; distances then show as unknown.
 geocoding:
   enabled: true
+
+# Weekly digest email over your own SMTP. The app password is saved by the setup wizard
+# (encrypted for your Windows account), never in this file.
+digest:
+  enabled: false
+  from: null # placeholder: you@example.com
+  to: null # placeholder: you@example.com
+  smtp_host: smtp.gmail.com
+  smtp_port: 465
+  every_days: 7
+# Local LLM (Ollama, free) for pages without a feed, newsletters and flyers.
+llm:
+  url: http://127.0.0.1:11434
+  model: qwen3.8:27b
+  vision_model: qwen3.8:27b
