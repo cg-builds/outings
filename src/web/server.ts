@@ -20,6 +20,8 @@ const STATIC: Record<string, { file: string; type: string }> = {
   "/app.css": { file: "app.css", type: "text/css; charset=utf-8" },
   "/app.js": { file: "app.js", type: "text/javascript; charset=utf-8" },
   "/cork.svg": { file: "cork.svg", type: "image/svg+xml" },
+  "/stamp-grain.svg": { file: "stamp-grain.svg", type: "image/svg+xml" },
+  "/tape.svg": { file: "tape.svg", type: "image/svg+xml" },
 };
 
 const CSP = [

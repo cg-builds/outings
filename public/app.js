@@ -157,7 +157,8 @@ function stampsFor(c) {
 function paperFor(c) {
   const s = c.source.toLowerCase();
   if (s.includes("library")) return "paper-index";
-  if (s.includes("museum")) return ["paper-gold", "paper-mint", "paper-sky"][c.id % 3];
+  // Never a post-it hue: board paper must not read as a status color.
+  if (s.includes("museum")) return c.id % 2 ? "paper-manila" : "paper-newsprint";
   return "paper-kraft";
 }
 
@@ -197,7 +198,7 @@ function flyer(c, index) {
     c.id % 4 === 1
       ? h("span", {
           className: "tape",
-          style: { "--tr": tilt(c.id + 3, 5) },
+          style: { "--tr": tilt(c.id + 3, 5), "--tw": `${70 + ((c.id * 7) % 50)}px` },
           "aria-hidden": "true",
         })
       : h("span", { className: `pin${c.id % 5 === 2 ? " brass" : ""}`, "aria-hidden": "true" });
@@ -213,13 +214,6 @@ function flyer(c, index) {
       onclick: (e) => openCard(c.id, e.currentTarget),
     },
     holder,
-    featured
-      ? h(
-          "p",
-          { className: "featured-label" },
-          state.range === "1" ? "Best pick today" : "Best pick on the board",
-        )
-      : null,
     h("p", { className: "flyer-when" }, whenShort(c)),
     h("h2", { className: "flyer-title" }, c.title),
     h("p", { className: "flyer-where" }, [c.venue, c.town].filter(Boolean).join(", ") || c.source),
@@ -312,11 +306,7 @@ function postit(c) {
         onclick: (e) => openCard(c.id, e.currentTarget),
       },
       kind.label ? h("span", { className: "postit-label" }, kind.label) : null,
-      h(
-        "span",
-        { className: "postit-title" },
-        c.title.length > 60 ? `${c.title.slice(0, 57)}...` : c.title,
-      ),
+      h("span", { className: "postit-title" }, c.title),
       h(
         "span",
         { className: "postit-time" },
@@ -357,6 +347,7 @@ function legend() {
     ["green", "We're going"],
     ["blue", "A regular"],
     ["orange", "Worth the drive"],
+    ["plain", "No label: on the list, nothing special"],
   ];
   return h(
     "ul",

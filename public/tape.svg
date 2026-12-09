@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="28" viewBox="0 0 120 28" preserveAspectRatio="none">
+  <title>Masking tape</title>
+  <!-- A strip of masking tape with torn, zigzag ends and a faint crepe texture. -->
+  <filter id="crepe" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.04 0.9" numOctaves="1" seed="9" />
+    <feColorMatrix type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.45  0 0 0 0 0.3  0 0 0 0.35 0" />
+    <feComposite in2="SourceGraphic" operator="in" />
+  </filter>
+  <path id="strip" d="M3 1 L6 4 L2 7 L5 10 L1 13 L5 16 L2 19 L6 22 L3 25 L5 27 L115 27 L118 24 L114 21 L119 18 L115 15 L118 12 L114 9 L119 6 L116 3 L118 1 Z" fill="#efe5c8" fill-opacity="0.82" />
+  <use href="#strip" filter="url(#crepe)" />
+</svg>
