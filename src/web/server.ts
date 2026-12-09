@@ -11,6 +11,7 @@ import {
   rightNow,
   setGoing,
 } from "./api.ts";
+import { FONT_FILES } from "./fonts.ts";
 
 export const publicDir = join(import.meta.dirname, "..", "..", "public");
 
@@ -27,8 +28,8 @@ const STATIC: Record<string, { file: string; type: string }> = {
 const CSP = [
   "default-src 'self'",
   "img-src 'self' https: data:",
-  "style-src 'self' https://fonts.googleapis.com",
-  "font-src https://fonts.gstatic.com",
+  "style-src 'self'",
+  "font-src 'self'",
   "script-src 'self'",
   "connect-src 'self'",
   "frame-ancestors 'none'",
@@ -39,7 +40,7 @@ const CSP = [
 function send(
   res: ServerResponse,
   status: number,
-  body: string,
+  body: string | Buffer,
   type = "application/json; charset=utf-8",
   extra: Record<string, string> = {},
 ): void {
@@ -97,6 +98,12 @@ export async function handle(
   const url = new URL(req.url ?? "/", `http://localhost:${port}`);
   const path = url.pathname;
   const kid = url.searchParams.get("kid");
+
+  const font = FONT_FILES[path];
+  if (font && req.method === "GET") {
+    send(res, 200, readFileSync(font), "font/woff2");
+    return;
+  }
 
   const asset = STATIC[path];
   if (asset && req.method === "GET") {

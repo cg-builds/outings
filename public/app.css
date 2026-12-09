@@ -1,3 +1,52 @@
+/* Self-hosted from @fontsource (latin subset), served by the app at /fonts/. */
+@font-face {
+  font-family: "Bowlby One";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/bowlby-one-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Courier Prime";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/courier-prime-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Courier Prime";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/courier-prime-latin-400-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Courier Prime";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/courier-prime-latin-700-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Caveat";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/caveat-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Caveat";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/caveat-latin-700-normal.woff2") format("woff2");
+}
+
 /* Outings: a community bulletin board. Rules in docs/DESIGN.md. */
 
 :root {
@@ -302,9 +351,12 @@ main {
 /* Library: ruled index card. Museum: manila or newsprint. County: kraft flyer.
    No board paper uses a post-it hue, so paper color never reads as a status. */
 
-/* Text sits on the rules: every line is one rule pitch, starting at the top padding. */
+/* Ruled paper. Every line of text is exactly one rule pitch tall and every gap is a whole
+   number of pitches, so each line sits in its own band and no rule runs through letters.
+   The rule is the last pixel of each band; the red rule closes the first band. */
 .flyer.paper-index {
-  --pitch: 1.55rem;
+  --pitch: 1.625rem;
+  padding-top: var(--pitch);
   background-color: var(--index);
   background-image:
     linear-gradient(var(--rule-red), var(--rule-red)),
@@ -317,8 +369,8 @@ main {
     100% 1px,
     100% var(--pitch);
   background-position:
-    0 calc(1.5rem + var(--pitch) - 1px),
-    0 1.5rem;
+    0 calc(2 * var(--pitch) - 1px),
+    0 var(--pitch);
   background-repeat: no-repeat, repeat-y;
 }
 
@@ -326,15 +378,42 @@ main {
 .flyer.paper-index .flyer-title,
 .flyer.paper-index .flyer-where,
 .flyer.paper-index .flyer-facts,
-.flyer.paper-index .flyer-note {
+.flyer.paper-index .flyer-note,
+.flyer.paper-index .stamps {
   margin: 0;
   line-height: var(--pitch);
 }
 
-.flyer.paper-index .stamps {
-  margin: 0;
-  padding: 0.12rem 0;
-  min-height: var(--pitch);
+/* Sizes chosen so each font's letters fit inside one band. Bowlby One and Caveat set their
+   baseline low in the line box, so they are lifted a little to centre the ink in the band. */
+.flyer.paper-index .flyer-title {
+  position: relative;
+  top: -2px;
+  font-size: 1.15rem;
+}
+
+.flyer.paper-index .flyer-note {
+  position: relative;
+  top: -1px;
+  font-size: 1.25rem;
+}
+
+/* Stamps on ruled paper: one band per row, the stamp drawn inside it, tilted only a hair. */
+.paper-index .stamps,
+.full-body .stamps {
+  gap: 0 0.6rem;
+  padding: 0;
+}
+
+.paper-index .stamp,
+.full-body .stamp {
+  box-sizing: border-box;
+  height: calc(var(--pitch) - 10px);
+  margin-block: 5px;
+  padding-block: 0;
+  line-height: calc(var(--pitch) - 14px);
+  outline-offset: 1px;
+  transform: rotate(clamp(-1deg, var(--sr, -1deg), 1deg));
 }
 
 .flyer.paper-manila {
@@ -490,6 +569,14 @@ main {
 
   .flyer.featured .flyer-when {
     font-size: 0.95rem;
+  }
+
+  .flyer.paper-index.featured {
+    padding-top: var(--pitch);
+  }
+
+  .flyer.paper-index.featured .flyer-title {
+    font-size: 1.3rem;
   }
 }
 
@@ -744,16 +831,33 @@ main {
   position: relative;
   max-height: calc(100dvh - 2rem);
   overflow-y: auto;
+  --pitch: 1.75rem;
   background-color: var(--index);
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0 1.75rem,
-    var(--rule) 1.75rem calc(1.75rem + 1px)
-  );
-  background-attachment: local;
   box-shadow: var(--shadow-lift);
   padding: 1.6rem clamp(1rem, 4vw, 2.2rem) 1.6rem;
-  line-height: 1.75rem;
+  line-height: var(--pitch);
+}
+
+/* The ruled part of the full card starts right under the red rule. */
+.full-body {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 calc(var(--pitch) - 1px),
+    var(--rule) calc(var(--pitch) - 1px) var(--pitch)
+  );
+}
+
+.full-card .full-body > * {
+  margin: 0;
+  padding-bottom: var(--pitch);
+}
+
+.full-card .full-body > :last-child {
+  padding-bottom: 0;
+}
+
+.full-body .stamps {
+  margin: 0;
 }
 
 .full-card .close {
@@ -779,7 +883,7 @@ main {
 
 /* The card's head sits on clean stock above the red rule, like a real index card. */
 .full-head {
-  margin: -1.6rem calc(-1 * clamp(1rem, 4vw, 2.2rem)) 1.1rem;
+  margin: -1.6rem calc(-1 * clamp(1rem, 4vw, 2.2rem)) 0;
   padding: 1.6rem clamp(1rem, 4vw, 2.2rem) 0.9rem;
   padding-right: calc(44px + 0.75rem);
   background: var(--index);
@@ -827,10 +931,11 @@ main {
 }
 
 .why {
-  margin: 0.5rem 0 1rem;
+  position: relative;
+  top: -2px;
   font-family: var(--hand);
-  font-size: 1.45rem;
-  line-height: 1.75rem;
+  font-size: 1.35rem;
+  line-height: var(--pitch);
   color: var(--stamp-blue);
 }
 
@@ -976,8 +1081,9 @@ main {
     grid-template-columns: 1fr;
   }
 
+  /* Label and value each take one rule; no half-line gap, so lines stay on the rules. */
   .facts dd {
-    margin-bottom: 0.5rem;
+    margin-bottom: 0;
   }
 }
 

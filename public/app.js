@@ -542,52 +542,61 @@ function renderFullCard(c) {
       h("p", { className: "full-when" }, whenLong(c)),
       h("h2", { className: "full-title", id: "full-title" }, c.title),
     ),
+    // Everything on the ruled part of the card; its rules start at its own top edge.
     h(
-      "dl",
-      { className: "facts" },
-      fact("Where", where, "The source didn't say."),
-      fact(
-        "Drive",
-        c.driveMinutes === null ? null : `about ${c.driveMinutes} min each way (estimate)`,
-        "Unknown: the place couldn't be located.",
+      "div",
+      { className: "full-body" },
+      h(
+        "dl",
+        { className: "facts" },
+        fact("Where", where, "The source didn't say."),
+        fact(
+          "Drive",
+          c.driveMinutes === null ? null : `about ${c.driveMinutes} min each way (estimate)`,
+          "Unknown: the place couldn't be located.",
+        ),
+        fact("Cost", c.costText, "The source didn't say."),
+        fact("Ages", c.ageText, "The source didn't say."),
+        fact(
+          "Book ahead",
+          c.needsBooking
+            ? c.registrationOpensAt
+              ? ticketsLabel(c)
+              : "Yes, the listing says to register or get tickets."
+            : null,
+          "Not mentioned in the listing.",
+        ),
+        fact("From", c.source, ""),
       ),
-      fact("Cost", c.costText, "The source didn't say."),
-      fact("Ages", c.ageText, "The source didn't say."),
-      fact(
-        "Book ahead",
-        c.needsBooking
-          ? c.registrationOpensAt
-            ? ticketsLabel(c)
-            : "Yes, the listing says to register or get tickets."
-          : null,
-        "Not mentioned in the listing.",
-      ),
-      fact("From", c.source, ""),
-    ),
-    stampsFor(c).length
-      ? h(
-          "ul",
-          { className: "stamps", "aria-label": "Labels" },
-          stampsFor(c).map((s, i) =>
-            h("li", { className: `stamp ${s.tone}`, style: { "--sr": tilt(c.id + i, 4) } }, s.text),
-          ),
-        )
-      : null,
-    why.length
-      ? h(
-          "div",
-          { className: "why" },
-          h("p", { style: { margin: "0" } }, `Why it scored ${c.score} (needs ${c.required}):`),
-          h(
+      stampsFor(c).length
+        ? h(
             "ul",
-            {},
-            why.map((w) => h("li", {}, w)),
-          ),
-        )
-      : null,
-    c.description
-      ? h("p", { className: "description" }, c.description)
-      : h("p", { className: "description unknown" }, "No description from the source."),
+            { className: "stamps", "aria-label": "Labels" },
+            stampsFor(c).map((s, i) =>
+              h(
+                "li",
+                { className: `stamp ${s.tone}`, style: { "--sr": tilt(c.id + i, 4) } },
+                s.text,
+              ),
+            ),
+          )
+        : null,
+      why.length
+        ? h(
+            "div",
+            { className: "why" },
+            h("p", { style: { margin: "0" } }, `Why it scored ${c.score} (needs ${c.required}):`),
+            h(
+              "ul",
+              {},
+              why.map((w) => h("li", {}, w)),
+            ),
+          )
+        : null,
+      c.description
+        ? h("p", { className: "description" }, c.description)
+        : h("p", { className: "description unknown" }, "No description from the source."),
+    ),
     h(
       "div",
       { className: "actions" },

@@ -29,6 +29,9 @@
     "demo": "node src/cli.ts demo"
   },
   "dependencies": {
+    "@fontsource/bowlby-one": "^5.3.1",
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/courier-prime": "^5.3.1",
     "better-sqlite3": "^13.2.0",
     "cheerio": "^1.2.0",
     "ical.js": "^2.2.1",

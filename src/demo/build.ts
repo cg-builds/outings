@@ -5,6 +5,7 @@ import type { Settings } from "../config/schema.ts";
 import type { Db } from "../db/index.ts";
 import type { LatLng } from "../geo/distance.ts";
 import { type ApiContext, type Card, fullCard, listEvents, localToday, meta } from "../web/api.ts";
+import { FONT_FILES } from "../web/fonts.ts";
 
 /**
  * A read-only demo: one HTML file with the board, calendar and full cards, built from a snapshot
@@ -87,7 +88,12 @@ export function buildDemo(options: DemoOptions): { html: string; events: number 
   const css = read("app.css")
     .replace(/url\("\/cork\.svg"\)/g, `url("${svg("cork.svg")}")`)
     .replace(/url\("\/stamp-grain\.svg"\)/g, `url("${svg("stamp-grain.svg")}")`)
-    .replace(/url\("\/tape\.svg"\)/g, `url("${svg("tape.svg")}")`);
+    .replace(/url\("\/tape\.svg"\)/g, `url("${svg("tape.svg")}")`)
+    .replace(/url\("(\/fonts\/[a-z0-9-]+\.woff2)"\)/g, (_m, path: string) => {
+      const file = FONT_FILES[path];
+      if (!file) throw new Error(`demo: no font file for ${path}`);
+      return `url("data:font/woff2;base64,${readFileSync(file).toString("base64")}")`;
+    });
   const js = read("app.js");
 
   // Answers the app's own API calls from the snapshot. "Right now" and "we're going" need the
@@ -138,7 +144,7 @@ window.OUTINGS_DEMO = ${JSON.stringify(snapshot).replace(/</g, "\\u003c")};
     "<title>Outings</title>",
     '<title>Outings demo</title>\n    <meta name="claude:search" content="A read-only demo of Outings, a cork bulletin board of kid friendly local events. Browse pinned index cards, a post-it calendar and full event cards with drive times, ages, cost and why each one scored. Built from a snapshot of real public event listings." />',
   );
-  if (/https?:\/\/fonts\./.test(html) || /src="\//.test(html))
+  if (/https?:\/\/fonts\./.test(html) || /src="\//.test(html) || /url\("\//.test(html))
     throw new Error("demo still loads something from outside");
   return { html, events: all.length };
 }
