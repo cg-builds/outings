@@ -1,0 +1,23 @@
+[
+  {
+    "place_id": 356299067,
+    "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+    "osm_type": "relation",
+    "osm_id": 175942,
+    "lat": "41.9267604",
+    "lon": "-73.9127630",
+    "category": "boundary",
+    "type": "administrative",
+    "place_rank": 16,
+    "importance": 0.462786696392632,
+    "addresstype": "town",
+    "name": "Village of Rhinebeck",
+    "display_name": "Village of Rhinebeck, Town of Rhinebeck, Dutchess County, New York, United States",
+    "boundingbox": [
+      "41.9185290",
+      "41.9396910",
+      "-73.9212040",
+      "-73.8967910"
+    ]
+  }
+]

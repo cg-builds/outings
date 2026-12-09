@@ -19,6 +19,11 @@ export interface GetOptions {
   accept?: string;
   /** Serve from cache without asking the server if the cached copy is younger than this. */
   maxAgeMs?: number;
+  /**
+   * For a documented public API whose own usage policy allows apps to call it (Nominatim).
+   * robots.txt is written for crawlers and is not applied; rate limit and user agent still are.
+   */
+  publicApi?: boolean;
 }
 
 /** What adapters depend on. Tests pass a fixture backed fake. */
@@ -96,8 +101,8 @@ export class PoliteFetcher implements Fetcher {
       }
     }
 
-    const rules = await this.robotsFor(parsed);
-    if (!rules.allows(parsed.pathname + parsed.search)) {
+    const rules = options.publicApi ? null : await this.robotsFor(parsed);
+    if (rules && !rules.allows(parsed.pathname + parsed.search)) {
       throw new FetchError(`robots.txt asks bots not to fetch ${url}`, url, null);
     }
 
