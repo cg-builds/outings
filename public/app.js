@@ -652,6 +652,165 @@ function renderSkeleton() {
   );
 }
 
+// ---------- weekend ----------
+
+function dayName(date) {
+  return new Date(`${date}T12:00:00`).toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "short",
+    day: "numeric",
+  });
+}
+
+function weatherLine(w) {
+  if (!w) return null;
+  const parts = [w.forecast];
+  if (w.high !== null) parts.push(`high ${w.high}°${w.unit ?? ""}`);
+  if (w.precipChance) parts.push(`${w.precipChance}% chance of rain`);
+  return parts.join(", ");
+}
+
+function openFrom(card) {
+  return (e) => openCard(card.id, e.currentTarget);
+}
+
+function stopItem(s, i) {
+  const c = s.card;
+  const drive =
+    s.driveFromPrevious === null
+      ? "drive unknown"
+      : `${s.driveFromPrevious} min ${i === 0 ? "from home" : "from the stop before"}`;
+  return h(
+    "li",
+    { className: "stop" },
+    h(
+      "p",
+      { className: "stop-time" },
+      s.start ?? "Any time",
+      s.end ? h("span", { className: "stop-end" }, ` to ${s.end}${s.endAssumed ? "?" : ""}`) : null,
+    ),
+    h(
+      "div",
+      { className: "stop-body" },
+      h("button", { type: "button", className: "stop-title", onclick: openFrom(c) }, c.title),
+      h(
+        "p",
+        { className: "stop-meta" },
+        [c.venue, s.leaveBy ? `leave by ${s.leaveBy}` : null, drive].filter(Boolean).join(" · "),
+      ),
+      s.warnings.length
+        ? h(
+            "ul",
+            { className: "stop-warn" },
+            s.warnings.map((w) => h("li", {}, w)),
+          )
+        : null,
+    ),
+  );
+}
+
+function miniList(title, cards, className) {
+  if (!cards.length) return null;
+  return h(
+    "div",
+    { className },
+    h("p", { className: "mini-title" }, title),
+    h(
+      "ul",
+      {},
+      cards.map((c) =>
+        h(
+          "li",
+          {},
+          h("button", { type: "button", className: "mini-link", onclick: openFrom(c) }, c.title),
+          h("span", { className: "mini-when" }, ` ${whenShort(c)}`),
+        ),
+      ),
+    ),
+  );
+}
+
+function renderWeekend(week) {
+  const days = week.days.map((d, i) =>
+    h(
+      "article",
+      { className: "day-sheet", style: { "--r": tilt(i + 7, 1.2) } },
+      h("span", { className: "pin", "aria-hidden": "true" }),
+      h("h2", { className: "day-name" }, dayName(d.date)),
+      d.weather
+        ? h("p", { className: `day-weather${d.weather.wet ? " wet" : ""}` }, weatherLine(d.weather))
+        : null,
+      d.stops.length
+        ? h("ol", { className: "stops" }, d.stops.map(stopItem))
+        : h("p", { className: "stop-none" }, "Nothing recommended fits this day yet."),
+      miniList("Open all day", d.anyTime, "any-time"),
+      miniList("If it rains, indoors instead", d.rainPlan, "rain-plan"),
+    ),
+  );
+  const radar = week.radar.length
+    ? h(
+        "section",
+        { className: "radar", "aria-label": "Book ahead" },
+        h("h2", { className: "radar-title" }, "Book ahead"),
+        h(
+          "ul",
+          { className: "radar-list" },
+          week.radar.map((x, i) =>
+            h(
+              "li",
+              {
+                className: `postit ${x.kind === "opens" ? "blue" : "pink"} radar-note`,
+                style: { "--r": tilt(x.card.id + i, 2) },
+              },
+              h(
+                "p",
+                { className: "radar-kind" },
+                x.kind === "opens"
+                  ? `Registration opens ${dayName(x.when)}`
+                  : `${dayName(x.when)}: book now`,
+              ),
+              h(
+                "button",
+                { type: "button", className: "radar-name", onclick: openFrom(x.card) },
+                x.card.title,
+              ),
+              x.moreDates.length
+                ? h("p", { className: "radar-more" }, `Also ${x.moreDates.map(dayName).join(", ")}`)
+                : null,
+            ),
+          ),
+        ),
+      )
+    : null;
+  const params = new URLSearchParams({ days: "31" });
+  if (state.kid) params.set("kid", state.kid);
+  const going = new URLSearchParams(params);
+  going.set("going", "1");
+  const exports = h(
+    "p",
+    { className: "exports" },
+    h(
+      "a",
+      { className: "action", href: `/api/calendar.ics?${going}`, download: "" },
+      "Our outings (.ics)",
+    ),
+    h(
+      "a",
+      { className: "action", href: `/api/calendar.ics?${params}`, download: "" },
+      "All picks, next month (.ics)",
+    ),
+  );
+  $("weekend").replaceChildren(
+    week.weatherNote ? h("p", { className: "weekend-note" }, week.weatherNote) : "",
+    h("div", { className: "day-sheets" }, days),
+    radar ?? "",
+    exports,
+  );
+  $("status").textContent = week.days.length
+    ? "This weekend, planned around drives, naps and meals."
+    : "";
+}
+
 function render() {
   const { keep } = rangeQuery();
   let cards = state.events.filter(keep);
@@ -659,6 +818,7 @@ function render() {
   const boardOn = state.view === "board" || state.now;
   $("board").hidden = !boardOn;
   $("calendar").hidden = boardOn;
+  $("weekend").hidden = true;
   if (boardOn) renderBoard(cards);
   else renderCalendar(cards);
   const label = state.now ? "starting in the next 3 hours" : "pinned";
@@ -674,6 +834,13 @@ async function load() {
   const params = new URLSearchParams();
   if (state.kid) params.set("kid", state.kid);
   try {
+    if (state.view === "weekend" && !state.now) {
+      $("board").hidden = true;
+      $("calendar").hidden = true;
+      $("weekend").hidden = false;
+      renderWeekend(await api(`/api/week?${params}`));
+      return;
+    }
     if (state.now) {
       const res = await api(`/api/now?${params}`);
       state.events = res.events;
@@ -687,7 +854,7 @@ async function load() {
     }
     render();
   } catch (err) {
-    $("board").replaceChildren(
+    $(state.view === "weekend" && !state.now ? "weekend" : "board").replaceChildren(
       emptyNote("Couldn't load the board", `${err.message} Is the Outings app still running?`),
     );
   }
@@ -700,11 +867,17 @@ function setView(view) {
   for (const [id, v] of [
     ["tab-board", "board"],
     ["tab-calendar", "calendar"],
+    ["tab-weekend", "weekend"],
   ]) {
     $(id).setAttribute("aria-selected", String(v === view));
   }
+  // The weekend plan has its own range and picks, so the board's filters don't apply there.
+  for (const id of ["range", "free-only", "show-all", "now-button"]) {
+    const el = $(id);
+    (el.closest("label") ?? el).hidden = view === "weekend";
+  }
   // The view lives in the address, so a bookmark or reload keeps it.
-  history.replaceState(null, "", view === "calendar" ? "#/calendar" : location.pathname);
+  history.replaceState(null, "", view === "board" ? location.pathname : `#/${view}`);
   load();
 }
 
@@ -745,6 +918,7 @@ async function init() {
 
   $("tab-board").addEventListener("click", () => setView("board"));
   $("tab-calendar").addEventListener("click", () => setView("calendar"));
+  $("tab-weekend").addEventListener("click", () => setView("weekend"));
   $("now-button").addEventListener("click", (e) => {
     state.now = !state.now;
     e.currentTarget.setAttribute("aria-pressed", String(state.now));
@@ -768,6 +942,7 @@ async function init() {
   });
   dialog.addEventListener("close", () => state.lastFocus?.focus?.());
   if (location.hash === "#/calendar") setView("calendar");
+  else if (location.hash === "#/weekend") setView("weekend");
   else await load();
   // #/event/123 opens that card, so links from the weekly digest land on it.
   const linked = /^#\/event\/(\d+)$/.exec(location.hash);

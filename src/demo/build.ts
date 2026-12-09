@@ -3,8 +3,17 @@ import { join } from "node:path";
 import { toIcs } from "../calendar/ics.ts";
 import type { Settings } from "../config/schema.ts";
 import type { Db } from "../db/index.ts";
+import type { Fetcher } from "../fetch/polite.ts";
 import type { LatLng } from "../geo/distance.ts";
-import { type ApiContext, type Card, fullCard, listEvents, localToday, meta } from "../web/api.ts";
+import {
+  type ApiContext,
+  type Card,
+  fullCard,
+  listEvents,
+  localToday,
+  meta,
+  weekView,
+} from "../web/api.ts";
 import { FONT_FILES } from "../web/fonts.ts";
 
 /**
@@ -25,6 +34,8 @@ export interface DemoOptions {
   settings: Settings;
   /** A generic point (the town center), never a family's address. */
   townCenter: LatLng | null;
+  /** For the weekend forecast at the town center (api.weather.gov); null leaves weather out. */
+  fetcher?: Fetcher | null;
   townLabel: string;
   now: Date;
   publicDir: string;
@@ -44,7 +55,7 @@ function scrub(card: Card): Card {
   return { ...card, going: false };
 }
 
-export function buildDemo(options: DemoOptions): { html: string; events: number } {
+export async function buildDemo(options: DemoOptions): Promise<{ html: string; events: number }> {
   const today = localToday(options.now, options.settings.timezone);
   const settings: Settings = {
     ...options.settings,
@@ -61,6 +72,7 @@ export function buildDemo(options: DemoOptions): { html: string; events: number 
     settings,
     home: options.townCenter,
     now: () => options.now,
+    fetcher: options.fetcher ?? null,
   };
 
   const all = listEvents(ctx, { kid: null, days: DAYS, all: true }).map(scrub);
@@ -80,8 +92,19 @@ export function buildDemo(options: DemoOptions): { html: string; events: number 
       icsUrl: dataUri("text/calendar", toIcs([row], options.now)),
     };
   }
-  const m = { ...meta(ctx), lastSync: null, demo: true };
-  const snapshot = { meta: m, all, picks, cards, today };
+  const m = { ...meta(ctx), demo: true };
+  const wk = await weekView(ctx, null);
+  const week = {
+    ...wk,
+    days: wk.days.map((d) => ({
+      ...d,
+      stops: d.stops.map((st) => ({ ...st, card: scrub(st.card) })),
+      rainPlan: d.rainPlan.map(scrub),
+      anyTime: d.anyTime.map(scrub),
+    })),
+    radar: wk.radar.map((x) => ({ ...x, card: scrub(x.card) })),
+  };
+  const snapshot = { meta: m, all, picks, cards, today, week };
 
   const read = (f: string) => readFileSync(join(options.publicDir, f), "utf8");
   const svg = (f: string) => dataUri("image/svg+xml", read(f));
@@ -111,6 +134,7 @@ window.OUTINGS_DEMO = ${JSON.stringify(snapshot).replace(/</g, "\\u003c")};
     if (init && init.method && init.method !== "GET") return reply({ error: "This is a read-only demo." }, 403);
     if (p === "/api/meta") return reply(D.meta);
     if (p === "/api/now") return reply({ napNow: false, events: [] });
+    if (p === "/api/week") return reply(D.week);
     if (p === "/api/events") {
       const days = Number(url.searchParams.get("days") || 14);
       const list = url.searchParams.get("all") === "1" ? D.all : D.picks;
@@ -130,7 +154,7 @@ window.OUTINGS_DEMO = ${JSON.stringify(snapshot).replace(/</g, "\\u003c")};
     .replace(
       /<link rel="stylesheet" href="\/app\.css" \/>/,
       () =>
-        `<style>\n${css}\n#now-button{display:none}\n.demo-note{margin:.5rem 0 0;font:700 .85rem/1.4 var(--type);color:#2b1d0e;background:#f3ead2;display:inline-block;padding:.35rem .6rem;box-shadow:0 1px 2px rgb(40 22 6/.25)}\n</style>`,
+        `<style>\n${css}\n#now-button{display:none!important}\n.exports{display:none}\n.demo-note{margin:.5rem 0 0;font:700 .85rem/1.4 var(--type);color:#2b1d0e;background:#f3ead2;display:inline-block;padding:.35rem .6rem;box-shadow:0 1px 2px rgb(40 22 6/.25)}\n</style>`,
     )
     .replace(
       /<script src="\/app\.js" defer><\/script>/,

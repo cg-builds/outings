@@ -34,7 +34,9 @@ export function registrationRadar(ranked: RankedEvent[], today: string, limit = 
     const show = normalizedTitle(r.event.title);
     const seen = byShow.get(show);
     if (seen) {
-      seen.moreDates.push(r.date);
+      // Two sessions on one day are one date to book for.
+      if (r.date !== seen.ranked.date && !seen.moreDates.includes(r.date))
+        seen.moreDates.push(r.date);
       continue;
     }
     const opens = r.event.registration_opens_at?.slice(0, 10) ?? null;

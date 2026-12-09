@@ -4,12 +4,14 @@ import { join } from "node:path";
 import { icsFileName } from "../calendar/ics.ts";
 import {
   type ApiContext,
+  bulkIcs,
   eventIcs,
   fullCard,
   listEvents,
   meta,
   rightNow,
   setGoing,
+  weekView,
 } from "./api.ts";
 import { FONT_FILES } from "./fonts.ts";
 
@@ -119,6 +121,19 @@ export async function handle(
     const days = intParam(url.searchParams.get("days"), 14, 1, 120);
     const all = url.searchParams.get("all") === "1";
     json(res, 200, { events: listEvents(ctx, { kid, days, all }) });
+    return;
+  }
+  if (path === "/api/week" && req.method === "GET") {
+    json(res, 200, await weekView(ctx, kid));
+    return;
+  }
+  if (path === "/api/calendar.ics" && req.method === "GET") {
+    const going = url.searchParams.get("going") === "1";
+    const days = intParam(url.searchParams.get("days"), 14, 1, 120);
+    const ics = bulkIcs(ctx, { kid, days, going });
+    send(res, 200, ics.body, "text/calendar; charset=utf-8", {
+      "Content-Disposition": `attachment; filename="${going ? "outings-going" : "outings-picks"}.ics"`,
+    });
     return;
   }
   if (path === "/api/now" && req.method === "GET") {

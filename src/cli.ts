@@ -256,10 +256,11 @@ async function demo(args: string[]): Promise<number> {
       home: { label: town, lat: null, lng: null },
     });
     const root = dirname(import.meta.dirname);
-    const { html, events } = buildDemo({
+    const { html, events } = await buildDemo({
       db,
       settings,
       townCenter,
+      fetcher,
       townLabel: town,
       now: new Date(),
       publicDir: join(root, "public"),
@@ -427,7 +428,7 @@ async function serve(args: string[]): Promise<number> {
     minIntervalMs: config.settings.request_interval_ms,
   });
   const home = await resolveHome(new Geocoder(db, fetcher, config.settings), config.settings);
-  await startServer({ db, settings: config.settings, home, now: () => new Date() }, port);
+  await startServer({ db, settings: config.settings, home, now: () => new Date(), fetcher }, port);
   log(`Outings board: http://localhost:${port}  (Ctrl+C to stop)`);
   return new Promise<number>(() => {
     // Runs until the process is stopped.

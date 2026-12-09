@@ -1,7 +1,10 @@
 import { googleCalendarUrl, toIcs } from "../calendar/ics.ts";
 import type { Kid, Settings } from "../config/schema.ts";
 import type { Db } from "../db/index.ts";
+import type { Fetcher } from "../fetch/polite.ts";
 import type { LatLng } from "../geo/distance.ts";
+import { buildWeek } from "../planner/week.ts";
+import { clock } from "../planner/weekend.ts";
 import { type EventRow, type RankedEvent, rankUpcoming } from "../scoring/rank.ts";
 import { ageInMonths, needsBooking } from "../scoring/score.ts";
 import { lastGoodRunAt } from "../sync/health.ts";
@@ -16,6 +19,8 @@ export interface ApiContext {
   settings: Settings;
   home: LatLng | null;
   now: () => Date;
+  /** For the weather forecast in the weekend plan; without it the plan has no weather. */
+  fetcher?: Fetcher | null;
 }
 
 export interface Card {
@@ -281,4 +286,112 @@ export function meta(ctx: ApiContext) {
       nap: k.nap,
     })),
   };
+}
+
+export interface WeekStop {
+  card: Card;
+  start: string | null;
+  end: string | null;
+  endAssumed: boolean;
+  leaveBy: string | null;
+  driveFromPrevious: number | null;
+  warnings: string[];
+}
+
+export interface WeekDay {
+  date: string;
+  weather: {
+    forecast: string;
+    precipChance: number | null;
+    high: number | null;
+    unit: string | null;
+    wet: boolean;
+  } | null;
+  stops: WeekStop[];
+  rainPlan: Card[];
+  anyTime: Card[];
+}
+
+export interface WeekView {
+  today: string;
+  weatherNote: string | null;
+  days: WeekDay[];
+  radar: {
+    card: Card;
+    kind: "opens" | "book now";
+    when: string;
+    daysLeft: number;
+    moreDates: string[];
+  }[];
+}
+
+/** The weekend plan, rain plan and booking radar, as cards the board already knows how to draw. */
+export async function weekView(ctx: ApiContext, kidName: string | null): Promise<WeekView> {
+  const now = ctx.now();
+  const week = await buildWeek({
+    db: ctx.db,
+    settings: ctx.settings,
+    fetcher: ctx.fetcher ?? null,
+    home: ctx.home,
+    now,
+    kid: pickKid(ctx.settings, kidName),
+  });
+  const imports = firstImports(ctx.db);
+  const card = (r: RankedEvent) => toCard(r, now, imports);
+  return {
+    today: week.today,
+    weatherNote: week.weatherNote,
+    days: week.plan.map((d) => ({
+      date: d.date,
+      weather: d.weather
+        ? {
+            forecast: d.weather.forecast,
+            precipChance: d.weather.precipChance,
+            high: d.weather.high,
+            unit: d.weather.unit,
+            wet: d.weather.wet,
+          }
+        : null,
+      stops: d.stops.map((s) => ({
+        card: card(s.ranked),
+        start: s.start === null ? null : clock(s.start),
+        end: s.end === null ? null : clock(s.end),
+        endAssumed: s.endAssumed,
+        leaveBy: s.leaveBy === null ? null : clock(s.leaveBy),
+        driveFromPrevious: s.driveFromPrevious,
+        warnings: s.warnings,
+      })),
+      rainPlan: d.rainPlan.map(card),
+      anyTime: d.anyTime.map(card),
+    })),
+    radar: week.radar.map((x) => ({
+      card: card(x.ranked),
+      kind: x.kind,
+      when: x.when,
+      daysLeft: x.daysLeft,
+      moreDates: x.moreDates,
+    })),
+  };
+}
+
+/**
+ * One .ics with many events: the ones marked "we're going", or every recommended pick, over the
+ * next `days` days. Calendar apps import it in one step.
+ */
+export function bulkIcs(
+  ctx: ApiContext,
+  q: { kid: string | null; days: number; going: boolean },
+): { count: number; body: string } {
+  const now = ctx.now();
+  const ranked = rankUpcoming(ctx.db, ctx.settings, {
+    today: localToday(now, ctx.settings.timezone),
+    days: q.days,
+    kid: pickKid(ctx.settings, q.kid),
+    ageMonths: null,
+    home: ctx.home,
+  });
+  const events = ranked
+    .filter((r) => (q.going ? r.event.going === 1 : r.recommended))
+    .map((r) => r.event);
+  return { count: events.length, body: toIcs(events, now) };
 }

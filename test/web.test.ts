@@ -195,6 +195,42 @@ describe("web app", () => {
     expect(await ics.text()).toContain("SUMMARY:Toddler Storytime");
   });
 
+  it("serves the weekend plan without weather when it can't fetch", async () => {
+    const week = (await (await fetch(`${origin}/api/week`)).json()) as {
+      today: string;
+      days: {
+        date: string;
+        weather: unknown;
+        stops: { card: { title: string }; leaveBy: string | null }[];
+      }[];
+      radar: unknown[];
+    };
+    expect(week.today).toBe("2026-12-09");
+    expect(week.days.map((d) => d.date)).toEqual(["2026-12-12", "2026-12-13"]);
+    expect(week.days[0]?.weather).toBeNull();
+    const titles = week.days.flatMap((d) => d.stops.map((s) => s.card.title));
+    expect(titles).toContain("Toddler Storytime");
+    expect(titles).not.toContain("Teen Gaming");
+  });
+
+  it("exports many events in one calendar file", async () => {
+    const picks = await fetch(`${origin}/api/calendar.ics?days=14`);
+    expect(picks.headers.get("content-disposition")).toContain("outings-picks.ics");
+    const body = await picks.text();
+    expect(body).toContain("SUMMARY:Toddler Storytime");
+    expect(body).not.toContain("Teen Gaming");
+    const going = await (await fetch(`${origin}/api/calendar.ics?going=1`)).text();
+    expect(going).not.toContain("BEGIN:VEVENT");
+    const id = listEvents(ctx, { kid: null, days: 14, all: false })[0]?.id;
+    await fetch(`${origin}/api/events/${id}/going`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ going: true }),
+    });
+    const after = await (await fetch(`${origin}/api/calendar.ics?going=1`)).text();
+    expect(after.match(/BEGIN:VEVENT/g)?.length).toBe(1);
+  });
+
   it("marks going only from a JSON request", async () => {
     const list = listEvents(ctx, { kid: null, days: 14, all: false });
     const id = list[0]?.id;

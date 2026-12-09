@@ -241,6 +241,13 @@ describe("registration radar", () => {
     const items = registrationRadar([a, b, now, free, opens], today);
     expect(items.map((i) => i.ranked.event.title)).toEqual(["Frozen", "Camp"]);
     expect(items[0]?.moreDates).toEqual(["2026-12-12"]);
+    const twice = ranked({
+      title: "Frozen",
+      registration: "required",
+      starts_at: "2026-12-12T23:00:00Z",
+    });
+    const again = registrationRadar([a, b, twice], today);
+    expect(again[0]?.moreDates).toEqual(["2026-12-12"]);
     expect(items[1]).toMatchObject({ kind: "opens", when: "2026-12-15", daysLeft: 6 });
   });
 });
