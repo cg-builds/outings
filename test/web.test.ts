@@ -231,6 +231,47 @@ describe("web app", () => {
     expect(after.match(/BEGIN:VEVENT/g)?.length).toBe(1);
   });
 
+  it("saves a journal entry from JSON only, and serves the family page", async () => {
+    const id = listEvents(ctx, { kid: null, days: 14, all: false })[0]?.id;
+    const form = await fetch(`${origin}/api/events/${id}/journal`, {
+      method: "PUT",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({ rating: 5 }),
+    });
+    expect(form.status).toBe(415);
+    const bad = await fetch(`${origin}/api/events/${id}/journal`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ rating: 9 }),
+    });
+    expect(bad.status).toBe(400);
+    const ok = await fetch(`${origin}/api/events/${id}/journal`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ rating: 5, note: "great" }),
+    });
+    expect(ok.status).toBe(200);
+    const entry = (await ok.json()) as { id: number };
+    const family = (await (await fetch(`${origin}/api/family`)).json()) as {
+      journal: { rating: number }[];
+      places: unknown[];
+    };
+    expect(family.journal[0]?.rating).toBe(5);
+    expect(family.places).toEqual([]);
+    // No photo folder in this test context, and the wrong type is refused first.
+    const svg = await fetch(`${origin}/api/journal/${entry.id}/photo`, {
+      method: "PUT",
+      headers: { "Content-Type": "image/svg+xml" },
+      body: "<svg/>",
+    });
+    expect(svg.status).toBe(415);
+    const del = await fetch(`${origin}/api/journal/${entry.id}`, { method: "DELETE" });
+    expect(del.status).toBe(200);
+    expect((await fetch(`${origin}/api/journal/${entry.id}`, { method: "DELETE" })).status).toBe(
+      404,
+    );
+  });
+
   it("marks going only from a JSON request", async () => {
     const list = listEvents(ctx, { kid: null, days: 14, all: false });
     const id = list[0]?.id;

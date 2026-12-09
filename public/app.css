@@ -1252,6 +1252,222 @@ main {
   }
 }
 
+/* Family: rate past outings, ages coming up, last year's staples, own places. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.family-page {
+  display: grid;
+  gap: 2.5rem;
+  padding-bottom: 2rem;
+}
+
+.family-empty,
+.plain-list {
+  max-width: 70ch;
+  margin: 0;
+  padding: 0.8rem 1rem;
+  background: var(--index);
+  box-shadow: var(--shadow);
+  line-height: 1.5;
+}
+
+.plain-list {
+  padding-left: 2rem;
+}
+
+.plain-list li + li {
+  margin-top: 0.5rem;
+}
+
+.plain-list a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.awaiting-list {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+}
+
+.awaiting-note {
+  box-sizing: border-box;
+  padding: 0.8rem;
+  cursor: default;
+}
+
+.awaiting-note .radar-name {
+  display: block;
+  margin: 0 0 0.5rem;
+}
+
+.journal-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 2rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  align-items: start;
+}
+
+.journal-card {
+  position: relative;
+  padding: 1.4rem 1rem 1rem;
+  background: var(--index);
+  box-shadow: var(--shadow);
+  transform: rotate(var(--r, 0deg));
+}
+
+.journal-card > .pin {
+  top: -10px;
+}
+
+.journal-photo {
+  display: block;
+  width: 100%;
+  max-height: 14rem;
+  object-fit: cover;
+  margin-bottom: 0.7rem;
+  border: 6px solid #fff;
+  box-shadow: 0 1px 3px rgb(40 22 6 / 0.3);
+}
+
+.journal-title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.1rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.journal-when {
+  margin: 0.3rem 0 0.6rem;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.journal-stars {
+  margin: 0;
+  color: var(--stamp-red);
+  font-weight: 700;
+}
+
+.journal-note {
+  margin: 0.4rem 0 0;
+  font-family: var(--hand);
+  font-size: 1.25rem;
+  line-height: 1.25;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.journal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.8rem 0 0;
+}
+
+.action.quiet {
+  border-color: transparent;
+  background: transparent;
+  text-decoration: underline;
+}
+
+.photo-pick input:focus-visible + label {
+  outline: 3px solid var(--stamp-blue);
+  outline-offset: 2px;
+}
+
+.journal-form {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.stars {
+  display: flex;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.star {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-width: 40px;
+  min-height: 44px;
+  font-size: 1.7rem;
+  line-height: 1;
+  color: rgb(43 29 14 / 0.3);
+  cursor: pointer;
+}
+
+.star input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Every star up to the picked one lights up. */
+.stars:has(.star:nth-of-type(1) input:checked) .star:nth-of-type(-n + 1),
+.stars:has(.star:nth-of-type(2) input:checked) .star:nth-of-type(-n + 2),
+.stars:has(.star:nth-of-type(3) input:checked) .star:nth-of-type(-n + 3),
+.stars:has(.star:nth-of-type(4) input:checked) .star:nth-of-type(-n + 4),
+.stars:has(.star:nth-of-type(5) input:checked) .star:nth-of-type(-n + 5) {
+  color: var(--stamp-red);
+}
+
+.star:has(input:focus-visible) {
+  outline: 3px solid var(--stamp-blue);
+  outline-offset: -2px;
+}
+
+.journal-label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.journal-note-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.4rem 0.5rem;
+  border: 2px solid var(--ink);
+  background: rgb(255 255 255 / 0.7);
+  font: 400 1.2rem / 1.3 var(--hand);
+  color: var(--ink);
+  resize: vertical;
+}
+
+.journal-form .action {
+  justify-self: start;
+}
+
+.form-error {
+  margin: 0;
+  color: var(--stamp-red);
+  font-weight: 700;
+}
+
+.form-error:empty {
+  display: none;
+}
+
 /* Loading: blank cards pinned in place, no spinner. */
 .flyer.skeleton {
   min-height: 12rem;

@@ -3,9 +3,18 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { join } from "node:path";
 import { icsFileName } from "../calendar/ics.ts";
 import {
+  deleteEntry,
+  JournalError,
+  MAX_PHOTO_BYTES,
+  readPhoto,
+  saveEntry,
+  savePhoto,
+} from "../family/journal.ts";
+import {
   type ApiContext,
   bulkIcs,
   eventIcs,
+  familyView,
   fullCard,
   listEvents,
   meta,
@@ -61,15 +70,45 @@ function json(res: ServerResponse, status: number, value: unknown): void {
   send(res, status, JSON.stringify(value));
 }
 
-async function readBody(req: IncomingMessage, limit = 4096): Promise<string> {
+class TooLarge extends Error {}
+
+async function readBytes(req: IncomingMessage, limit: number): Promise<Buffer> {
   let size = 0;
   const chunks: Buffer[] = [];
   for await (const chunk of req) {
     size += (chunk as Buffer).length;
-    if (size > limit) throw new Error("body too large");
+    if (size > limit) throw new TooLarge("body too large");
     chunks.push(chunk as Buffer);
   }
-  return Buffer.concat(chunks).toString("utf8");
+  return Buffer.concat(chunks);
+}
+
+async function readBody(req: IncomingMessage, limit = 4096): Promise<string> {
+  return (await readBytes(req, limit)).toString("utf8");
+}
+
+/** Reads a JSON object body; answers 415 or 400 itself and returns null when it can't. */
+async function jsonBody(
+  req: IncomingMessage,
+  res: ServerResponse,
+): Promise<Record<string, unknown> | null> {
+  // A JSON body can't be sent cross-site without a preflight, which we never approve.
+  if (!req.headers["content-type"]?.startsWith("application/json")) {
+    json(res, 415, { error: "Send JSON." });
+    return null;
+  }
+  try {
+    const value: unknown = JSON.parse(await readBody(req, 16_384));
+    if (value && typeof value === "object" && !Array.isArray(value))
+      return value as Record<string, unknown>;
+  } catch (err) {
+    if (err instanceof TooLarge) {
+      json(res, 413, { error: "Too much text." });
+      return null;
+    }
+  }
+  json(res, 400, { error: "Body must be a JSON object." });
+  return null;
 }
 
 function intParam(value: string | null, fallback: number, min: number, max: number): number {
@@ -141,7 +180,49 @@ export async function handle(
     return;
   }
 
-  const m = /^\/api\/events\/(\d+)(\/calendar\.ics|\/going)?$/.exec(path);
+  if (path === "/api/family" && req.method === "GET") {
+    json(res, 200, familyView(ctx));
+    return;
+  }
+
+  const j = /^\/api\/journal\/(\d+)(\/photo)?$/.exec(path);
+  if (j) {
+    const id = Number(j[1]);
+    if (!j[2] && req.method === "DELETE") {
+      if (deleteEntry(ctx.db, id)) json(res, 200, { id, deleted: true });
+      else json(res, 404, { error: "No journal entry with that id." });
+      return;
+    }
+    if (j[2] && req.method === "GET" && ctx.photoDir) {
+      const photo = readPhoto(ctx.db, id, ctx.photoDir);
+      if (photo) send(res, 200, photo.bytes, photo.type, { "Cache-Control": "no-cache" });
+      else json(res, 404, { error: "No photo." });
+      return;
+    }
+    if (j[2] && req.method === "PUT") {
+      // Image types need a preflight cross-site, which we never approve.
+      if (!/^image\/(jpeg|png|webp)$/.test(req.headers["content-type"] ?? "")) {
+        json(res, 415, { error: "Send a JPEG, PNG or WebP image." });
+        return;
+      }
+      if (!ctx.photoDir) {
+        json(res, 503, { error: "Photos aren't set up." });
+        return;
+      }
+      try {
+        savePhoto(ctx.db, id, await readBytes(req, MAX_PHOTO_BYTES), ctx.photoDir);
+      } catch (err) {
+        if (err instanceof TooLarge) json(res, 413, { error: "Photos can be at most 8 MB." });
+        else if (err instanceof JournalError) json(res, 400, { error: err.message });
+        else throw err;
+        return;
+      }
+      json(res, 200, { id, photo: true });
+      return;
+    }
+  }
+
+  const m = /^\/api\/events\/(\d+)(\/calendar\.ics|\/going|\/journal)?$/.exec(path);
   if (m) {
     const id = Number(m[1]);
     const tail = m[2] ?? "";
@@ -160,6 +241,34 @@ export async function handle(
       send(res, 200, ics.body, "text/calendar; charset=utf-8", {
         "Content-Disposition": `attachment; filename="${icsFileName(ics.title)}"`,
       });
+      return;
+    }
+    if (tail === "/journal" && req.method === "PUT") {
+      const body = await jsonBody(req, res);
+      if (!body) return;
+      const rating = body.rating ?? null;
+      const note = body.note ?? null;
+      const kidName = body.kid ?? null;
+      if (
+        (rating !== null && typeof rating !== "number") ||
+        (note !== null && typeof note !== "string") ||
+        (kidName !== null && typeof kidName !== "string")
+      ) {
+        json(res, 400, { error: "rating is a number, note and kid are text." });
+        return;
+      }
+      try {
+        const entry = saveEntry(
+          ctx.db,
+          { eventId: id, kid: kidName, rating, note },
+          ctx.settings.timezone,
+          ctx.now(),
+        );
+        json(res, 200, entry);
+      } catch (err) {
+        if (!(err instanceof JournalError)) throw err;
+        json(res, err.message.startsWith("No event") ? 404 : 400, { error: err.message });
+      }
       return;
     }
     if (tail === "/going" && req.method === "PUT") {

@@ -730,6 +730,31 @@ function miniList(title, cards, className) {
   );
 }
 
+/** The family's own go-to places on a day with nothing planned, or indoor ones when it's wet. */
+function placesFallback(day, places) {
+  const wet = day.weather?.wet ?? false;
+  if (day.stops.length && !wet) return null;
+  const fit = wet ? places.filter((p) => p.setting !== "outdoor") : places;
+  if (!fit.length) return null;
+  return h(
+    "div",
+    { className: "any-time" },
+    h("p", { className: "mini-title" }, wet ? "Your indoor go-tos" : "Your go-to places"),
+    h(
+      "ul",
+      {},
+      fit.map((p) =>
+        h(
+          "li",
+          {},
+          p.url ? h("a", { href: p.url, target: "_blank", rel: "noopener" }, p.name) : p.name,
+          p.hours ? h("span", { className: "mini-when" }, ` · ${p.hours}`) : null,
+        ),
+      ),
+    ),
+  );
+}
+
 function renderWeekend(week) {
   const days = week.days.map((d, i) =>
     h(
@@ -745,6 +770,7 @@ function renderWeekend(week) {
         : h("p", { className: "stop-none" }, "Nothing recommended fits this day yet."),
       miniList("Open all day", d.anyTime, "any-time"),
       miniList("If it rains, indoors instead", d.rainPlan, "rain-plan"),
+      placesFallback(d, week.places ?? []),
     ),
   );
   const radar = week.radar.length
@@ -811,6 +837,318 @@ function renderWeekend(week) {
     : "";
 }
 
+// ---------- family: we went, ages coming up, last year, own places ----------
+
+const STARS = ["", "Not for us", "Meh", "OK", "Liked it", "Loved it"];
+
+/** Five radio stars; returns the fieldset and a getter for the chosen rating. */
+function starPicker(name, current) {
+  const field = h(
+    "fieldset",
+    { className: "stars" },
+    h("legend", { className: "visually-hidden" }, "How was it?"),
+    [1, 2, 3, 4, 5].map((n) =>
+      h(
+        "label",
+        { className: "star", title: STARS[n] },
+        h("input", { type: "radio", name, value: String(n), checked: n === current }),
+        h("span", { "aria-hidden": "true" }, "★"),
+        h("span", { className: "visually-hidden" }, `${n}: ${STARS[n]}`),
+      ),
+    ),
+  );
+  const value = () => {
+    const picked = field.querySelector("input:checked");
+    return picked ? Number(picked.value) : null;
+  };
+  return { field, value };
+}
+
+function starsText(rating) {
+  return rating ? `${"★".repeat(rating)}${"☆".repeat(5 - rating)} ${STARS[rating]}` : "No rating";
+}
+
+function journalForm(eventId, entry, done) {
+  const picker = starPicker(`stars-${eventId}`, entry?.rating ?? null);
+  const note = h("textarea", {
+    className: "journal-note-input",
+    rows: "3",
+    maxlength: "2000",
+    "aria-label": "Note",
+  });
+  note.value = entry?.note ?? "";
+  const error = h("p", { className: "form-error", role: "alert" });
+  const save = async (e) => {
+    e.preventDefault();
+    error.textContent = "";
+    try {
+      await api(`/api/events/${eventId}/journal`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ rating: picker.value(), note: note.value, kid: entry?.kid ?? null }),
+      });
+      done();
+    } catch (err) {
+      error.textContent = err.message;
+    }
+  };
+  return h(
+    "form",
+    { className: "journal-form", onsubmit: save },
+    picker.field,
+    h("label", { className: "journal-label" }, "What do you want to remember?", note),
+    h("button", { type: "submit", className: "action primary" }, "Save"),
+    error,
+  );
+}
+
+function photoInput(entry, done) {
+  const error = h("p", { className: "form-error", role: "alert" });
+  const input = h("input", {
+    type: "file",
+    accept: "image/jpeg,image/png,image/webp",
+    className: "visually-hidden",
+    id: `photo-${entry.id}`,
+    onchange: async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      error.textContent = "";
+      try {
+        await api(`/api/journal/${entry.id}/photo`, {
+          method: "PUT",
+          headers: { "Content-Type": file.type },
+          body: file,
+        });
+        done();
+      } catch (err) {
+        error.textContent = err.message;
+      }
+    },
+  });
+  return h(
+    "span",
+    { className: "photo-pick" },
+    input,
+    h(
+      "label",
+      { className: "action", for: input.id },
+      entry.hasPhoto ? "Change photo" : "Add photo",
+    ),
+    error,
+  );
+}
+
+function journalCard(entry, i) {
+  const reload = () => loadFamily();
+  const body = h("div", { className: "journal-body" });
+  const show = () =>
+    body.replaceChildren(
+      h("p", { className: "journal-stars" }, starsText(entry.rating)),
+      entry.note ? h("p", { className: "journal-note" }, entry.note) : "",
+      h(
+        "p",
+        { className: "journal-actions" },
+        h("button", { type: "button", className: "action", onclick: edit }, "Edit"),
+        photoInput(entry, reload),
+        h(
+          "button",
+          {
+            type: "button",
+            className: "action quiet",
+            onclick: async () => {
+              if (!confirm(`Remove the note about "${entry.title}"?`)) return;
+              await api(`/api/journal/${entry.id}`, { method: "DELETE" });
+              reload();
+            },
+          },
+          "Remove",
+        ),
+      ),
+    );
+  const edit = () =>
+    entry.eventId
+      ? body.replaceChildren(journalForm(entry.eventId, entry, reload))
+      : alert("This listing is gone, so the note can't be edited.");
+  show();
+  return h(
+    "li",
+    { className: "journal-card", style: { "--r": tilt(entry.id + i, 1.4) } },
+    h("span", { className: "pin", "aria-hidden": "true" }),
+    entry.hasPhoto
+      ? h("img", {
+          className: "journal-photo",
+          src: `/api/journal/${entry.id}/photo?v=${Date.now()}`,
+          alt: `Photo from ${entry.title}`,
+          loading: "lazy",
+        })
+      : null,
+    h("h3", { className: "journal-title" }, entry.title),
+    h(
+      "p",
+      { className: "journal-when" },
+      [
+        dateOnlyFmt(entry.wentOn, {
+          weekday: "short",
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+        }),
+        entry.venue,
+        entry.kid,
+      ]
+        .filter(Boolean)
+        .join(" · "),
+    ),
+    body,
+  );
+}
+
+function familySection(title, className, ...children) {
+  return h(
+    "section",
+    { className: `family-section ${className}`, "aria-label": title },
+    h("h2", { className: "radar-title" }, title),
+    ...children,
+  );
+}
+
+function renderFamily(f) {
+  const awaiting = f.awaiting.length
+    ? familySection(
+        "Did you go?",
+        "awaiting",
+        h(
+          "ul",
+          { className: "radar-list awaiting-list" },
+          f.awaiting.map((a, i) =>
+            h(
+              "li",
+              { className: "postit awaiting-note", style: { "--r": tilt(a.id + i, 1.5) } },
+              h("p", { className: "radar-kind" }, dayName(a.date)),
+              h("p", { className: "radar-name" }, a.title),
+              journalForm(a.id, null, () => loadFamily()),
+            ),
+          ),
+        ),
+      )
+    : null;
+  const journal = familySection(
+    "We went",
+    "journal",
+    f.journal.length
+      ? h("ul", { className: "journal-list" }, f.journal.map(journalCard))
+      : h(
+          "p",
+          { className: "family-empty" },
+          'After an outing you marked "We\'re going", it shows up here to rate. Loved ones score higher next time; misses score lower.',
+        ),
+  );
+  const ages = f.milestones.some((k) => k.ages.length)
+    ? familySection(
+        "Ages coming up",
+        "milestones",
+        h(
+          "ul",
+          { className: "plain-list" },
+          f.milestones.flatMap((k) =>
+            k.ages.map((m) =>
+              h(
+                "li",
+                {},
+                h(
+                  "strong",
+                  {},
+                  `${f.milestones.length > 1 ? `${k.kid} at` : "At"} ${m.label}${
+                    m.date
+                      ? ` (${dateOnlyFmt(m.date, { month: "short", day: "numeric", year: "numeric" })})`
+                      : ""
+                  }: `,
+                ),
+                `${m.shows.join(", ")}${m.count > m.shows.length ? ` and ${m.count - m.shows.length} more` : ""} in your listings start at this age.`,
+              ),
+            ),
+          ),
+        ),
+      )
+    : null;
+  const staples = f.staples.length
+    ? familySection(
+        "Around this time last year",
+        "staples",
+        h(
+          "ul",
+          { className: "plain-list" },
+          f.staples.map((st) =>
+            h(
+              "li",
+              {},
+              st.sourceUrl
+                ? h("a", { href: st.sourceUrl, target: "_blank", rel: "noopener" }, st.title)
+                : st.title,
+              ` · ${[st.venue, dateOnlyFmt(st.lastDate, { month: "short", day: "numeric", year: "numeric" })].filter(Boolean).join(", ")}`,
+              st.years > 1 ? ` · ${st.years} years running` : "",
+              ". Not listed yet this year.",
+            ),
+          ),
+        ),
+      )
+    : null;
+  const places = familySection(
+    "Our go-to places",
+    "places",
+    f.places.length
+      ? h(
+          "ul",
+          { className: "plain-list" },
+          f.places.map((p) =>
+            h(
+              "li",
+              {},
+              h(
+                "strong",
+                {},
+                p.url ? h("a", { href: p.url, target: "_blank", rel: "noopener" }, p.name) : p.name,
+              ),
+              ` · ${p.setting}`,
+              [p.kind, p.address, p.hours, p.note].filter(Boolean).map((x) => ` · ${x}`),
+            ),
+          ),
+        )
+      : h(
+          "p",
+          { className: "family-empty" },
+          "Add your own parks, libraries and play spaces under places: in settings.yaml. They show here for slow or rainy days.",
+        ),
+  );
+  $("family").replaceChildren(
+    h(
+      "div",
+      { className: "family-page" },
+      awaiting ?? "",
+      journal,
+      ages ?? "",
+      staples ?? "",
+      places,
+    ),
+  );
+  $("status").textContent = "Your outings, and what's coming up.";
+}
+
+async function loadFamily() {
+  try {
+    renderFamily(await api("/api/family"));
+  } catch (err) {
+    $("family").replaceChildren(
+      emptyNote(
+        "Couldn't load the family page",
+        `${err.message} Is the Outings app still running?`,
+      ),
+    );
+  }
+}
+
+const PANELS = ["weekend", "family"];
+
 function render() {
   const { keep } = rangeQuery();
   let cards = state.events.filter(keep);
@@ -818,7 +1156,7 @@ function render() {
   const boardOn = state.view === "board" || state.now;
   $("board").hidden = !boardOn;
   $("calendar").hidden = boardOn;
-  $("weekend").hidden = true;
+  for (const p of PANELS) $(p).hidden = true;
   if (boardOn) renderBoard(cards);
   else renderCalendar(cards);
   const label = state.now ? "starting in the next 3 hours" : "pinned";
@@ -834,11 +1172,12 @@ async function load() {
   const params = new URLSearchParams();
   if (state.kid) params.set("kid", state.kid);
   try {
-    if (state.view === "weekend" && !state.now) {
+    if (PANELS.includes(state.view) && !state.now) {
       $("board").hidden = true;
       $("calendar").hidden = true;
-      $("weekend").hidden = false;
-      renderWeekend(await api(`/api/week?${params}`));
+      for (const p of PANELS) $(p).hidden = p !== state.view;
+      if (state.view === "weekend") renderWeekend(await api(`/api/week?${params}`));
+      else await loadFamily();
       return;
     }
     if (state.now) {
@@ -854,7 +1193,7 @@ async function load() {
     }
     render();
   } catch (err) {
-    $(state.view === "weekend" && !state.now ? "weekend" : "board").replaceChildren(
+    $(PANELS.includes(state.view) && !state.now ? state.view : "board").replaceChildren(
       emptyNote("Couldn't load the board", `${err.message} Is the Outings app still running?`),
     );
   }
@@ -868,13 +1207,14 @@ function setView(view) {
     ["tab-board", "board"],
     ["tab-calendar", "calendar"],
     ["tab-weekend", "weekend"],
+    ["tab-family", "family"],
   ]) {
     $(id).setAttribute("aria-selected", String(v === view));
   }
   // The weekend plan has its own range and picks, so the board's filters don't apply there.
   for (const id of ["range", "free-only", "show-all", "now-button"]) {
     const el = $(id);
-    (el.closest("label") ?? el).hidden = view === "weekend";
+    (el.closest("label") ?? el).hidden = PANELS.includes(view);
   }
   // The view lives in the address, so a bookmark or reload keeps it.
   history.replaceState(null, "", view === "board" ? location.pathname : `#/${view}`);
@@ -919,6 +1259,7 @@ async function init() {
   $("tab-board").addEventListener("click", () => setView("board"));
   $("tab-calendar").addEventListener("click", () => setView("calendar"));
   $("tab-weekend").addEventListener("click", () => setView("weekend"));
+  $("tab-family").addEventListener("click", () => setView("family"));
   $("now-button").addEventListener("click", (e) => {
     state.now = !state.now;
     e.currentTarget.setAttribute("aria-pressed", String(state.now));
@@ -943,6 +1284,7 @@ async function init() {
   dialog.addEventListener("close", () => state.lastFocus?.focus?.());
   if (location.hash === "#/calendar") setView("calendar");
   else if (location.hash === "#/weekend") setView("weekend");
+  else if (location.hash === "#/family") setView("family");
   else await load();
   // #/event/123 opens that card, so links from the weekly digest land on it.
   const linked = /^#\/event\/(\d+)$/.exec(location.hash);

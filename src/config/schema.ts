@@ -112,6 +112,29 @@ export const settingsSchema = z
       .strict()
       .prefault({ label: "Hyde Park, NY" }),
     kids: z.array(kidSchema).default([]),
+    /**
+     * The family's own fallback places (parks, libraries, play spaces) for a day with nothing
+     * on, or a rainy one. Only what the family writes here; the app never makes these up.
+     */
+    places: z
+      .array(
+        z
+          .object({
+            name: z.string().min(1),
+            /** "indoor", "outdoor" or "both". */
+            setting: z.enum(["indoor", "outdoor", "both"]),
+            kind: z.string().min(1).nullable().default(null),
+            address: z.string().min(1).nullable().default(null),
+            hours: z.string().min(1).nullable().default(null),
+            url: z
+              .url({ protocol: /^https?$/ })
+              .nullable()
+              .default(null),
+            note: z.string().min(1).nullable().default(null),
+          })
+          .strict(),
+      )
+      .default([]),
     /** Meal windows the weekend planner keeps free. Empty means no meal check. */
     meals: z
       .array(z.object({ name: z.string().min(1), start: hhmm, end: hhmm }).strict())

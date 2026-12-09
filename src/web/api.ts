@@ -1,6 +1,9 @@
 import { googleCalendarUrl, toIcs } from "../calendar/ics.ts";
 import type { Kid, Settings } from "../config/schema.ts";
 import type { Db } from "../db/index.ts";
+import { awaitingJournal, type JournalEntry, listJournal } from "../family/journal.ts";
+import { ageLabel, type Milestone, upcomingMilestones } from "../family/milestones.ts";
+import { annualStaples, type Staple } from "../family/staples.ts";
 import type { Fetcher } from "../fetch/polite.ts";
 import type { LatLng } from "../geo/distance.ts";
 import { buildWeek } from "../planner/week.ts";
@@ -21,6 +24,8 @@ export interface ApiContext {
   now: () => Date;
   /** For the weather forecast in the weekend plan; without it the plan has no weather. */
   fetcher?: Fetcher | null;
+  /** Where journal photos are kept; without it photos are refused. */
+  photoDir?: string | null;
 }
 
 export interface Card {
@@ -323,6 +328,8 @@ export interface WeekView {
     daysLeft: number;
     moreDates: string[];
   }[];
+  /** The family's own fallback places from settings, for a quiet or rainy day. */
+  places: Settings["places"];
 }
 
 /** The weekend plan, rain plan and booking radar, as cards the board already knows how to draw. */
@@ -371,6 +378,7 @@ export async function weekView(ctx: ApiContext, kidName: string | null): Promise
       daysLeft: x.daysLeft,
       moreDates: x.moreDates,
     })),
+    places: ctx.settings.places,
   };
 }
 
@@ -394,4 +402,32 @@ export function bulkIcs(
     .filter((r) => (q.going ? r.event.going === 1 : r.recommended))
     .map((r) => r.event);
   return { count: events.length, body: toIcs(events, now) };
+}
+
+export interface FamilyView {
+  journal: JournalEntry[];
+  /** Past outings marked going with no journal entry yet. */
+  awaiting: { id: number; title: string; venue: string | null; date: string }[];
+  milestones: { kid: string; ages: (Milestone & { label: string })[] }[];
+  staples: Staple[];
+  places: Settings["places"];
+}
+
+/** The family page: journal, ages coming up for each kid, last year's staples, own places. */
+export function familyView(ctx: ApiContext): FamilyView {
+  const tz = ctx.settings.timezone;
+  const today = localToday(ctx.now(), tz);
+  return {
+    journal: listJournal(ctx.db),
+    awaiting: awaitingJournal(ctx.db, today, tz),
+    milestones: ctx.settings.kids.map((kid) => ({
+      kid: kid.name,
+      ages: upcomingMilestones(ctx.db, { kid, ageMonths: null, today }).map((m) => ({
+        ...m,
+        label: ageLabel(m.ageMonths),
+      })),
+    })),
+    staples: annualStaples(ctx.db, { today, timeZone: tz }),
+    places: ctx.settings.places,
+  };
 }

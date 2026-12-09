@@ -33,6 +33,16 @@ kids:
     # nap:
     #   start: "13:00"
     #   end: "15:00"
+# Your own go-to places for a day with nothing on, or a rainy one. Shown on the Weekend tab.
+# Only what you write here is shown; Outings never fills these in.
+places: []
+# places:
+#   - name: Your library's children's room   # placeholder
+#     setting: indoor                         # indoor, outdoor or both
+#     hours: "check the library's website"
+#     url: https://example.org
+#   - name: A playground you like             # placeholder
+#     setting: outdoor
 # Meal windows the weekend planner keeps free (placeholders; leave empty for no check).
 meals: []
 # meals:

@@ -1,5 +1,6 @@
 import type { Kid, Settings } from "../config/schema.ts";
 import type { Db } from "../db/index.ts";
+import { journalAdjustment, journalSignals } from "../family/journal.ts";
 import { estimateDriveMinutes, type LatLng } from "../geo/distance.ts";
 import { findRegulars } from "./recurring.ts";
 import {
@@ -101,6 +102,7 @@ export function rankUpcoming(db: Db, settings: Settings, options: RankOptions): 
     .all(options.today, end) as EventRow[];
 
   const regulars = findRegulars(rows, tz);
+  const journal = journalSignals(db);
   const ranked: RankedEvent[] = [];
   for (const event of rows) {
     if (event.status === "cancelled" || isClosure(event.title)) continue;
@@ -117,7 +119,7 @@ export function rankUpcoming(db: Db, settings: Settings, options: RankOptions): 
         ? estimateDriveMinutes(options.home, { lat: event.lat, lng: event.lng }, settings.drive)
         : null;
     const nap = napConflict(event, options.kid?.nap ?? null, drive, tz);
-    const { score, reasons } = appealScore({
+    const appeal = appealScore({
       title: event.title,
       description: event.description,
       cost_type: event.cost_type,
@@ -126,6 +128,12 @@ export function rankUpcoming(db: Db, settings: Settings, options: RankOptions): 
       ageFit: fit,
       napConflict: nap,
     });
+    // What the family said after going to the same show or place before.
+    const past = journalAdjustment(event, journal);
+    const score = past ? Math.max(0, Math.min(100, appeal.score + past.points)) : appeal.score;
+    const reasons = past
+      ? [...appeal.reasons, `${past.points > 0 ? "+" : ""}${past.points} ${past.reason}`]
+      : appeal.reasons;
     const required =
       drive === null ? UNKNOWN_DISTANCE_REQUIRED : requiredScore(drive, settings.drive.max_minutes);
     const wrongAge = fit === "too_young" || fit === "too_old";

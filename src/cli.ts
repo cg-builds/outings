@@ -428,7 +428,17 @@ async function serve(args: string[]): Promise<number> {
     minIntervalMs: config.settings.request_interval_ms,
   });
   const home = await resolveHome(new Geocoder(db, fetcher, config.settings), config.settings);
-  await startServer({ db, settings: config.settings, home, now: () => new Date(), fetcher }, port);
+  await startServer(
+    {
+      db,
+      settings: config.settings,
+      home,
+      now: () => new Date(),
+      fetcher,
+      photoDir: join(paths.dataDir, "photos"),
+    },
+    port,
+  );
   log(`Outings board: http://localhost:${port}  (Ctrl+C to stop)`);
   return new Promise<number>(() => {
     // Runs until the process is stopped.
