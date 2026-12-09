@@ -3,6 +3,9 @@ import { spawnSync } from "node:child_process";
 export const TASK_NAME = "Outings sync";
 export const TASK_PATH = "\\Outings\\";
 
+/** The console host; with --headless it runs a console program without opening a window. */
+export const CONHOST = "C:\\Windows\\System32\\conhost.exe";
+
 /** Single quotes for a PowerShell literal string. */
 function psQuote(text: string): string {
   return `'${text.replace(/'/g, "''")}'`;
@@ -12,6 +15,7 @@ function psQuote(text: string): string {
  * PowerShell that registers the task: a daily trigger plus an at-logon trigger, both running
  * `catch-up`, which syncs only when the last good run is old enough. "Run as soon as possible
  * after a missed start" is on, so a PC that was off at the daily time catches up when it wakes.
+ * Node runs inside a headless console host (Windows 10 1809 and later), so no window flashes up.
  */
 export function installScript(options: {
   nodePath: string;
@@ -19,10 +23,10 @@ export function installScript(options: {
   workingDir: string;
   time: string;
 }): string {
-  const args = `--disable-warning=ExperimentalWarning "${options.cliPath}" catch-up --trigger scheduled`;
+  const args = `--headless "${options.nodePath}" --disable-warning=ExperimentalWarning "${options.cliPath}" catch-up --trigger scheduled`;
   return [
     "$ErrorActionPreference = 'Stop'",
-    `$action = New-ScheduledTaskAction -Execute ${psQuote(options.nodePath)} -Argument ${psQuote(args)} -WorkingDirectory ${psQuote(options.workingDir)}`,
+    `$action = New-ScheduledTaskAction -Execute ${psQuote(CONHOST)} -Argument ${psQuote(args)} -WorkingDirectory ${psQuote(options.workingDir)}`,
     `$daily = New-ScheduledTaskTrigger -Daily -At ${psQuote(options.time)}`,
     "$me = '{0}\\{1}' -f $env:USERDOMAIN, $env:USERNAME",
     "$logon = New-ScheduledTaskTrigger -AtLogOn -User $me",

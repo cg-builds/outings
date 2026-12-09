@@ -81,7 +81,9 @@ describe("scheduled task script", () => {
     expect(script).toContain("New-ScheduledTaskTrigger -Daily -At '06:30'");
     expect(script).toContain("New-ScheduledTaskTrigger -AtLogOn");
     expect(script).toContain("-StartWhenAvailable");
-    expect(script).toContain("-Execute 'C:\\Program Files\\nodejs\\node.exe'");
+    // A headless console host runs node, so no window flashes up.
+    expect(script).toContain("-Execute 'C:\\Windows\\System32\\conhost.exe'");
+    expect(script).toContain('--headless "C:\\Program Files\\nodejs\\node.exe"');
     expect(script).toContain("-WorkingDirectory 'C:\\Projects\\Kid''s & Outings'");
     expect(script).toContain(
       "\"C:\\Projects\\Kid''s & Outings\\src\\cli.ts\" catch-up --trigger scheduled",

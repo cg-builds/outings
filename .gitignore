@@ -26,3 +26,6 @@ logs/
 .impeccable/mocks/
 .impeccable/build/
 .taste-skill/audit-*/
+
+# Installer builds (tools/build-installer.ps1).
+dist/
