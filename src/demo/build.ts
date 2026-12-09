@@ -134,7 +134,10 @@ window.OUTINGS_DEMO = ${JSON.stringify(snapshot).replace(/</g, "\\u003c")};
   // Scripts run at the end of the document so the elements exist (the original used defer).
   const scripts = html.match(/<script>[\s\S]*?<\/script>\s*<script>[\s\S]*?<\/script>/)?.[0] ?? "";
   html = html.replace(scripts, "").replace("</body>", () => `${scripts}\n</body>`);
-  html = html.replace("<title>Outings</title>", "<title>Outings demo</title>");
+  html = html.replace(
+    "<title>Outings</title>",
+    '<title>Outings demo</title>\n    <meta name="claude:search" content="A read-only demo of Outings, a cork bulletin board of kid friendly local events. Browse pinned index cards, a post-it calendar and full event cards with drive times, ages, cost and why each one scored. Built from a snapshot of real public event listings." />',
+  );
   if (/https?:\/\/fonts\./.test(html) || /src="\//.test(html))
     throw new Error("demo still loads something from outside");
   return { html, events: all.length };
