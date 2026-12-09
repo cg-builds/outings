@@ -127,6 +127,8 @@ export const settingsSchema = z
         url: z.url().default("http://127.0.0.1:11434"),
         /** Model used for messy pages and newsletters; see the eval table in the README. */
         model: z.string().min(1).default("qwen3.8:27b"),
+        /** Model that reads flyer images (must accept images). */
+        vision_model: z.string().min(1).default("qwen3.8:27b"),
       })
       .strict()
       .prefault({}),

@@ -6,6 +6,7 @@ import {
   type ExtractedEvent,
   enforceGrounding,
   extractEvents,
+  extractFromImage,
   grounded,
 } from "../src/llm/extract.ts";
 import type { ChatOptions, ChatResult, LlmClient } from "../src/llm/ollama.ts";
@@ -191,5 +192,61 @@ describe("eval set helpers", () => {
       applyFixes(items, [{ title: "Snow Globe Workshop", field: "age_text", value: null }]),
     ).toBe(1);
     expect(items[0]?.gold.age_text).toBeNull();
+  });
+});
+
+describe("flyer images", () => {
+  it("transcribes first, then grounds the extraction against the transcript", async () => {
+    const calls: ChatOptions[] = [];
+    const transcript = "WINTER STORY HOUR\nSaturday, Dec 12th 2026, 10:30 am\nFree! Ages 3 and up";
+    const client: LlmClient = {
+      async chat(options) {
+        calls.push(options);
+        const content =
+          calls.length === 1
+            ? transcript
+            : JSON.stringify({
+                events: [
+                  event({
+                    title: "WINTER STORY HOUR",
+                    date: "2026-12-12",
+                    end_time: null,
+                    venue_name: "Grand Library",
+                    address: null,
+                    town: null,
+                    cost_text: "Free!",
+                    age_text: "Ages 3 and up",
+                    registration: null,
+                  }),
+                ],
+              });
+        return { content, evalMs: 1, promptTokens: 1, outputTokens: 1 };
+      },
+    };
+    const r = await extractFromImage(client, "aW1n", {
+      model: "text",
+      visionModel: "eyes",
+      today: "2026-12-01",
+    });
+    expect(calls[0]?.model).toBe("eyes");
+    expect(calls[0]?.messages[0]?.images).toEqual(["aW1n"]);
+    expect(calls[1]?.messages[1]?.content).toBe(transcript);
+    expect(r.transcript).toBe(transcript);
+    expect(r.events[0]?.cost_text).toBe("Free!");
+    // "Grand Library" is not on the flyer, so it is cleared.
+    expect(r.events[0]?.venue_name).toBeNull();
+    expect(r.dropped).toContain("venue_name");
+  });
+
+  it("reports an empty transcript instead of extracting nothing silently", async () => {
+    const client: LlmClient = {
+      chat: async () => ({ content: "  ", evalMs: 1, promptTokens: 1, outputTokens: 1 }),
+    };
+    const r = await extractFromImage(client, "x", {
+      model: "t",
+      visionModel: "v",
+      today: "2026-12-01",
+    });
+    expect(r.error).toMatch(/no text/);
   });
 });

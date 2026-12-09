@@ -217,3 +217,55 @@ export async function extractEvents(
     return { events: [], dropped: [], ms: Date.now() - started, error: (err as Error).message };
   }
 }
+
+export const TRANSCRIBE_PROMPT = [
+  "Transcribe every word printed on this flyer, exactly as written, line by line.",
+  "Keep dates, times, prices, ages, names and addresses exactly as printed.",
+  "Do not summarize, explain, translate or add anything. If a word is unreadable, write [unreadable].",
+].join("\n");
+
+export interface FlyerResult extends ExtractResult {
+  /** What the vision model read off the flyer; events are grounded against this text. */
+  transcript: string;
+}
+
+/**
+ * Flyer images in two steps: the vision model transcribes the flyer word for word, then the
+ * normal extraction reads that transcript, and the grounding net checks every field against it.
+ * The transcript is kept as the raw text, so a person can see what the model read.
+ */
+export async function extractFromImage(
+  client: LlmClient,
+  imageBase64: string,
+  options: ExtractOptions & { visionModel: string },
+): Promise<FlyerResult> {
+  const started = Date.now();
+  let transcript = "";
+  try {
+    const reply = await client.chat({
+      model: options.visionModel,
+      numCtx: 8192,
+      messages: [{ role: "user", content: TRANSCRIBE_PROMPT, images: [imageBase64] }],
+    });
+    transcript = reply.content.trim();
+  } catch (err) {
+    return {
+      events: [],
+      dropped: [],
+      ms: Date.now() - started,
+      error: (err as Error).message,
+      transcript,
+    };
+  }
+  if (!transcript) {
+    return {
+      events: [],
+      dropped: [],
+      ms: Date.now() - started,
+      error: "no text read from the image",
+      transcript,
+    };
+  }
+  const r = await extractEvents(client, transcript, options);
+  return { ...r, ms: Date.now() - started, transcript };
+}

@@ -8,6 +8,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, join } from "node:path";
+import { pageText } from "./adapters/llm-page.ts";
 import { ConfigError, loadConfig } from "./config/load.ts";
 import { openDb } from "./db/index.ts";
 import { localDate } from "./events/time.ts";
@@ -15,7 +16,9 @@ import { PoliteFetcher } from "./fetch/polite.ts";
 import { Geocoder, resolveHome } from "./geo/geocode.ts";
 import { applyFixes, buildEvalSet, type EvalItem, type LabelFix } from "./llm/evalset.ts";
 import { type ItemRun, markdownTable, runModel, score } from "./llm/evaluate.ts";
+import { type ExtractResult, extractEvents, extractFromImage } from "./llm/extract.ts";
 import { Ollama } from "./llm/ollama.ts";
+import { parseMessage } from "./mail/mime.ts";
 import { getSecret } from "./mail/secrets.ts";
 import { resolvePaths } from "./paths.ts";
 import {
@@ -260,6 +263,60 @@ async function serve(args: string[]): Promise<number> {
   });
 }
 
+/** `extract --url <page>` or `extract --file <.eml|.txt|.html|.png|.jpg>`: try the LLM by hand. */
+async function extract(args: string[]): Promise<number> {
+  const config = loadConfig(paths.configDir);
+  const llm = new Ollama(config.settings.llm.url);
+  const today = localDate(new Date(), config.settings.timezone);
+  const options = { model: config.settings.llm.model, today };
+  const url = flag(args, "--url");
+  const file = flag(args, "--file");
+  let result: ExtractResult & { transcript?: string };
+  if (url) {
+    const fetcher = new PoliteFetcher({
+      cacheDir: paths.cacheDir,
+      minIntervalMs: config.settings.request_interval_ms,
+    });
+    const page = await fetcher.get(url, { accept: "text/html" });
+    result = await extractEvents(llm, pageText(page.body), options);
+  } else if (file) {
+    const bytes = readFileSync(file);
+    if (/\.(png|jpe?g|webp)$/i.test(file)) {
+      result = await extractFromImage(llm, bytes.toString("base64"), {
+        ...options,
+        visionModel: config.settings.llm.vision_model,
+      });
+      console.log(`Read off the flyer:
+${result.transcript}
+`);
+    } else if (/\.eml$/i.test(file)) {
+      const msg = parseMessage(bytes);
+      result = await extractEvents(
+        llm,
+        `${msg.subject}
+
+${msg.text}`,
+        options,
+      );
+    } else if (/\.html?$/i.test(file)) {
+      result = await extractEvents(llm, pageText(bytes.toString("utf8")), options);
+    } else {
+      result = await extractEvents(llm, bytes.toString("utf8"), options);
+    }
+  } else {
+    throw new ConfigError("Give --url <page> or --file <path>");
+  }
+  if (result.error) {
+    log(`Couldn't extract: ${result.error}`);
+    return 1;
+  }
+  console.log(JSON.stringify(result.events, null, 2));
+  console.log(
+    `${result.events.length} events in ${(result.ms / 1000).toFixed(1)} s. Fields cleared because the text didn't say them: ${result.dropped.length ? result.dropped.join(", ") : "none"}.`,
+  );
+  return 0;
+}
+
 const EVAL_DIR = join(dirname(import.meta.dirname), "eval");
 const EVAL_SET = join(EVAL_DIR, "listings.json");
 /** Dates in the eval set are read as if today were this day, so results don't drift. */
@@ -390,6 +447,8 @@ async function main(argv: string[]): Promise<number> {
       return schedule(rest);
     case "eval":
       return evaluate(rest);
+    case "extract":
+      return extract(rest);
     default:
       console.log(USAGE);
       return command ? 2 : 0;

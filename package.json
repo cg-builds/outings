@@ -21,7 +21,8 @@
     "start": "node src/cli.ts serve",
     "catch-up": "node src/cli.ts catch-up",
     "schedule": "node src/cli.ts schedule",
-    "eval": "node src/cli.ts eval"
+    "eval": "node src/cli.ts eval",
+    "extract": "node src/cli.ts extract"
   },
   "dependencies": {
     "better-sqlite3": "^13.2.0",
