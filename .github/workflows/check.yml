@@ -16,5 +16,6 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
+      # better-sqlite3 ships prebuilt binaries; npm 10 (bundled with Node 22) still tries node-gyp.
+      - run: npm ci --ignore-scripts
       - run: npm run check

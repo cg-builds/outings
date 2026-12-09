@@ -21,6 +21,10 @@ npm run sources   # health of each source
 npm run check     # typecheck, lint, tests
 ```
 
+If `npm install` fails with a node-gyp or Visual Studio error (npm 10, bundled with Node 22,
+tries to compile better-sqlite3 even though it ships prebuilt binaries), run
+`npm install --ignore-scripts` instead, or update npm with `npm install -g npm@11`.
+
 On first run Outings copies `config/sources.example.yaml` and `config/settings.example.yaml` to
 `%APPDATA%\Outings\`. Edit those copies to add your own sources. The database, HTTP cache and logs
 live in `%LOCALAPPDATA%\Outings\`.
