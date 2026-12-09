@@ -7,7 +7,7 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!test/fixtures"]
+    "includes": ["**", "!test/fixtures", "!docs/STATUS.md", "!docs/status-archive.md"]
   },
   "formatter": {
     "enabled": true,

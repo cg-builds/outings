@@ -1,7 +1,8 @@
 // The project check: typecheck, lint, tests, in that order.
 // Exits non-zero on the first failure. Runs the same on Windows, macOS, Linux and CI.
 import { spawnSync } from "node:child_process";
-import { dirname, resolve } from "node:path";
+import { existsSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -11,6 +12,16 @@ const steps = [
   { name: "lint", cmd: "npx", args: ["biome", "check", "."] },
   { name: "tests", cmd: "npx", args: ["vitest", "run"] },
 ];
+
+// The shared AI context check (AGENTS.md, CLAUDE.md, docs/STATUS.md) is Windows PowerShell only.
+const handoff = join(root, "tools", "handoff-check.ps1");
+if (process.platform === "win32" && existsSync(handoff)) {
+  steps.push({
+    name: "handoff",
+    cmd: "powershell.exe",
+    args: ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", `"${handoff}"`],
+  });
+}
 
 for (const step of steps) {
   console.log(`\n== ${step.name} ==`);
