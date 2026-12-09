@@ -1147,7 +1147,260 @@ async function loadFamily() {
   }
 }
 
-const PANELS = ["weekend", "family"];
+// ---------- setup wizard: plain questions, one step at a time ----------
+
+function field(label, input, hint) {
+  return h(
+    "label",
+    { className: "setup-field" },
+    h("span", { className: "setup-label" }, label),
+    input,
+    hint ? h("span", { className: "setup-hint" }, hint) : null,
+  );
+}
+
+function textInput(value, props = {}) {
+  const el = h("input", { type: "text", ...props });
+  el.value = value ?? "";
+  return el;
+}
+
+function kidRow(kid, remove) {
+  const name = textInput(kid.name, { required: true, maxlength: "40", autocomplete: "off" });
+  const birth = textInput(kid.birthdate, { type: "date" });
+  const napStart = textInput(kid.nap?.start, { type: "time" });
+  const napEnd = textInput(kid.nap?.end, { type: "time" });
+  const row = h(
+    "fieldset",
+    { className: "setup-kid" },
+    h("legend", {}, kid.name || "A kid"),
+    field("First name or nickname", name),
+    field("Birthday", birth, "Used only on this PC, to match age ranges. Leave empty to skip."),
+    h(
+      "div",
+      { className: "setup-pair" },
+      field("Usual nap from", napStart),
+      field("to", napEnd, "Leave empty if no nap."),
+    ),
+    h(
+      "button",
+      { type: "button", className: "action quiet", onclick: () => remove(row) },
+      "Remove",
+    ),
+  );
+  row.read = () => ({
+    name: name.value.trim(),
+    birthdate: birth.value || null,
+    nap: napStart.value && napEnd.value ? { start: napStart.value, end: napEnd.value } : null,
+  });
+  return row;
+}
+
+function mealRow(meal, remove) {
+  const name = textInput(meal.name, { maxlength: "40", placeholder: "dinner" });
+  const start = textInput(meal.start, { type: "time" });
+  const end = textInput(meal.end, { type: "time" });
+  const row = h(
+    "div",
+    { className: "setup-pair setup-meal" },
+    field("Meal", name),
+    field("from", start),
+    field("to", end),
+    h(
+      "button",
+      { type: "button", className: "action quiet", onclick: () => remove(row) },
+      "Remove",
+    ),
+  );
+  row.read = () => ({ name: name.value.trim(), start: start.value, end: end.value });
+  return row;
+}
+
+function renderSetup(view) {
+  const home = textInput(view.home, {
+    required: true,
+    maxlength: "200",
+    autocomplete: "street-address",
+  });
+  const kids = h("div", { className: "setup-list" });
+  const removeFrom = (row) => row.remove();
+  for (const k of view.kids) kids.append(kidRow(k, removeFrom));
+  const minutes = textInput(String(view.maxMinutes), {
+    type: "number",
+    min: "5",
+    max: "240",
+    step: "5",
+  });
+  const meals = h("div", { className: "setup-list" });
+  for (const m of view.meals) meals.append(mealRow(m, removeFrom));
+  const digestOn = h("input", { type: "checkbox", checked: view.digest.enabled });
+  const address = textInput(view.digest.address, {
+    type: "email",
+    autocomplete: "email",
+    maxlength: "200",
+  });
+  const password = h("input", { type: "password", autocomplete: "new-password", maxlength: "200" });
+  const steps = [
+    h(
+      "fieldset",
+      { className: "setup-step" },
+      h("legend", {}, "1. Where do drives start?"),
+      field(
+        "Your town or address",
+        home,
+        "Looked up once on OpenStreetMap to estimate drive times. Saved only on this PC.",
+      ),
+    ),
+    h(
+      "fieldset",
+      { className: "setup-step" },
+      h("legend", {}, "2. Who are the outings for?"),
+      kids,
+      h(
+        "button",
+        {
+          type: "button",
+          className: "action",
+          onclick: () => kids.append(kidRow({ name: "", birthdate: null, nap: null }, removeFrom)),
+        },
+        "Add a kid",
+      ),
+    ),
+    h(
+      "fieldset",
+      { className: "setup-step" },
+      h("legend", {}, "3. Drives and meals"),
+      field(
+        "Longest drive, in minutes",
+        minutes,
+        "Past an hour, only one-of-a-kind events make the cut.",
+      ),
+      h("p", { className: "setup-hint" }, "Meals the weekend plan keeps free:"),
+      meals,
+      h(
+        "button",
+        {
+          type: "button",
+          className: "action",
+          onclick: () => meals.append(mealRow({}, removeFrom)),
+        },
+        "Add a meal",
+      ),
+    ),
+    h(
+      "fieldset",
+      { className: "setup-step" },
+      h("legend", {}, "4. A weekly email (optional)"),
+      h("label", { className: "check setup-check" }, digestOn, " Email us the week's picks"),
+      field("Your Gmail address", address, "The email is sent from and to this address."),
+      field(
+        view.passwordSaved
+          ? "Gmail app password (saved; type a new one to replace it)"
+          : "Gmail app password",
+        password,
+        "Make one at myaccount.google.com/apppasswords. It is encrypted for your Windows account and never written to the settings file.",
+      ),
+    ),
+  ];
+  const error = h("div", { className: "form-error", role: "alert" });
+  const saved = h("p", { className: "setup-saved", role: "status" });
+  let at = 0;
+  const back = h("button", { type: "button", className: "action" }, "Back");
+  const next = h("button", { type: "button", className: "action primary" }, "Next");
+  const save = h("button", { type: "submit", className: "action primary" }, "Save");
+  const progress = h("p", { className: "setup-progress" });
+  const show = () => {
+    steps.forEach((st, i) => {
+      st.hidden = i !== at;
+    });
+    back.hidden = at === 0;
+    next.hidden = at === steps.length - 1;
+    save.hidden = at !== steps.length - 1;
+    progress.textContent = `Step ${at + 1} of ${steps.length}`;
+    steps[at].querySelector("input")?.focus();
+  };
+  back.addEventListener("click", () => {
+    at = Math.max(0, at - 1);
+    show();
+  });
+  next.addEventListener("click", () => {
+    if (!Array.from(steps[at].querySelectorAll("input")).every((i) => i.reportValidity())) return;
+    at = Math.min(steps.length - 1, at + 1);
+    show();
+  });
+  const submit = async (e) => {
+    e.preventDefault();
+    error.replaceChildren();
+    saved.textContent = "";
+    save.disabled = true;
+    try {
+      const res = await fetch("/api/setup", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          home: home.value,
+          kids: [...kids.children].map((r) => r.read()),
+          maxMinutes: Number(minutes.value),
+          meals: [...meals.children].map((r) => r.read()).filter((m) => m.name || m.start || m.end),
+          digest: { enabled: digestOn.checked, address: address.value.trim() || null },
+          password: password.value || undefined,
+        }),
+      });
+      const body = await res.json();
+      if (!res.ok) {
+        error.append(
+          h("p", {}, body.error ?? `The app answered ${res.status}.`),
+          body.problems
+            ? h(
+                "ul",
+                {},
+                body.problems.map((p) => h("li", {}, `${p.path}: ${p.message}`)),
+              )
+            : "",
+        );
+        return;
+      }
+      password.value = "";
+      state.meta = await api("/api/meta");
+      kidPicker();
+      footnote();
+      saved.textContent = body.homeLocated
+        ? "Saved. The board now uses these answers."
+        : "Saved, but your home couldn't be found on the map. Try a town name.";
+      renderSetup(body);
+      $("setup").querySelector(".setup-saved").textContent = saved.textContent;
+    } catch (err) {
+      error.append(h("p", {}, err.message));
+    } finally {
+      save.disabled = false;
+    }
+  };
+  $("setup").replaceChildren(
+    h(
+      "form",
+      { className: "setup-sheet", onsubmit: submit, novalidate: true },
+      h("span", { className: "pin", "aria-hidden": "true" }),
+      h("h2", { className: "day-name" }, "Set up Outings"),
+      progress,
+      ...steps,
+      error,
+      h("p", { className: "setup-buttons" }, back, next, save),
+      saved,
+    ),
+  );
+  show();
+  $("status").textContent = "A few questions. Everything stays on this PC.";
+}
+
+async function loadSetup() {
+  try {
+    renderSetup(await api("/api/setup"));
+  } catch (err) {
+    $("setup").replaceChildren(emptyNote("Couldn't load setup", err.message));
+  }
+}
+
+const PANELS = ["weekend", "family", "setup"];
 
 function render() {
   const { keep } = rangeQuery();
@@ -1177,7 +1430,8 @@ async function load() {
       $("calendar").hidden = true;
       for (const p of PANELS) $(p).hidden = p !== state.view;
       if (state.view === "weekend") renderWeekend(await api(`/api/week?${params}`));
-      else await loadFamily();
+      else if (state.view === "family") await loadFamily();
+      else await loadSetup();
       return;
     }
     if (state.now) {
@@ -1208,6 +1462,7 @@ function setView(view) {
     ["tab-calendar", "calendar"],
     ["tab-weekend", "weekend"],
     ["tab-family", "family"],
+    ["tab-setup", "setup"],
   ]) {
     $(id).setAttribute("aria-selected", String(v === view));
   }
@@ -1234,6 +1489,16 @@ function footnote() {
   );
 }
 
+/** The kid picker shows only with two or more kids; setup can change the list. */
+function kidPicker() {
+  const kids = state.meta.kids;
+  $("kid-field").hidden = kids.length < 2;
+  $("kid").replaceChildren(...kids.map((k) => h("option", { value: k.name }, k.name)));
+  if (!kids.some((k) => k.name === state.kid)) state.kid = kids[0]?.name ?? null;
+  if (state.kid) $("kid").value = state.kid;
+  $("kid-line").textContent = kidLine();
+}
+
 async function init() {
   renderSkeleton();
   try {
@@ -1243,23 +1508,19 @@ async function init() {
     return;
   }
   const kids = state.meta.kids;
-  if (kids.length > 1) {
-    $("kid-field").hidden = false;
-    $("kid").replaceChildren(...kids.map((k) => h("option", { value: k.name }, k.name)));
-    $("kid").addEventListener("change", (e) => {
-      state.kid = e.target.value;
-      $("kid-line").textContent = kidLine();
-      load();
-    });
-  }
-  state.kid = kids[0]?.name ?? null;
-  $("kid-line").textContent = kidLine();
+  $("kid").addEventListener("change", (e) => {
+    state.kid = e.target.value;
+    $("kid-line").textContent = kidLine();
+    load();
+  });
+  kidPicker();
   footnote();
 
   $("tab-board").addEventListener("click", () => setView("board"));
   $("tab-calendar").addEventListener("click", () => setView("calendar"));
   $("tab-weekend").addEventListener("click", () => setView("weekend"));
   $("tab-family").addEventListener("click", () => setView("family"));
+  $("tab-setup").addEventListener("click", () => setView("setup"));
   $("now-button").addEventListener("click", (e) => {
     state.now = !state.now;
     e.currentTarget.setAttribute("aria-pressed", String(state.now));
@@ -1285,6 +1546,7 @@ async function init() {
   if (location.hash === "#/calendar") setView("calendar");
   else if (location.hash === "#/weekend") setView("weekend");
   else if (location.hash === "#/family") setView("family");
+  else if (location.hash === "#/setup" || !kids.length) setView("setup");
   else await load();
   // #/event/123 opens that card, so links from the weekly digest land on it.
   const linked = /^#\/event\/(\d+)$/.exec(location.hash);

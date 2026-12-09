@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { join } from "node:path";
 import { icsFileName } from "../calendar/ics.ts";
+import { ConfigError } from "../config/load.ts";
+import { applySetup, readSetup, setupSchema } from "../config/setup.ts";
 import {
   deleteEntry,
   JournalError,
@@ -10,6 +12,7 @@ import {
   saveEntry,
   savePhoto,
 } from "../family/journal.ts";
+import { SecretError } from "../mail/secrets.ts";
 import {
   type ApiContext,
   bulkIcs,
@@ -178,6 +181,42 @@ export async function handle(
   if (path === "/api/now" && req.method === "GET") {
     json(res, 200, rightNow(ctx, kid));
     return;
+  }
+
+  if (path === "/api/setup" && ctx.configDir) {
+    if (req.method === "GET") {
+      json(res, 200, readSetup(ctx.settings, ctx.configDir));
+      return;
+    }
+    if (req.method === "PUT") {
+      const body = await jsonBody(req, res);
+      if (!body) return;
+      const parsed = setupSchema.safeParse(body);
+      if (!parsed.success) {
+        json(res, 400, {
+          error: "Some answers need a fix.",
+          problems: parsed.error.issues.map((i) => ({
+            path: i.path.join("."),
+            message: i.message,
+          })),
+        });
+        return;
+      }
+      try {
+        const settings = applySetup(ctx.configDir, parsed.data);
+        const moved = settings.home.label !== ctx.settings.home.label;
+        ctx.settings = settings;
+        if (moved && ctx.locateHome) ctx.home = await ctx.locateHome(settings);
+      } catch (err) {
+        if (err instanceof ConfigError || err instanceof SecretError) {
+          json(res, 400, { error: err.message });
+          return;
+        }
+        throw err;
+      }
+      json(res, 200, { ...readSetup(ctx.settings, ctx.configDir), homeLocated: ctx.home !== null });
+      return;
+    }
   }
 
   if (path === "/api/family" && req.method === "GET") {

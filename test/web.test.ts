@@ -1,5 +1,8 @@
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   escapeText,
@@ -270,6 +273,50 @@ describe("web app", () => {
     expect((await fetch(`${origin}/api/journal/${entry.id}`, { method: "DELETE" })).status).toBe(
       404,
     );
+  });
+
+  it("saves setup answers to settings.yaml and uses them at once", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "outings-web-setup-"));
+    try {
+      ctx.configDir = dir;
+      writeFileSync(
+        join(dir, "settings.yaml"),
+        ["home:", "  label: Home", "  lat: 41.7847", "  lng: -73.9332", ""].join("\n"),
+      );
+      const view = (await (await fetch(`${origin}/api/setup`)).json()) as { home: string };
+      expect(view.home).toBe("Home");
+      const answers = {
+        home: "Home",
+        kids: [{ name: "Robin", birthdate: "2023-01-01", nap: null }],
+        maxMinutes: 30,
+        meals: [],
+        digest: { enabled: false, address: null },
+      };
+      const bad = await fetch(`${origin}/api/setup`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...answers, maxMinutes: 0 }),
+      });
+      expect(bad.status).toBe(400);
+      expect(((await bad.json()) as { problems: { path: string }[] }).problems[0]?.path).toBe(
+        "maxMinutes",
+      );
+      const ok = await fetch(`${origin}/api/setup`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(answers),
+      });
+      expect(ok.status).toBe(200);
+      const meta = (await (await fetch(`${origin}/api/meta`)).json()) as {
+        kids: { name: string }[];
+        maxDriveMinutes: number;
+      };
+      expect(meta.kids.map((k) => k.name)).toEqual(["Robin"]);
+      expect(meta.maxDriveMinutes).toBe(30);
+      expect(readFileSync(join(dir, "settings.yaml"), "utf8")).toContain("Robin");
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   it("marks going only from a JSON request", async () => {

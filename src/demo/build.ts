@@ -157,7 +157,7 @@ window.OUTINGS_DEMO = ${JSON.stringify(snapshot).replace(/</g, "\\u003c")};
     .replace(
       /<link rel="stylesheet" href="\/app\.css" \/>/,
       () =>
-        `<style>\n${css}\n#now-button{display:none!important}\n.exports{display:none}\n#tab-family{display:none!important}\n.demo-note{margin:.5rem 0 0;font:700 .85rem/1.4 var(--type);color:#2b1d0e;background:#f3ead2;display:inline-block;padding:.35rem .6rem;box-shadow:0 1px 2px rgb(40 22 6/.25)}\n</style>`,
+        `<style>\n${css}\n#now-button{display:none!important}\n.exports{display:none}\n#tab-family,#tab-setup{display:none!important}\n.demo-note{margin:.5rem 0 0;font:700 .85rem/1.4 var(--type);color:#2b1d0e;background:#f3ead2;display:inline-block;padding:.35rem .6rem;box-shadow:0 1px 2px rgb(40 22 6/.25)}\n</style>`,
     )
     .replace(
       /<script src="\/app\.js" defer><\/script>/,

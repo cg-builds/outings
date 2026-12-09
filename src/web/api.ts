@@ -26,6 +26,10 @@ export interface ApiContext {
   fetcher?: Fetcher | null;
   /** Where journal photos are kept; without it photos are refused. */
   photoDir?: string | null;
+  /** Where settings.yaml lives, for the setup wizard; without it setup is read-only. */
+  configDir?: string | null;
+  /** Finds the home again after setup changes it (geocoding); null when it can't. */
+  locateHome?: (settings: Settings) => Promise<LatLng | null>;
 }
 
 export interface Card {

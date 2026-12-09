@@ -436,6 +436,8 @@ async function serve(args: string[]): Promise<number> {
       now: () => new Date(),
       fetcher,
       photoDir: join(paths.dataDir, "photos"),
+      configDir: paths.configDir,
+      locateHome: (settings) => resolveHome(new Geocoder(db, fetcher, settings), settings),
     },
     port,
   );
