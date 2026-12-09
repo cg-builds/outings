@@ -1,58 +1,65 @@
 # Milestones
 
-> Note: the full brief (the project thread's root message) was not available on the PC where M0
-> was built. M0 and M1 below come from the approved plan. M2 to M7 hold only what the plan
-> mentions about them and must be replaced with the brief's wording, done-when lines included.
+From the project brief. Each milestone lists its scope, then its done-when line where the brief
+gives one.
 
 ## M0: Project setup
 
-Repo, tooling, docs, check script and CI.
+Repo, README stub, AGENTS.md, CLAUDE.md, docs/STATUS.md handoff file, docs/MILESTONES.md,
+docs/DESIGN.md, a tools/check script (typecheck, lint, tests). The opencode-project-setup skill
+adds the shared AI context once the repo exists.
 
-**Done when:** `npm run check` passes locally and in GitHub Actions on Windows; AGENTS.md,
-CLAUDE.md, README and the docs folder exist.
+**Done when:** `npm run check` passes locally and in GitHub Actions on Windows, and the docs above
+exist. (Not in the brief; set in the approved plan.)
 
 ## M1: Data foundation
 
-SQLite schema, sources config, polite fetch layer, three adapters (Hyde Park Free Library iCal,
-Mid-Hudson Discovery Museum The Events Calendar REST, Destination Dutchess), sync with health log,
-scheduled run with catch-up.
+Schema and SQLite, sources config file, adapters for 3 structured sources (Hyde Park Free Library
+events calendar, Mid-Hudson Discovery Museum, Destination Dutchess event listings), a scheduled run
+that catches up after missed starts, a source health log. Check each site for an iCal, RSS, or JSON
+feed (WordPress calendar plugins often expose one) before writing an HTML scraper.
 
-**Done when:** on CG's PC, `npm run sync` on a fresh install fills the database with real upcoming
-events from all three sources, `npm run sources` shows all three healthy, and `npm run check`
-passes.
+**Done when:** one command fills the database with real events.
 
-## M2: (from the brief, to fill in)
+## M2: Filtering and scoring
 
-Mentioned in the plan: dedup across sources (`dedup_group_id`; Destination Dutchess re-lists
-museum events), geocoding (`lat`, `lng`), age parsing (`age_min_months`, `age_max_months`).
+Age matching from kids' birthdates (ages are written many ways: "ages 3 and up", "pre-k",
+"babies through 36 months"), drive time estimates (v1: straight line distance times a road
+factor; later optional self-hosted routing), nap windows, a sliding "worth the drive" threshold
+(close events can be decent, 45 to 60 min drives must score very high), dedup across sources
+(fuzzy title + time + venue), recurring event detection.
 
-**Done when:** TODO, copy from the brief.
+**Done when:** the list for a 3 year old in Hyde Park looks right to CG.
 
-## M3: (from the brief, to fill in)
+## M3: Bulletin board UI
 
-Mentioned in the plan: local web server (Fastify), the bulletin board UI from
-[DESIGN.md](DESIGN.md), hides events whose `last_seen` has gone stale.
+Board view, post-it calendar view, full card on click, filters, "what can we do right now" (next 3
+hours, in range, respecting nap time). Built with the frontend design skill, then audited with the
+app design critique skill. Design rules in [DESIGN.md](DESIGN.md).
 
-**Done when:** TODO, copy from the brief.
+**Done when:** CG would show it to a friend.
 
-## M4: (from the brief, to fill in)
+## M4: LLM extraction and eval
 
-Mentioned in the plan: LLM extraction for pages without structure, with an eval
-(`extraction_method = llm`; the HTTP cache doubles as eval material). Free models only.
+Local Qwen extracts events from messy pages, email newsletters (a Gmail label over IMAP), and flyer
+images (vision model). A hand-labeled eval set of about 100 listings with per-field, per-model
+accuracy published in the README. This is the headline portfolio piece.
 
-**Done when:** TODO, copy from the brief.
+**Done when:** the eval table is in the README.
 
-## M5: (from the brief, to fill in)
+## M5: Planner and alerts
 
-**Done when:** TODO, copy from the brief.
+Weekend planner (drive times between picks, nap and meal conflicts), registration radar reminders,
+rain plan using the National Weather Service API (api.weather.gov, free, no key), weekly email
+digest via the user's own SMTP (for CG, his own Gmail), .ics export.
 
-## M6: (from the brief, to fill in)
+## M6: Family features
 
-**Done when:** TODO, copy from the brief.
+"We went" journal with rating, photo, and note feeding the scoring; multiple kids; upcoming age
+milestones (ages she'll reach soon); fallback places directory; annual staples learned from past
+data.
 
-## M7: (from the brief, to fill in)
+## M7: Ready to share
 
-Mentioned in the plan: an installer friends can use (user data already lives in
-`%LOCALAPPDATA%` and `%APPDATA%` for this), and making the repo public for the portfolio.
-
-**Done when:** TODO, copy from the brief.
+Plain language setup wizard, source pack import and export, Windows installer, README, portfolio
+write-up. The codebase interviewer audit and Loom pitch skills cover the docs and the demo script.
