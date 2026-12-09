@@ -11,6 +11,7 @@ import { dirname, join } from "node:path";
 import { pageText } from "./adapters/llm-page.ts";
 import { toIcs } from "./calendar/ics.ts";
 import { ConfigError, loadConfig } from "./config/load.ts";
+import { applyImport, exportPack, parsePack, planImport } from "./config/packs.ts";
 import type { Kid, Settings } from "./config/schema.ts";
 import { openDb } from "./db/index.ts";
 import { buildDemo } from "./demo/build.ts";
@@ -53,6 +54,8 @@ const USAGE = `Usage:
   outings plan [--kid NAME]                            this weekend's plan with weather
   outings digest --preview | --send                    weekly email (preview writes an HTML file)
   outings export-ics [--going] [--days 14] [--out FILE] calendar file of picks or "we're going"
+  outings pack export [--name NAME] [--area AREA] [--out FILE] | import FILE [--dry-run]
+                                                       share or add public calendars
   outings demo [--town "Hyde Park, NY"]                 build demo/index.html, a read-only snapshot
   outings extract --url URL | --file PATH              try the local LLM on a page, email or flyer
   outings eval build | run --models a,b | report       LLM extraction eval`;
@@ -614,6 +617,44 @@ function schedule(args: string[]): number {
   return 2;
 }
 
+/** `pack export` shares the public calendars this family follows; `pack import` adds a pack's. */
+function pack(args: string[]): number {
+  const [sub, file] = args;
+  const config = loadConfig(paths.configDir);
+  if (sub === "export") {
+    const out = flag(args, "--out") ?? "outings-pack.yaml";
+    const result = exportPack(config.sources, {
+      name: flag(args, "--name") ?? "Our Outings calendars",
+      area: flag(args, "--area") ?? null,
+    });
+    writeFileSync(out, result.text);
+    console.log(`Wrote ${out}: ${result.included} public calendars.`);
+    if (result.skipped.length)
+      console.log(`Left out (they need an account): ${result.skipped.join(", ")}`);
+    return 0;
+  }
+  if (sub === "import" && file && !file.startsWith("--")) {
+    const parsed = parsePack(readFileSync(file, "utf8"), file);
+    const plan = planImport(config.sources, parsed);
+    console.log(`Pack "${parsed.name}"${parsed.area ? ` (${parsed.area})` : ""}:`);
+    for (const s of plan.add) console.log(`  add   ${s.id}  ${s.name}  ${s.url}`);
+    for (const s of plan.skip) console.log(`  skip  ${s.id}: ${s.reason}`);
+    if (args.includes("--dry-run")) {
+      console.log("Dry run: nothing changed.");
+      return 0;
+    }
+    applyImport(join(paths.configDir, "sources.yaml"), parsed, plan);
+    console.log(
+      plan.add.length
+        ? `Added ${plan.add.length} to sources.yaml (old copy in sources.yaml.bak). Run npm run sync to fetch them.`
+        : "Nothing new to add.",
+    );
+    return 0;
+  }
+  console.log(USAGE);
+  return 2;
+}
+
 async function main(argv: string[]): Promise<number> {
   const [command, ...rest] = argv;
   switch (command) {
@@ -641,6 +682,8 @@ async function main(argv: string[]): Promise<number> {
       return exportIcs(rest);
     case "demo":
       return demo(rest);
+    case "pack":
+      return pack(rest);
     default:
       console.log(USAGE);
       return command ? 2 : 0;

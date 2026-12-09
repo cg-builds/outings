@@ -1,0 +1,31 @@
+# Outings source pack: public event calendars, shared between families.
+# Import with: npm run pack -- import <this file>
+outings_pack: 1
+name: Dutchess County starter
+description: A library, a museum and the county tourism calendar. All public, no accounts.
+area: Dutchess County, NY
+sources:
+  - id: hyde-park-library
+    name: Hyde Park Free Library
+    adapter: ics
+    url: https://hydeparklibrary.org/feed/my-calendar-ics/
+    month_params: true
+    default_venue:
+      name: Hyde Park Free Library
+      address: 2 Main Street, Hyde Park, NY 12538
+      town: Hyde Park
+    venue_setting: indoor
+  - id: mid-hudson-discovery-museum
+    name: Mid-Hudson Discovery Museum
+    adapter: tec-rest
+    url: https://mhdm.org/wp-json/tribe/events/v1/events
+    default_venue:
+      name: Mid-Hudson Discovery Museum
+      address: 75 North Water Street, Poughkeepsie, NY 12601
+      town: Poughkeepsie
+    venue_setting: indoor
+  - id: destination-dutchess
+    name: Destination Dutchess (Family Fun)
+    adapter: dutchess
+    url: https://destinationdutchess.com/calendar
+    category_id: 13

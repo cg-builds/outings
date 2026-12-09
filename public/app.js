@@ -1302,6 +1302,7 @@ function renderSetup(view) {
       ),
     ),
   ];
+  steps.push(packStep());
   const error = h("div", { className: "form-error", role: "alert" });
   const saved = h("p", { className: "setup-saved", role: "status" });
   let at = 0;
@@ -1390,6 +1391,108 @@ function renderSetup(view) {
   );
   show();
   $("status").textContent = "A few questions. Everything stays on this PC.";
+}
+
+/** Step 5: share the calendars we follow, or add another family's pack. */
+function packStep() {
+  const result = h("div", { className: "pack-result", role: "status" });
+  const error = h("p", { className: "form-error", role: "alert" });
+  let pending = null;
+  const send = async (text, dry) => {
+    const res = await fetch(`/api/pack${dry ? "?dry=1" : ""}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/yaml" },
+      body: text,
+    });
+    const body = await res.json();
+    if (!res.ok) throw new Error(body.error ?? `The app answered ${res.status}.`);
+    return body;
+  };
+  const show = (plan) => {
+    const confirmButton = h(
+      "button",
+      {
+        type: "button",
+        className: "action primary",
+        onclick: async () => {
+          error.textContent = "";
+          try {
+            const done = await send(pending, false);
+            pending = null;
+            result.replaceChildren(
+              h(
+                "p",
+                { className: "setup-saved" },
+                `Added ${done.add.length} ${done.add.length === 1 ? "calendar" : "calendars"}. They're fetched at the next sync.`,
+              ),
+            );
+          } catch (err) {
+            error.textContent = err.message;
+          }
+        },
+      },
+      `Add ${plan.add.length} ${plan.add.length === 1 ? "calendar" : "calendars"}`,
+    );
+    result.replaceChildren(
+      h("p", { className: "setup-label" }, `"${plan.name}"${plan.area ? `, ${plan.area}` : ""}`),
+      h(
+        "ul",
+        { className: "pack-plan" },
+        plan.add.map((a) => h("li", {}, `New: ${a.name}`)),
+        plan.skip.map((x) => h("li", { className: "setup-hint" }, `Skipped ${x.id}: ${x.reason}`)),
+      ),
+      plan.add.length
+        ? confirmButton
+        : h("p", { className: "setup-hint" }, "Nothing new in this pack."),
+    );
+  };
+  const file = h("input", {
+    type: "file",
+    accept: ".yaml,.yml,text/yaml",
+    id: "pack-file",
+    className: "visually-hidden",
+    onchange: async (e) => {
+      const f = e.target.files?.[0];
+      e.target.value = "";
+      if (!f) return;
+      error.textContent = "";
+      result.replaceChildren();
+      try {
+        if (f.size > 65536) throw new Error("That file is too big to be a pack.");
+        pending = await f.text();
+        show(await send(pending, true));
+      } catch (err) {
+        error.textContent = err.message;
+      }
+    },
+  });
+  return h(
+    "fieldset",
+    { className: "setup-step" },
+    h("legend", {}, "5. Calendars"),
+    h(
+      "p",
+      { className: "setup-hint" },
+      "A pack is a small file listing public event calendars. Share yours with another family, or add theirs. Packs never include email accounts or passwords.",
+    ),
+    h(
+      "p",
+      { className: "setup-buttons" },
+      h(
+        "a",
+        { className: "action", href: "/api/pack", download: "outings-pack.yaml" },
+        "Download our calendars",
+      ),
+      h(
+        "span",
+        { className: "photo-pick" },
+        file,
+        h("label", { className: "action", for: "pack-file" }, "Add a pack"),
+      ),
+    ),
+    error,
+    result,
+  );
 }
 
 async function loadSetup() {

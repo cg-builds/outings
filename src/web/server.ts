@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { join } from "node:path";
 import { icsFileName } from "../calendar/ics.ts";
-import { ConfigError } from "../config/load.ts";
+import { ConfigError, loadConfig } from "../config/load.ts";
+import { applyImport, exportPack, parsePack, planImport } from "../config/packs.ts";
 import { applySetup, readSetup, setupSchema } from "../config/setup.ts";
 import {
   deleteEntry,
@@ -215,6 +216,47 @@ export async function handle(
         throw err;
       }
       json(res, 200, { ...readSetup(ctx.settings, ctx.configDir), homeLocated: ctx.home !== null });
+      return;
+    }
+  }
+
+  if (path === "/api/pack" && ctx.configDir) {
+    const configDir = ctx.configDir;
+    if (req.method === "GET") {
+      const { sources } = loadConfig(configDir);
+      const pack = exportPack(sources, {
+        name: "Our Outings calendars",
+        area: null,
+      });
+      send(res, 200, pack.text, "text/yaml; charset=utf-8", {
+        "Content-Disposition": 'attachment; filename="outings-pack.yaml"',
+      });
+      return;
+    }
+    if (req.method === "PUT") {
+      // Not a CORS-simple type, so another site can't send it without a preflight.
+      if (!req.headers["content-type"]?.startsWith("application/yaml")) {
+        json(res, 415, { error: "Send the pack as application/yaml." });
+        return;
+      }
+      try {
+        const pack = parsePack(await readBody(req, 65_536), "the pack");
+        const { sources } = loadConfig(configDir);
+        const plan = planImport(sources, pack);
+        const dry = url.searchParams.get("dry") === "1";
+        if (!dry) applyImport(join(configDir, "sources.yaml"), pack, plan);
+        json(res, 200, {
+          name: pack.name,
+          area: pack.area,
+          added: !dry,
+          add: plan.add.map((x) => ({ id: x.id, name: x.name, url: x.url })),
+          skip: plan.skip,
+        });
+      } catch (err) {
+        if (err instanceof TooLarge) json(res, 413, { error: "That pack is too big." });
+        else if (err instanceof ConfigError) json(res, 400, { error: err.message });
+        else throw err;
+      }
       return;
     }
   }

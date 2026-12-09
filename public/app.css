@@ -1589,6 +1589,12 @@ main {
   display: none;
 }
 
+.pack-plan {
+  margin: 0.4rem 0 0.8rem;
+  padding-left: 1.2rem;
+  line-height: 1.5;
+}
+
 .form-error ul {
   margin: 0.3rem 0 0;
   padding-left: 1.2rem;
