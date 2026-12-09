@@ -17,6 +17,8 @@
     "sync": "node src/cli.ts sync",
     "sources": "node src/cli.ts sources",
     "list": "node src/cli.ts list",
+    "serve": "node src/cli.ts serve",
+    "start": "node src/cli.ts serve",
     "catch-up": "node src/cli.ts catch-up",
     "schedule": "node src/cli.ts schedule"
   },

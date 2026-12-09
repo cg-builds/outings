@@ -1,0 +1,771 @@
+// Outings board. Event text comes from outside sources, so everything is set with textContent.
+
+const state = {
+  meta: null,
+  view: "board",
+  now: false,
+  range: "14",
+  kid: null,
+  freeOnly: false,
+  all: false,
+  events: [],
+  lastFocus: null,
+};
+
+const $ = (id) => document.getElementById(id);
+
+/** Tiny element builder: h("p", { className: "x" }, "text", child). */
+function h(tag, props, ...children) {
+  const el = document.createElement(tag);
+  for (const [key, value] of Object.entries(props ?? {})) {
+    if (value === undefined || value === null || value === false) continue;
+    if (key === "className") el.className = value;
+    else if (key === "style")
+      for (const [k, v] of Object.entries(value)) el.style.setProperty(k, v);
+    else if (key.startsWith("on")) el.addEventListener(key.slice(2), value);
+    else el.setAttribute(key, value === true ? "" : String(value));
+  }
+  for (const child of children.flat()) {
+    if (child === null || child === undefined || child === false) continue;
+    el.append(child instanceof Node ? child : document.createTextNode(String(child)));
+  }
+  return el;
+}
+
+async function api(path, options) {
+  const res = await fetch(path, options);
+  if (!res.ok) {
+    let message = `The app answered ${res.status}.`;
+    try {
+      message = (await res.json()).error ?? message;
+    } catch {}
+    throw new Error(message);
+  }
+  return res.json();
+}
+
+// ---------- dates, in the family's time zone ----------
+
+function tz() {
+  return state.meta?.timezone ?? "America/New_York";
+}
+
+function fmt(iso, options) {
+  return new Intl.DateTimeFormat("en-US", { timeZone: tz(), ...options }).format(new Date(iso));
+}
+
+function dateOnlyFmt(date, options) {
+  return new Intl.DateTimeFormat("en-US", { timeZone: "UTC", ...options }).format(
+    new Date(`${date}T12:00:00Z`),
+  );
+}
+
+function whenShort(card) {
+  if (!card.startsAt.includes("T")) {
+    return `${dateOnlyFmt(card.startsAt, { weekday: "short", month: "short", day: "numeric" })}, time not listed`;
+  }
+  const day = fmt(card.startsAt, { weekday: "short", month: "short", day: "numeric" });
+  return `${day} · ${timeOf(card.startsAt)}`;
+}
+
+function timeOf(iso) {
+  return fmt(iso, { hour: "numeric", minute: "2-digit" });
+}
+
+function whenLong(card) {
+  if (!card.startsAt.includes("T")) {
+    const start = dateOnlyFmt(card.startsAt, { weekday: "long", month: "long", day: "numeric" });
+    return `${start} (the source gives no time)`;
+  }
+  const day = fmt(card.startsAt, { weekday: "long", month: "long", day: "numeric" });
+  if (!card.endsAt?.includes("T")) return `${day}, ${timeOf(card.startsAt)} (end not listed)`;
+  const sameDay =
+    fmt(card.startsAt, { dateStyle: "short" }) === fmt(card.endsAt, { dateStyle: "short" });
+  if (sameDay) return `${day}, ${timeOf(card.startsAt)} to ${timeOf(card.endsAt)}`;
+  return `${day}, ${timeOf(card.startsAt)} to ${fmt(card.endsAt, { month: "long", day: "numeric" })}`;
+}
+
+function addDays(date, n) {
+  const d = new Date(`${date}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+function weekdayOf(date) {
+  return new Date(`${date}T12:00:00Z`).getUTCDay();
+}
+
+/** Days to ask for, and the date filter for "This weekend". */
+function rangeQuery() {
+  const today = state.meta.today;
+  if (state.range !== "weekend") return { days: Number(state.range), keep: () => true };
+  const wd = weekdayOf(today);
+  const saturday = wd === 0 ? addDays(today, -1) : addDays(today, (6 - wd + 7) % 7);
+  const sunday = addDays(saturday, 1);
+  const days = Math.max(1, (Date.parse(sunday) - Date.parse(today)) / 86400000 + 1);
+  return { days, keep: (c) => c.date >= saturday && c.date <= sunday };
+}
+
+// ---------- labels ----------
+
+function ageYears(months) {
+  if (months === null || months === undefined) return null;
+  if (months < 24) return `${months} months`;
+  const y = Math.floor(months / 12);
+  return `${y} yrs`;
+}
+
+function kidLine() {
+  const m = state.meta;
+  const kid = m.kids.find((k) => k.name === state.kid) ?? m.kids[0];
+  const from = `from ${m.home}`;
+  if (!kid) return `No kid set up yet. Add one in settings.yaml. Showing everything ${from}.`;
+  const age = ageYears(kid.ageMonths);
+  return age
+    ? `for ${kid.name}, ${age}, ${from}`
+    : `for ${kid.name} (add a birthdate to match ages), ${from}`;
+}
+
+/** Post-it color and its words, in the priority DESIGN.md implies. */
+function postitKind(c) {
+  if (c.going) return { color: "green", label: "We're going" };
+  if (c.needsBooking)
+    return { color: "pink", label: c.registrationOpensAt ? ticketsLabel(c) : "Register ahead" };
+  if (c.worthTheDrive) return { color: "orange", label: "Worth the drive" };
+  if (c.isNew) return { color: "yellow", label: "New this week" };
+  if (c.regular) return { color: "blue", label: "A regular" };
+  return { color: "plain", label: null };
+}
+
+function ticketsLabel(c) {
+  const opens = c.registrationOpensAt;
+  if (!opens?.includes("T")) return "Register ahead";
+  return `Tickets ${fmt(opens, { weekday: "short" })} ${fmt(opens, { hour: "numeric", minute: "2-digit" }).replace(":00", "")}`;
+}
+
+function stampsFor(c) {
+  const out = [];
+  if (c.needsBooking)
+    out.push({ text: c.registrationOpensAt ? ticketsLabel(c) : "Register ahead", tone: "" });
+  if (c.worthTheDrive) out.push({ text: "Worth the drive", tone: "blue" });
+  if (c.napConflict) out.push({ text: "Nap clash", tone: "dark" });
+  if (c.isNew) out.push({ text: "New this week", tone: "dark" });
+  if (c.regular) out.push({ text: "A regular", tone: "blue" });
+  return out;
+}
+
+function paperFor(c) {
+  const s = c.source.toLowerCase();
+  if (s.includes("library")) return "paper-index";
+  if (s.includes("museum")) return ["paper-gold", "paper-mint", "paper-sky"][c.id % 3];
+  return "paper-kraft";
+}
+
+/** A stable small tilt per event, so the board doesn't reshuffle on every load. */
+function tilt(id, spread = 2.4) {
+  const x = Math.sin(id * 12.9898) * 43758.5453;
+  return `${((x - Math.floor(x)) * 2 - 1) * spread}deg`;
+}
+
+function facts(c) {
+  const parts = [];
+  if (c.driveMinutes !== null)
+    parts.push(c.driveMinutes <= 1 ? "right nearby" : `${c.driveMinutes} min away`);
+  else parts.push("drive time unknown");
+  if (c.free) parts.push("free");
+  else if (c.costText)
+    parts.push(c.costText.length > 38 ? `${c.costText.slice(0, 36)}...` : c.costText);
+  if (c.ageText) parts.push(c.ageText.length > 30 ? `${c.ageText.slice(0, 28)}...` : c.ageText);
+  return parts.join(" · ");
+}
+
+/** The handwritten note: the good reasons, in plain words. */
+function noteFor(c) {
+  const good = c.reasons
+    .filter((r) => r.startsWith("+") && !r.includes("no age given"))
+    .map((r) => r.replace(/^\+\d+\s*/, ""));
+  if (c.napConflict) return "Runs into nap time";
+  if (good.length === 0) return null;
+  return good.slice(0, 3).join(", ");
+}
+
+// ---------- board ----------
+
+function flyer(c, index) {
+  const featured = index === 0 && !state.now;
+  const holder =
+    c.id % 4 === 1
+      ? h("span", {
+          className: "tape",
+          style: { "--tr": tilt(c.id + 3, 5) },
+          "aria-hidden": "true",
+        })
+      : h("span", { className: `pin${c.id % 5 === 2 ? " brass" : ""}`, "aria-hidden": "true" });
+  const note = noteFor(c);
+  const stamps = stampsFor(c);
+  return h(
+    "button",
+    {
+      type: "button",
+      className: `flyer ${paperFor(c)}${featured ? " featured" : ""}`,
+      style: { "--r": tilt(c.id) },
+      "aria-haspopup": "dialog",
+      onclick: (e) => openCard(c.id, e.currentTarget),
+    },
+    holder,
+    featured
+      ? h(
+          "p",
+          { className: "featured-label" },
+          state.range === "1" ? "Best pick today" : "Best pick on the board",
+        )
+      : null,
+    h("p", { className: "flyer-when" }, whenShort(c)),
+    h("h2", { className: "flyer-title" }, c.title),
+    h("p", { className: "flyer-where" }, [c.venue, c.town].filter(Boolean).join(", ") || c.source),
+    h("p", { className: "flyer-facts" }, facts(c)),
+    stamps.length
+      ? h(
+          "ul",
+          { className: "stamps", "aria-label": "Labels" },
+          stamps.map((s, i) =>
+            h("li", { className: `stamp ${s.tone}`, style: { "--sr": tilt(c.id + i, 4) } }, s.text),
+          ),
+        )
+      : null,
+    note ? h("p", { className: "flyer-note" }, note) : null,
+    c.going ? h("span", { className: "going-note" }, "We're going") : null,
+  );
+}
+
+function emptyNote(title, text) {
+  return h("div", { className: "note-empty" }, h("h2", {}, title), h("p", {}, text));
+}
+
+function renderBoard(cards) {
+  const board = $("board");
+  board.replaceChildren();
+  if (cards.length === 0) {
+    if (state.now) {
+      board.append(
+        emptyNote(
+          "Nothing starting soon",
+          "No good fit starts in the next three hours. Try the board for later today or this weekend.",
+        ),
+      );
+    } else if (!state.meta.lastSync) {
+      board.append(
+        emptyNote(
+          "The board is empty",
+          "No events have been collected yet. Run npm run sync, then reload this page.",
+        ),
+      );
+    } else {
+      board.append(
+        emptyNote(
+          "Nothing pinned for these dates",
+          "Try a longer range, or tick Show everything to see events that didn't make the cut.",
+        ),
+      );
+    }
+    return;
+  }
+  board.append(...cards.map((c, i) => flyer(c, i)));
+}
+
+// ---------- calendar ----------
+
+function monthsCovered(cards) {
+  const first = state.meta.today.slice(0, 7);
+  const last =
+    cards
+      .map((c) => c.date.slice(0, 7))
+      .sort()
+      .at(-1) ?? first;
+  const out = [];
+  let [y, m] = first.split("-").map(Number);
+  for (;;) {
+    const key = `${y}-${String(m).padStart(2, "0")}`;
+    out.push(key);
+    if (key >= last || out.length >= 3) break;
+    m += 1;
+    if (m === 13) {
+      m = 1;
+      y += 1;
+    }
+  }
+  return out;
+}
+
+function postit(c) {
+  const kind = postitKind(c);
+  return h(
+    "li",
+    {},
+    h(
+      "button",
+      {
+        type: "button",
+        className: `postit ${kind.color}`,
+        style: { "--r": tilt(c.id, 2) },
+        "aria-haspopup": "dialog",
+        onclick: (e) => openCard(c.id, e.currentTarget),
+      },
+      kind.label ? h("span", { className: "postit-label" }, kind.label) : null,
+      h(
+        "span",
+        { className: "postit-title" },
+        c.title.length > 60 ? `${c.title.slice(0, 57)}...` : c.title,
+      ),
+      h(
+        "span",
+        { className: "postit-time" },
+        c.startsAt.includes("T") ? timeOf(c.startsAt) : "time not listed",
+      ),
+    ),
+  );
+}
+
+/** At most four post-its per day; the rest wait behind a "more" note. */
+function dayNotes(notes) {
+  const list = h("ul", { className: "day-notes" }, notes.slice(0, 4).map(postit));
+  if (notes.length > 4) {
+    const more = h(
+      "li",
+      {},
+      h(
+        "button",
+        {
+          type: "button",
+          className: "more-notes",
+          onclick: (e) => {
+            e.currentTarget.parentElement.replaceWith(...notes.slice(4).map(postit));
+          },
+        },
+        `${notes.length - 4} more`,
+      ),
+    );
+    list.append(more);
+  }
+  return list;
+}
+
+function legend() {
+  const items = [
+    ["yellow", "New this week"],
+    ["pink", "Register or tickets"],
+    ["green", "We're going"],
+    ["blue", "A regular"],
+    ["orange", "Worth the drive"],
+  ];
+  return h(
+    "ul",
+    { className: "legend", "aria-label": "Post-it colors" },
+    items.map(([color, text]) =>
+      h(
+        "li",
+        {},
+        h("span", {
+          className: "swatch",
+          style: { background: `var(--postit-${color})` },
+          "aria-hidden": "true",
+        }),
+        text,
+      ),
+    ),
+  );
+}
+
+function renderCalendar(cards) {
+  const cal = $("calendar");
+  cal.replaceChildren();
+  const byDay = new Map();
+  for (const c of cards) byDay.set(c.date, [...(byDay.get(c.date) ?? []), c]);
+  for (const list of byDay.values()) list.sort((a, b) => a.startsAt.localeCompare(b.startsAt));
+  const names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  for (const month of monthsCovered(cards)) {
+    const first = `${month}-01`;
+    const title = dateOnlyFmt(first, { month: "long", year: "numeric" });
+    const grid = h(
+      "div",
+      { className: "month-grid" },
+      names.map((n) => h("div", { className: "weekday", "aria-hidden": "true" }, n)),
+    );
+    const start = addDays(first, -weekdayOf(first));
+    for (let i = 0; i < 42; i++) {
+      const date = addDays(start, i);
+      if (i >= 35 && date.slice(0, 7) !== month) break;
+      const inMonth = date.slice(0, 7) === month;
+      const notes = inMonth ? (byDay.get(date) ?? []) : [];
+      const cls = [
+        "day",
+        inMonth ? "" : "outside",
+        notes.length ? "" : "empty",
+        date === state.meta.today ? "today" : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
+      grid.append(
+        h(
+          "div",
+          {
+            className: cls,
+            "aria-label": inMonth
+              ? dateOnlyFmt(date, { weekday: "long", month: "long", day: "numeric" })
+              : null,
+          },
+          h(
+            "span",
+            { className: "day-number", "data-weekday": names[weekdayOf(date)] },
+            Number(date.slice(8)),
+          ),
+          notes.length ? dayNotes(notes) : null,
+        ),
+      );
+    }
+    cal.append(
+      h(
+        "section",
+        { className: "calendar-page", "aria-label": title },
+        h("span", { className: "pin", "aria-hidden": "true" }),
+        h("h2", { className: "month-title" }, title),
+        grid,
+        legend(),
+      ),
+    );
+  }
+}
+
+// ---------- full card ----------
+
+const closeIcon = () => {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  for (const d of ["M5 5 19 19", "M19 5 5 19"]) {
+    const p = document.createElementNS(ns, "path");
+    p.setAttribute("d", d);
+    svg.append(p);
+  }
+  return svg;
+};
+
+function fact(label, value, missing) {
+  return [
+    h("dt", {}, label),
+    h("dd", {}, value ? value : h("span", { className: "unknown" }, missing)),
+  ];
+}
+
+function mapLink(card) {
+  const where = [card.venue, card.address, card.town].filter(Boolean).join(", ");
+  if (!where) return null;
+  const url = new URL("https://www.openstreetmap.org/search");
+  url.searchParams.set("query", where);
+  return url.toString();
+}
+
+async function openCard(id, from) {
+  state.lastFocus = from ?? document.activeElement;
+  const dialog = $("card-dialog");
+  const box = $("full-card");
+  box.replaceChildren(h("p", { className: "full-when" }, "Unpinning the card..."));
+  box.style.setProperty("--from-r", from?.style.getPropertyValue("--r") || "-2deg");
+  if (!dialog.open) dialog.showModal();
+  try {
+    const params = new URLSearchParams();
+    if (state.kid) params.set("kid", state.kid);
+    const card = await api(`/api/events/${id}?${params}`);
+    renderFullCard(card);
+  } catch (err) {
+    box.replaceChildren(
+      h(
+        "button",
+        {
+          type: "button",
+          className: "close",
+          "aria-label": "Close",
+          onclick: () => dialog.close(),
+        },
+        closeIcon(),
+      ),
+      h("p", { className: "full-when" }, "Couldn't open this card"),
+      h("p", {}, err.message),
+    );
+  }
+}
+
+function renderFullCard(c) {
+  const box = $("full-card");
+  const parts = [];
+  for (const part of [c.venue, c.address, c.town]) {
+    if (part && !parts.some((p) => p.toLowerCase().includes(part.toLowerCase()))) parts.push(part);
+  }
+  const where = parts.join(", ");
+  const map = mapLink(c);
+  const why = c.reasons;
+  const going = h(
+    "button",
+    {
+      type: "button",
+      className: "action",
+      "aria-pressed": c.going ? "true" : "false",
+      onclick: async (e) => {
+        const btn = e.currentTarget;
+        const next = btn.getAttribute("aria-pressed") !== "true";
+        btn.disabled = true;
+        try {
+          await api(`/api/events/${c.id}/going`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ going: next }),
+          });
+          btn.setAttribute("aria-pressed", String(next));
+          btn.textContent = next ? "We're going" : "Mark we're going";
+          await load();
+        } catch (err) {
+          btn.textContent = `Didn't save: ${err.message}`;
+        } finally {
+          btn.disabled = false;
+        }
+      },
+    },
+    c.going ? "We're going" : "Mark we're going",
+  );
+  // replaceChildren turns null into the text "null", so drop empty parts first.
+  const sections = [
+    h(
+      "button",
+      {
+        type: "button",
+        className: "close",
+        "aria-label": "Close card",
+        onclick: () => $("card-dialog").close(),
+      },
+      closeIcon(),
+    ),
+    h(
+      "header",
+      { className: "full-head" },
+      h("p", { className: "full-when" }, whenLong(c)),
+      h("h2", { className: "full-title", id: "full-title" }, c.title),
+    ),
+    h(
+      "dl",
+      { className: "facts" },
+      fact("Where", where, "The source didn't say."),
+      fact(
+        "Drive",
+        c.driveMinutes === null ? null : `about ${c.driveMinutes} min each way (estimate)`,
+        "Unknown: the place couldn't be located.",
+      ),
+      fact("Cost", c.costText, "The source didn't say."),
+      fact("Ages", c.ageText, "The source didn't say."),
+      fact(
+        "Book ahead",
+        c.needsBooking
+          ? c.registrationOpensAt
+            ? ticketsLabel(c)
+            : "Yes, the listing says to register or get tickets."
+          : null,
+        "Not mentioned in the listing.",
+      ),
+      fact("From", c.source, ""),
+    ),
+    stampsFor(c).length
+      ? h(
+          "ul",
+          { className: "stamps", "aria-label": "Labels" },
+          stampsFor(c).map((s, i) =>
+            h("li", { className: `stamp ${s.tone}`, style: { "--sr": tilt(c.id + i, 4) } }, s.text),
+          ),
+        )
+      : null,
+    why.length
+      ? h(
+          "div",
+          { className: "why" },
+          h("p", { style: { margin: "0" } }, `Why it scored ${c.score} (needs ${c.required}):`),
+          h(
+            "ul",
+            {},
+            why.map((w) => h("li", {}, w)),
+          ),
+        )
+      : null,
+    c.description
+      ? h("p", { className: "description" }, c.description)
+      : h("p", { className: "description unknown" }, "No description from the source."),
+    h(
+      "div",
+      { className: "actions" },
+      h(
+        "a",
+        { className: "action primary", href: c.icsUrl, download: "" },
+        "Add to calendar (.ics)",
+      ),
+      h(
+        "a",
+        {
+          className: "action",
+          href: c.googleCalendarUrl,
+          target: "_blank",
+          rel: "noopener noreferrer",
+        },
+        "Google Calendar",
+      ),
+      going,
+      c.sourceUrl
+        ? h(
+            "a",
+            {
+              className: "action",
+              href: c.sourceUrl,
+              target: "_blank",
+              rel: "noopener noreferrer",
+            },
+            "Source page",
+          )
+        : null,
+      map
+        ? h(
+            "a",
+            { className: "action", href: map, target: "_blank", rel: "noopener noreferrer" },
+            "Map",
+          )
+        : null,
+    ),
+  ];
+  box.replaceChildren(...sections.filter(Boolean));
+  box.querySelector(".close").focus();
+}
+
+// ---------- loading ----------
+
+function renderSkeleton() {
+  const board = $("board");
+  board.replaceChildren(
+    ...Array.from({ length: 6 }, () =>
+      h("div", { className: "flyer skeleton", "aria-hidden": "true" }),
+    ),
+  );
+}
+
+function render() {
+  const { keep } = rangeQuery();
+  let cards = state.events.filter(keep);
+  if (state.freeOnly) cards = cards.filter((c) => c.free);
+  const boardOn = state.view === "board" || state.now;
+  $("board").hidden = !boardOn;
+  $("calendar").hidden = boardOn;
+  if (boardOn) renderBoard(cards);
+  else renderCalendar(cards);
+  const label = state.now ? "starting in the next 3 hours" : "pinned";
+  const hiddenNote = state.all ? "" : " Tick Show everything to see the rest.";
+  $("status").textContent = state.napNow
+    ? "Shh, it's nap time right now. Here's what fits after."
+    : cards.length
+      ? `${cards.length} ${cards.length === 1 ? "outing" : "outings"} ${label}.${state.now ? "" : hiddenNote}`
+      : "";
+}
+
+async function load() {
+  const params = new URLSearchParams();
+  if (state.kid) params.set("kid", state.kid);
+  try {
+    if (state.now) {
+      const res = await api(`/api/now?${params}`);
+      state.events = res.events;
+      state.napNow = res.napNow;
+    } else {
+      params.set("days", String(rangeQuery().days));
+      if (state.all) params.set("all", "1");
+      const res = await api(`/api/events?${params}`);
+      state.events = res.events;
+      state.napNow = false;
+    }
+    render();
+  } catch (err) {
+    $("board").replaceChildren(
+      emptyNote("Couldn't load the board", `${err.message} Is the Outings app still running?`),
+    );
+  }
+}
+
+function setView(view) {
+  state.view = view;
+  state.now = false;
+  $("now-button").setAttribute("aria-pressed", "false");
+  for (const [id, v] of [
+    ["tab-board", "board"],
+    ["tab-calendar", "calendar"],
+  ]) {
+    $(id).setAttribute("aria-selected", String(v === view));
+  }
+  load();
+}
+
+function footnote() {
+  const m = state.meta;
+  const synced = m.lastSync
+    ? `Last sync ${fmt(m.lastSync, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}.`
+    : "Not synced yet.";
+  const drive = m.homeLocated
+    ? `Drive times are estimates from ${m.home}, up to ${m.maxDriveMinutes} minutes.`
+    : `Home "${m.home}" couldn't be located, so drive times are unknown.`;
+  $("footnote").replaceChildren(
+    h("p", {}, `${synced} ${drive} Every detail comes from the event's source.`),
+  );
+}
+
+async function init() {
+  renderSkeleton();
+  try {
+    state.meta = await api("/api/meta");
+  } catch (err) {
+    $("board").replaceChildren(emptyNote("Couldn't reach the app", err.message));
+    return;
+  }
+  const kids = state.meta.kids;
+  if (kids.length > 1) {
+    $("kid-field").hidden = false;
+    $("kid").replaceChildren(...kids.map((k) => h("option", { value: k.name }, k.name)));
+    $("kid").addEventListener("change", (e) => {
+      state.kid = e.target.value;
+      $("kid-line").textContent = kidLine();
+      load();
+    });
+  }
+  state.kid = kids[0]?.name ?? null;
+  $("kid-line").textContent = kidLine();
+  footnote();
+
+  $("tab-board").addEventListener("click", () => setView("board"));
+  $("tab-calendar").addEventListener("click", () => setView("calendar"));
+  $("now-button").addEventListener("click", (e) => {
+    state.now = !state.now;
+    e.currentTarget.setAttribute("aria-pressed", String(state.now));
+    load();
+  });
+  $("range").addEventListener("change", (e) => {
+    state.range = e.target.value;
+    load();
+  });
+  $("free-only").addEventListener("change", (e) => {
+    state.freeOnly = e.target.checked;
+    render();
+  });
+  $("show-all").addEventListener("change", (e) => {
+    state.all = e.target.checked;
+    load();
+  });
+  const dialog = $("card-dialog");
+  dialog.addEventListener("click", (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("close", () => state.lastFocus?.focus?.());
+  await load();
+}
+
+init();

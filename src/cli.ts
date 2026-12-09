@@ -19,6 +19,7 @@ import { enrichUpcoming } from "./sync/enrich.ts";
 import { isSyncDue, lastGoodRunAt, sourceHealth } from "./sync/health.ts";
 import { acquireLock, LockHeldError } from "./sync/lock.ts";
 import { runSync, type SourceReport, type Trigger } from "./sync/run.ts";
+import { startServer } from "./web/server.ts";
 
 const USAGE = `Usage:
   outings sync [--trigger manual|scheduled|catch-up]   fetch every source now
@@ -26,6 +27,7 @@ const USAGE = `Usage:
   outings sources                                      health of each source
   outings list [--kid NAME] [--age-months N] [--days 14] [--all]
                                                        ranked events for a kid
+  outings serve [--port 4517]                          open the board at http://localhost:4517
   outings schedule install [--time HH:MM] | remove | status`;
 
 const paths = resolvePaths();
@@ -224,6 +226,25 @@ ${shown.length} shown of ${ranked.length} upcoming${args.includes("--all") ? "" 
   }
 }
 
+async function serve(args: string[]): Promise<number> {
+  const config = loadConfig(paths.configDir);
+  const port = Number(flag(args, "--port") ?? 4517);
+  if (!(Number.isInteger(port) && port >= 1024 && port <= 65535)) {
+    throw new ConfigError("--port must be a number from 1024 to 65535");
+  }
+  const db = openDb(paths.dbFile);
+  const fetcher = new PoliteFetcher({
+    cacheDir: paths.cacheDir,
+    minIntervalMs: config.settings.request_interval_ms,
+  });
+  const home = await resolveHome(new Geocoder(db, fetcher, config.settings), config.settings);
+  await startServer({ db, settings: config.settings, home, now: () => new Date() }, port);
+  log(`Outings board: http://localhost:${port}  (Ctrl+C to stop)`);
+  return new Promise<number>(() => {
+    // Runs until the process is stopped.
+  });
+}
+
 function schedule(args: string[]): number {
   const sub = args[0];
   if (sub === "install") {
@@ -275,6 +296,8 @@ async function main(argv: string[]): Promise<number> {
       return sources();
     case "list":
       return list(rest);
+    case "serve":
+      return serve(rest);
     case "schedule":
       return schedule(rest);
     default:

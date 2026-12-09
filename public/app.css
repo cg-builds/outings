@@ -1,0 +1,960 @@
+/* Outings: a community bulletin board. Rules in docs/DESIGN.md. */
+
+:root {
+  --cork: #b5885b;
+  --cork-deep: #8a6038;
+  --frame: #5b3a1e;
+  --ink: #24201b;
+  --ink-soft: #4a4136;
+  --stamp-red: #a8241c;
+  --stamp-blue: #1f4e8c;
+  --index: #fbf8ef;
+  --rule: #b9cde0;
+  --rule-red: #d98c8f;
+  --kraft: #d8b98a;
+  --flyer-gold: #f2dd8c;
+  --flyer-mint: #d3e6bb;
+  --flyer-sky: #c7ddee;
+  --pin-red: #c3322b;
+  --pin-brass: #c9a23f;
+  --tape: rgb(240 231 205 / 0.78);
+  --postit-yellow: #f8e66c;
+  --postit-pink: #f6b6c4;
+  --postit-green: #a9dc8e;
+  --postit-blue: #a8d2f0;
+  --postit-orange: #f8bd7a;
+  --postit-plain: #f3efe4;
+  --shadow: 0 2px 3px rgb(40 22 6 / 0.28), 0 8px 18px rgb(40 22 6 / 0.22);
+  --shadow-lift: 0 6px 10px rgb(40 22 6 / 0.3), 0 22px 40px rgb(40 22 6 / 0.32);
+  --display: "Bowlby One", "Arial Black", sans-serif;
+  --type: "Courier Prime", "Courier New", monospace;
+  --hand: "Caveat", "Segoe Print", cursive;
+  --focus: #1f4e8c;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  background: var(--cork) url("/cork.svg");
+  color: var(--ink);
+  font-family: var(--type);
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  border: 10px solid var(--frame);
+  border-image: none;
+}
+
+::selection {
+  background: var(--postit-yellow);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+a {
+  color: var(--stamp-blue);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+/* Banner: a pinned paper strip with the controls under it. */
+
+.banner {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem clamp(0.75rem, 3vw, 2.5rem) 0.5rem;
+}
+
+.banner-paper {
+  position: relative;
+  justify-self: start;
+  background: var(--index);
+  padding: 0.6rem 1.4rem 0.7rem;
+  box-shadow: var(--shadow);
+  transform: rotate(-1.2deg);
+}
+
+.banner-paper::before,
+.banner-paper::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  width: 64px;
+  height: 22px;
+  background: var(--tape);
+  box-shadow: 0 1px 2px rgb(40 22 6 / 0.15);
+}
+
+.banner-paper::before {
+  left: -14px;
+  transform: rotate(-28deg);
+}
+
+.banner-paper::after {
+  right: -14px;
+  transform: rotate(24deg);
+}
+
+.wordmark {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.kid-line {
+  margin: 0.2rem 0 0;
+  font-family: var(--hand);
+  font-size: 1.45rem;
+  line-height: 1.1;
+  color: var(--ink-soft);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.75rem;
+}
+
+.tabs {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.tabs button,
+.now-button,
+.field,
+.check {
+  min-height: 44px;
+  border: 0;
+  background: var(--index);
+  box-shadow:
+    0 1px 2px rgb(40 22 6 / 0.3),
+    0 4px 8px rgb(40 22 6 / 0.18);
+}
+
+.tabs button,
+.now-button {
+  padding: 0.55rem 1rem;
+  font-family: var(--display);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition:
+    transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 160ms;
+}
+
+.tabs button[aria-selected="true"] {
+  background: var(--flyer-gold);
+  transform: translateY(-2px) rotate(-1deg);
+}
+
+.tabs button:hover,
+.now-button:hover {
+  transform: translateY(-2px);
+}
+
+.now-button {
+  background: var(--postit-orange);
+}
+
+.now-button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--index);
+}
+
+.field,
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0 0.75rem;
+  font-size: 0.95rem;
+}
+
+.field span {
+  font-weight: 700;
+}
+
+.field select {
+  min-height: 40px;
+  border: 0;
+  border-bottom: 2px solid var(--ink-soft);
+  background: transparent;
+  padding: 0 0.25rem;
+  cursor: pointer;
+}
+
+.check {
+  cursor: pointer;
+}
+
+.check input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--stamp-red);
+  cursor: pointer;
+}
+
+main {
+  padding: 0.75rem clamp(0.75rem, 3vw, 2.5rem) 2.5rem;
+}
+
+.status {
+  margin: 0 0 0.75rem;
+  font-family: var(--hand);
+  font-size: 1.45rem;
+  color: #1e140a;
+  min-height: 1.6rem;
+}
+
+.status:empty {
+  display: none;
+}
+
+/* The board. Grid keeps reading order = rank order. */
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  gap: 2.4rem 1.6rem;
+  align-items: start;
+  padding-top: 1rem;
+}
+
+.note-empty {
+  grid-column: 1 / -1;
+  justify-self: center;
+  max-width: 34rem;
+  background: var(--index);
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow);
+  transform: rotate(-0.8deg);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.note-empty h2 {
+  margin: 0 0 0.4rem;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.3rem;
+}
+
+.note-empty p {
+  margin: 0;
+}
+
+.flyer {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 1.5rem 1.15rem 1.1rem;
+  border: 0;
+  text-align: left;
+  color: var(--ink);
+  background: var(--index);
+  box-shadow: var(--shadow);
+  transform: rotate(var(--r, 0deg));
+  transition:
+    transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  cursor: pointer;
+}
+
+.flyer:hover,
+.flyer:focus-visible {
+  transform: rotate(0deg) translateY(-6px) scale(1.015);
+  box-shadow: var(--shadow-lift);
+  z-index: 2;
+}
+
+/* Library: ruled index card. Museum: colored paper. County: kraft flyer. */
+.flyer.paper-index {
+  background-color: var(--index);
+  background-image:
+    linear-gradient(var(--rule-red), var(--rule-red)),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 1.55rem,
+      var(--rule) 1.55rem calc(1.55rem + 1px)
+    );
+  background-size:
+    100% 1px,
+    100% 100%;
+  background-position:
+    0 3.1rem,
+    0 3.15rem;
+  background-repeat: no-repeat, repeat;
+}
+
+.flyer.paper-gold {
+  background: var(--flyer-gold);
+}
+
+.flyer.paper-mint {
+  background: var(--flyer-mint);
+}
+
+.flyer.paper-sky {
+  background: var(--flyer-sky);
+}
+
+.flyer.paper-kraft {
+  background: var(--kraft);
+}
+
+/* Push pin: flat head, small flat shine, shadow cast down-right. */
+.pin {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  border-radius: 50%;
+  background: var(--pin-red);
+  box-shadow:
+    2px 4px 4px rgb(30 14 2 / 0.38),
+    inset -3px -3px 0 rgb(0 0 0 / 0.16);
+}
+
+.pin::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 6px;
+  width: 6px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.55);
+}
+
+.pin.brass {
+  background: var(--pin-brass);
+}
+
+.tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 96px;
+  height: 24px;
+  margin-left: -48px;
+  background: var(--tape);
+  box-shadow: 0 1px 2px rgb(40 22 6 / 0.14);
+  transform: rotate(var(--tr, -3deg));
+}
+
+.flyer-when {
+  margin: 0 0 0.35rem;
+  font-weight: 700;
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.flyer-title {
+  margin: 0 0 0.45rem;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.22rem;
+  line-height: 1.18;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.flyer-where,
+.flyer-facts {
+  margin: 0 0 0.3rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.flyer-facts {
+  color: var(--ink-soft);
+}
+
+.flyer-note {
+  margin: 0.55rem 0 0;
+  font-family: var(--hand);
+  font-size: 1.32rem;
+  line-height: 1.15;
+  color: var(--stamp-blue);
+}
+
+.stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.6rem;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Rubber stamp: uppercase, double rule, a little crooked, ink not quite even. */
+.stamp {
+  display: inline-block;
+  padding: 0.2rem 0.5rem 0.15rem;
+  border: 2px solid currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+  color: var(--stamp-red);
+  font-family: var(--display);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: rotate(var(--sr, -3deg));
+  opacity: 0.92;
+}
+
+.stamp.blue {
+  color: var(--stamp-blue);
+}
+
+.stamp.dark {
+  color: var(--ink);
+}
+
+/* Post-it stuck to a flyer corner when the family is going. */
+.going-note {
+  position: absolute;
+  right: -10px;
+  bottom: -14px;
+  padding: 0.35rem 0.6rem 0.3rem;
+  background: var(--postit-green);
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 1.2rem;
+  box-shadow: 1px 3px 5px rgb(40 22 6 / 0.3);
+  transform: rotate(4deg);
+}
+
+/* The best pick gets twice the space on wide screens. */
+@media (min-width: 900px) {
+  .flyer.featured {
+    grid-column: span 2;
+    padding: 1.9rem 1.6rem 1.4rem;
+  }
+
+  .flyer.featured .flyer-title {
+    font-size: 1.75rem;
+  }
+
+  .flyer.featured .flyer-when {
+    font-size: 0.95rem;
+  }
+}
+
+.featured-label {
+  margin: 0 0 0.25rem;
+  font-family: var(--hand);
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--stamp-red);
+}
+
+/* Calendar: a wall calendar page pinned to the cork. */
+
+.calendar-page {
+  position: relative;
+  background: var(--index);
+  box-shadow: var(--shadow);
+  padding: 1.4rem clamp(0.6rem, 2vw, 1.4rem) 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.calendar-page > .pin {
+  top: -10px;
+}
+
+.month-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.6rem;
+  text-align: center;
+}
+
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 2px solid var(--ink);
+  border-left: 1px solid #cfc6b3;
+}
+
+.weekday {
+  padding: 0.35rem 0.4rem;
+  border-right: 1px solid #cfc6b3;
+  border-bottom: 2px solid var(--ink);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.day {
+  min-height: 7.5rem;
+  padding: 0.3rem 0.3rem 0.5rem;
+  border-right: 1px solid #cfc6b3;
+  border-bottom: 1px solid #cfc6b3;
+}
+
+.day.outside {
+  background: #efeadd;
+}
+
+.day.today .day-number {
+  background: var(--ink);
+  color: var(--index);
+}
+
+.day-number {
+  display: inline-block;
+  min-width: 1.7rem;
+  padding: 0.05rem 0.3rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.day-notes {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.postit {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0.3rem 0.4rem 0.35rem;
+  border: 0;
+  text-align: left;
+  background: var(--postit-plain);
+  color: var(--ink);
+  box-shadow:
+    0 1px 2px rgb(40 22 6 / 0.28),
+    0 3px 6px rgb(40 22 6 / 0.14);
+  transform: rotate(var(--r, 0deg));
+  cursor: pointer;
+  transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.postit:hover,
+.postit:focus-visible {
+  transform: rotate(0deg) scale(1.04);
+  z-index: 2;
+  position: relative;
+}
+
+.postit.yellow {
+  background: var(--postit-yellow);
+}
+
+.postit.pink {
+  background: var(--postit-pink);
+}
+
+.postit.green {
+  background: var(--postit-green);
+}
+
+.postit.blue {
+  background: var(--postit-blue);
+}
+
+.postit.orange {
+  background: var(--postit-orange);
+}
+
+.postit-label {
+  display: block;
+  font-family: var(--display);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.postit-title {
+  display: block;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 1.08rem;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.postit-time {
+  display: block;
+  font-size: 0.75rem;
+}
+
+.more-notes {
+  width: 100%;
+  min-height: 44px;
+  border: 1px dashed var(--ink-soft);
+  background: transparent;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.more-notes:hover {
+  background: var(--postit-plain);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.9rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.swatch {
+  width: 18px;
+  height: 18px;
+  box-shadow: 0 1px 2px rgb(40 22 6 / 0.35);
+}
+
+/* Narrow screens: the month grid becomes a day-by-day list. */
+@media (max-width: 760px) {
+  .month-grid {
+    display: block;
+    border: 0;
+  }
+
+  .weekday,
+  .day.outside,
+  .day.empty {
+    display: none;
+  }
+
+  .day {
+    display: grid;
+    grid-template-columns: 3.4rem 1fr;
+    gap: 0.5rem;
+    min-height: 0;
+    padding: 0.6rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .day-number {
+    align-self: start;
+  }
+
+  .day-number::before {
+    content: attr(data-weekday);
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+  }
+
+  .day-notes {
+    margin: 0;
+  }
+}
+
+/* Full index card dialog: the card lifts off the board. */
+
+.card-dialog {
+  width: min(44rem, calc(100vw - 1.5rem));
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.card-dialog::backdrop {
+  background: rgb(36 24 12 / 0.55);
+}
+
+.card-dialog[open] .full-card {
+  animation: lift 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes lift {
+  from {
+    transform: rotate(var(--from-r, -2deg)) scale(0.94) translateY(16px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.full-card {
+  position: relative;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  background-color: var(--index);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 1.75rem,
+    var(--rule) 1.75rem calc(1.75rem + 1px)
+  );
+  background-attachment: local;
+  box-shadow: var(--shadow-lift);
+  padding: 1.6rem clamp(1rem, 4vw, 2.2rem) 1.6rem;
+  line-height: 1.75rem;
+}
+
+.full-card .close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.full-card .close svg {
+  width: 22px;
+  height: 22px;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+/* The card's head sits on clean stock above the red rule, like a real index card. */
+.full-head {
+  margin: -1.6rem calc(-1 * clamp(1rem, 4vw, 2.2rem)) 1.1rem;
+  padding: 1.6rem clamp(1rem, 4vw, 2.2rem) 0.9rem;
+  background: var(--index);
+  border-bottom: 1px solid var(--rule-red);
+}
+
+.full-when {
+  margin: 0;
+  padding-right: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.full-title {
+  margin: 0.2rem 0 0;
+  padding-right: 2rem;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  line-height: 1.15;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0 1rem;
+  margin: 0 0 1rem;
+}
+
+.facts dt {
+  font-weight: 700;
+}
+
+.facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.unknown {
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.why {
+  margin: 0.5rem 0 1rem;
+  font-family: var(--hand);
+  font-size: 1.45rem;
+  line-height: 1.75rem;
+  color: var(--stamp-blue);
+}
+
+.why ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.description {
+  margin: 0 0 1rem;
+  max-width: 68ch;
+  white-space: pre-line;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.2rem 0 0;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.95rem;
+  border: 2px solid var(--ink);
+  background: var(--index);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 160ms,
+    transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.action:hover {
+  background: var(--flyer-gold);
+  transform: translateY(-1px);
+}
+
+.action.primary {
+  background: var(--ink);
+  color: var(--index);
+}
+
+.action.primary:hover {
+  background: #3d352c;
+}
+
+.action[aria-pressed="true"] {
+  background: var(--postit-green);
+  color: var(--ink);
+}
+
+.action:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.footnote {
+  padding: 0 clamp(0.75rem, 3vw, 2.5rem) 1.5rem;
+  font-size: 0.85rem;
+  color: #1e140a;
+}
+
+.footnote p {
+  display: inline-block;
+  margin: 0;
+  background: rgb(251 248 239 / 0.86);
+  padding: 0.35rem 0.6rem;
+}
+
+/* Loading: blank cards pinned in place, no spinner. */
+.flyer.skeleton {
+  min-height: 12rem;
+  cursor: default;
+  background: rgb(251 248 239 / 0.6);
+  box-shadow: none;
+}
+
+@media (max-width: 520px) {
+  body {
+    border-width: 6px;
+  }
+
+  .controls {
+    gap: 0.5rem;
+  }
+
+  .tabs {
+    flex: 2 1 0;
+  }
+
+  .tabs button {
+    flex: 1;
+    padding: 0.55rem 0.4rem;
+  }
+
+  .now-button {
+    flex: 1 1 0;
+    padding: 0.55rem 0.4rem;
+  }
+
+  .field {
+    flex: 1 1 100%;
+  }
+
+  .check {
+    font-size: 0.88rem;
+  }
+
+  .check {
+    flex: 1 1 calc(50% - 0.5rem);
+  }
+
+  .field select {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .facts {
+    grid-template-columns: 1fr;
+  }
+
+  .facts dd {
+    margin-bottom: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

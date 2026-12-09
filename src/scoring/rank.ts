@@ -37,6 +37,12 @@ export interface EventRow {
   age_text: string | null;
   series_key: string | null;
   registration: string | null;
+  registration_opens_at: string | null;
+  registration_url: string | null;
+  image_url: string | null;
+  first_seen: string;
+  /** 1 when the family marked it "we're going". */
+  going: number;
 }
 
 export interface RankedEvent {
@@ -82,8 +88,10 @@ export function rankUpcoming(db: Db, settings: Settings, options: RankOptions): 
       `SELECT e.id, e.source_id, s.name AS source_name, e.title, e.description, e.source_url,
         e.starts_at, e.ends_at, e.status, e.venue_name, e.address, e.town, e.lat, e.lng,
         e.cost_type, e.cost_amount_cents, e.cost_text, e.age_min_months, e.age_max_months,
-        e.age_text, e.series_key, e.registration
+        e.age_text, e.series_key, e.registration, e.registration_opens_at, e.registration_url,
+        e.image_url, e.first_seen, COALESCE(p.going, 0) AS going
        FROM events e JOIN sources s ON s.id = e.source_id
+       LEFT JOIN plans p ON p.event_id = e.id
        WHERE COALESCE(e.ends_at, e.starts_at) >= ? AND e.starts_at < ?
          AND (e.dedup_group_id IS NULL OR e.dedup_group_id = e.id)`,
     )

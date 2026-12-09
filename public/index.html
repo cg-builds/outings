@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Outings</title>
+    <meta name="color-scheme" content="light" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Caveat:wght@500;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap"
+    />
+    <link rel="stylesheet" href="/app.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="banner">
+      <div class="banner-paper">
+        <h1 class="wordmark">Outings</h1>
+        <p class="kid-line" id="kid-line">Loading the board...</p>
+      </div>
+      <nav class="controls" aria-label="Board controls">
+        <div class="tabs" role="tablist" aria-label="View">
+          <button type="button" role="tab" id="tab-board" aria-selected="true" aria-controls="board">Board</button>
+          <button type="button" role="tab" id="tab-calendar" aria-selected="false" aria-controls="calendar">Calendar</button>
+        </div>
+        <button type="button" class="now-button" id="now-button" aria-pressed="false">Right now</button>
+        <label class="field">
+          <span>When</span>
+          <select id="range">
+            <option value="1">Today</option>
+            <option value="weekend">This weekend</option>
+            <option value="14" selected>Next 2 weeks</option>
+            <option value="31">Next month</option>
+          </select>
+        </label>
+        <label class="field" id="kid-field" hidden>
+          <span>For</span>
+          <select id="kid"></select>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="free-only" />
+          <span>Free only</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="show-all" />
+          <span>Show everything</span>
+        </label>
+      </nav>
+    </header>
+
+    <main>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <section id="board" class="board" aria-label="Pinned events" role="tabpanel" aria-labelledby="tab-board"></section>
+      <section id="calendar" class="calendar" aria-label="Calendar" role="tabpanel" aria-labelledby="tab-calendar" hidden></section>
+    </main>
+
+    <footer class="footnote" id="footnote"></footer>
+
+    <dialog id="card-dialog" class="card-dialog" aria-labelledby="full-title">
+      <article class="full-card" id="full-card"></article>
+    </dialog>
+  </body>
+</html>

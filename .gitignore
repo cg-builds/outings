@@ -20,3 +20,8 @@ http-cache/
 .cache/
 logs/
 *.log
+
+# Design review captures
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/build/
