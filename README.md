@@ -1,33 +1,110 @@
 # Outings
 
-Finds things to do with kids near you. Outings reads the event calendars of local libraries,
-museums and tourism sites, keeps them in a small local database, and (from M3) shows them on a
-bulletin board style page.
+Finds things to do with kids near you. Outings reads the public event calendars of local
+libraries, museums and tourism sites, keeps them in a small database on your own PC, and pins the
+ones that fit your kid on a bulletin board: right age, close enough, not during nap or dinner.
 
-Status: early. M0 (setup) and M1 (data foundation) are in progress. See
-[docs/STATUS.md](docs/STATUS.md) and [docs/MILESTONES.md](docs/MILESTONES.md).
+It runs free: no accounts, no API keys, no paid services. Everything stays on your PC.
 
-## Requirements
+![The board: pinned index cards for this week's kid friendly events](docs/img/board.png)
 
-- Node 22.18 or newer (Node runs the TypeScript files directly, no build step)
-- Windows 11 is the main target. macOS and Linux should work for everything except the scheduler.
+A read-only demo built from real listings is at
+https://claude.ai/artifact/81wZmZvxP2hnANJtN9hkPS (a sample 3 year old, drives from the Hyde Park
+town center).
 
-## Run it
+## What it does
+
+- **Board and calendar.** Events ranked for your kid. A drive of an hour or more only makes the
+  cut for something one-of-a-kind. Each card says why it scored what it did, and every detail
+  comes from the listing itself: a blank stays blank ("the source didn't say").
+- **Weekend plan.** One planner page per day with leave-by times, the drive from the stop before,
+  nap and meal warnings, the National Weather Service forecast, and an indoor plan when rain is
+  likely. A "Book ahead" strip flags events that need registration.
+- **We went.** Rate an outing, add a note and a photo. Loved ones score higher next time; misses
+  score lower.
+- **Ages coming up.** "At 4 (Mar 20): 3 more listed shows open up."
+- **Around this time last year.** Annual events from past years that aren't listed yet.
+- **Your go-to places.** Parks, libraries and play spaces you add yourself, shown on quiet or
+  rainy days.
+- **Calendar files and a weekly email.** Add one event or a whole month to any calendar app, or
+  get the week's picks by email from your own Gmail.
+- **Source packs.** Share the calendars you follow with another family as one small file.
+
+![The weekend plan: a planner page per day and booking reminders](docs/img/weekend.png)
+
+## Install on Windows
+
+Build the installer (it is not signed, so Windows SmartScreen will warn about it):
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\build-installer.ps1
+```
+
+This writes `dist\Outings-Setup.exe` and `dist\Outings-portable.zip`. The installer is for your
+Windows account only and needs no administrator rights:
+
+- program files go to `%LOCALAPPDATA%\Programs\Outings`, with its own copy of Node;
+- Start menu shortcuts for Outings and for removing it, and an entry under Settings > Apps;
+- if you say yes, a daily task that fetches new events (and catches up at logon);
+- then it opens the setup page.
+
+Removing it keeps your events, settings and photos. They live in `%LOCALAPPDATA%\Outings` and
+`%APPDATA%\Outings`; delete those folders to remove them too.
+
+## Run from source
+
+Needs Node 22.18 or newer (Node runs the TypeScript directly, no build step). Windows 11 is the
+main target; macOS and Linux work for everything except the scheduler.
 
 ```powershell
 npm install
-npm run sync      # fetch every source and fill the database
-npm run sources   # health of each source
-npm run check     # typecheck, lint, tests
+npm run sync      # fetch every source
+npm run serve     # open http://localhost:4517
 ```
 
-If `npm install` fails with a node-gyp or Visual Studio error (npm 10, bundled with Node 22,
-tries to compile better-sqlite3 even though it ships prebuilt binaries), run
-`npm install --ignore-scripts` instead, or update npm with `npm install -g npm@11`.
+If `npm install` fails with a node-gyp or Visual Studio error, run
+`npm install --ignore-scripts` (better-sqlite3 ships prebuilt binaries) or update npm with
+`npm install -g npm@11`.
 
-On first run Outings copies `config/sources.example.yaml` and `config/settings.example.yaml` to
-`%APPDATA%\Outings\`. Edit those copies to add your own sources. The database, HTTP cache and logs
-live in `%LOCALAPPDATA%\Outings\`.
+## Set up
+
+Open the **Setup** tab. It asks, one step at a time:
+
+1. Where drives start (a town is fine). It is looked up once on OpenStreetMap.
+2. Who the outings are for: name, birthday (to match age ranges), usual nap.
+3. The longest drive you'd make, and meals to keep free.
+4. The weekly email, if you want it: your Gmail address and a
+   [Gmail app password](https://myaccount.google.com/apppasswords). The password is encrypted for
+   your Windows account and never written to the settings file.
+5. Calendars: download yours as a pack, or add another family's.
+
+Answers go to `%APPDATA%\Outings\settings.yaml`, which you can also edit by hand. Every setting
+is explained in [config/settings.example.yaml](config/settings.example.yaml).
+
+## Event sources
+
+Sources live in `%APPDATA%\Outings\sources.yaml`. Outings prefers generic readers, so most places
+need no code:
+
+| Adapter      | Reads                                                                    |
+| ------------ | ------------------------------------------------------------------------ |
+| `ics`        | any iCal feed (most library and town calendars offer one)                |
+| `tec-rest`   | any WordPress site running The Events Calendar                           |
+| `dutchess`   | the Destination Dutchess tourism calendar                                |
+| `llm-page`   | an events page with no feed, read by a local model (see below)           |
+| `newsletter` | event newsletters in a Gmail label, read over IMAP with an app password  |
+
+It is a polite guest: a named user agent, at most one request per second per site, robots.txt
+respected, and responses cached so unchanged pages aren't downloaded again. One source failing
+never stops the others, and events that drop out of a feed are kept, not deleted.
+
+**Packs** share sources between families. Only public web calendars go in a pack, never a mail
+account.
+
+```powershell
+npm run pack -- export --name "Our calendars" --area "Dutchess County, NY"
+npm run pack -- import config\packs\dutchess-county.yaml --dry-run
+```
 
 ## Reading messy listings with a local model
 
@@ -64,3 +141,39 @@ npm run schedule -- install   # daily task plus a catch-up at logon
 npm run schedule -- status
 npm run schedule -- remove
 ```
+
+The task runs through a headless console host, so no window flashes up. A PC that was off at the
+daily time catches up when it wakes or at the next logon.
+
+## Commands
+
+| Command                                  | What it does                                            |
+| ---------------------------------------- | ------------------------------------------------------- |
+| `npm run serve`                          | the board at http://localhost:4517                      |
+| `npm run sync`                           | fetch every enabled source now                          |
+| `npm run catch-up`                       | sync only if the last good run is over 20 hours old     |
+| `npm run sources`                        | health of each source                                   |
+| `npm run list -- --days 14`              | ranked events in the terminal                           |
+| `npm run plan`                           | this weekend's plan with weather                        |
+| `npm run digest -- --preview`            | write the weekly email to an HTML file to look at       |
+| `npm run export-ics -- --going`          | one calendar file of the outings marked "we're going"   |
+| `npm run pack -- export` / `import FILE` | share or add public calendars                           |
+| `npm run demo`                           | build `demo/index.html`, a read-only snapshot           |
+| `npm run check`                          | typecheck, lint and tests                               |
+
+## Privacy
+
+- Your home, kids' birthdays, journal and photos are stored only on your PC, in
+  `%LOCALAPPDATA%\Outings` and `%APPDATA%\Outings`. Nothing is uploaded.
+- The only outside requests are to the event sources you list, OpenStreetMap (to place venues
+  and your home, cached forever), the National Weather Service forecast, and Gmail if you turn
+  the email on.
+- The local web page answers only on this PC (127.0.0.1) and refuses requests from other sites.
+- The demo builder uses a sample kid and the town center, never your settings.
+
+## How it is built
+
+TypeScript on Node with no build step, SQLite (better-sqlite3), Zod for config, a plain
+`node:http` server and a vanilla JavaScript page with self-hosted fonts. See
+[docs/DESIGN.md](docs/DESIGN.md), [docs/SCHEMA.md](docs/SCHEMA.md) and
+[docs/MILESTONES.md](docs/MILESTONES.md).

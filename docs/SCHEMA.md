@@ -85,3 +85,17 @@ Set during sync for upcoming events that list the same occurrence in different s
 starts within 30 minutes, similar title after dropping venue words, or same venue and a looser
 title match). It holds the id of the copy to show: feed data over scraped pages, then the copy
 with more fields filled. Null for events alone in their group. Closures are never grouped.
+
+## plans (the family's marks)
+
+One row per event the family marked. `going` is 1 for "we're going". Sync never touches it.
+
+## journal ("we went")
+
+One row per outing and kid (unique on `event_id` plus `kid`). `title`, `venue_name` and
+`show_key` (the normalized title) are copied from the event, so an entry outlives the listing and
+matches next year's listing of the same show. `went_on` is the local date. `rating` is 1 to 5 or
+null; `note` is at most 2,000 characters. `photo_file` is a bare name like `12.jpg` in
+`%LOCALAPPDATA%\Outings\photos`, written only after the bytes are checked to be JPEG, PNG or WebP.
+Ratings feed the score: the same show moves from +12 (loved it) to -20, the same venue from +5 to
+-6, and an average of 3 changes nothing.
