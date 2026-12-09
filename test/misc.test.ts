@@ -88,3 +88,13 @@ describe("scheduled task script", () => {
     );
   });
 });
+
+describe("entities in source text", () => {
+  it("decodes double-escaped entities and keeps text as text", async () => {
+    const { htmlToText } = await import("../src/events/text.ts");
+    expect(htmlToText("Required! &amp;nbsp; Sign up")).toBe("Required! Sign up");
+    expect(htmlToText("Tea &amp;amp; cake")).toBe("Tea & cake");
+    expect(htmlToText("It&#8217;s &amp;#8220;fun&amp;#8221;")).toBe("It’s “fun”");
+    expect(htmlToText("&amp;lt;b&amp;gt;")).toBe("<b>");
+  });
+});

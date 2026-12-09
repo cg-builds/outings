@@ -106,3 +106,49 @@ describe("extractAge priorities", () => {
     expect(extractAge("Holiday Party", null, ["General"])).toMatchObject({ age_min_months: null });
   });
 });
+
+describe("ages and grades written in the listing text", () => {
+  const rows: Row[] = [
+    ["Suitable for grades 1 and above.", 72, null, "grades 1 and above"],
+    ["Open to grade 1+ readers", 72, null, "grade 1+"],
+    ["For grades K-2", 60, 107, "grades K-2"],
+    ["Kindergarten and up welcome", 60, null, "Kindergarten and up"],
+    ["2nd grade and up", 84, null, "2nd grade and up"],
+    ["Ages 5+", 60, null, "Ages 5+"],
+    ["Kids 5 and older", 60, null, "5 and older"],
+    ["ages 8 and above", 96, null, "ages 8 and above"],
+    ["A night for teens", 156, 227, "teens"],
+    ["Adults only, please", 216, null, "Adults only"],
+    ["Cash bar, 18+", 216, null, "18+"],
+    ["21+ with ID", 252, null, "21+"],
+    ["Tweens craft hour", 108, 155, "Tweens"],
+    ["Middle school book club", 132, 179, "Middle school"],
+    ["For high schoolers", 168, 227, "high schoolers"],
+    ["A talk for adults", 216, null, "for adults"],
+  ];
+  it.each(rows)("%s", (text, min, max, ageText) => {
+    expect(extractAge("Event", text)).toEqual({
+      age_text: ageText,
+      age_min_months: min,
+      age_max_months: max,
+    });
+  });
+
+  it("doesn't read prices, years or route numbers as ages", () => {
+    expect(extractAge("Event", "Tickets $18+ fees").age_text).toBeNull();
+    expect(extractAge("Event", "Since 2018, open to all").age_text).toBeNull();
+  });
+
+  it("the Gingerbread House Craft listing: the description's grade beats the Children category", () => {
+    const age = extractAge(
+      "Gingerbread House Craft",
+      "Decorate your own holiday cookie house! All supplies will be provided. Suitable for grades 1 and above. Registration is required! Sign up here.",
+      ["Children"],
+    );
+    expect(age).toEqual({
+      age_text: "grades 1 and above",
+      age_min_months: 72,
+      age_max_months: null,
+    });
+  });
+});

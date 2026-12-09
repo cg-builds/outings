@@ -113,12 +113,12 @@ const NUMERIC_MATCHERS: Matcher[] = [
     [
       ...text.matchAll(
         new RegExp(
-          `\\b(?:ages?:?\\s*)?${NUM}\\s*${UNIT}?\\s*(?:\\+|and up|& up|and older|or older|years? and older|years? and up)`,
+          `\\b(?:ages?:?\\s*)?${NUM}\\s*${UNIT}?\\s*(?:\\+|and up|& up|and older|or older|and above|and over|or over|years? and older|years? and up|years? and over)`,
           "gi",
         ),
       ),
     ]
-      .filter((m) => /ages?|older|years?|yrs?|months?/i.test(m[0]))
+      .filter((m) => /ages?|older|over|above|years?|yrs?|months?/i.test(m[0]))
       .map((m) => ({ min: low(num(m[1] as string), m[2]), max: null, text: m[0].trim() })),
   // ages 12 and younger, 5 and under, under 5, up to 3 years old, babies through 36 months
   (text) => [
@@ -161,6 +161,23 @@ const NUMERIC_MATCHERS: Matcher[] = [
       max: (gradeAge(m[2] as string) + 1) * 12 + 11,
       text: m[0].trim(),
     })),
+  // grades 1 and above, grade 1+, grades 3 and up, kindergarten and up, 2nd grade and up.
+  // A grade's lower bound is its youngest age: grade N starts at N + 5 years, K at 5.
+  (text) =>
+    [
+      ...text.matchAll(
+        /\b(?:grades?\s+(pre-?k|k|kindergarten|\d{1,2})(?:st|nd|rd|th)?|(pre-?k|kindergarten)|(\d{1,2})(?:st|nd|rd|th)\s+grade(?:rs)?)\s*(?:\+|and up|& up|and above|and older|or above|or higher|and higher)/gi,
+      ),
+    ].map((m) => ({
+      min: gradeAge((m[1] ?? m[2] ?? m[3]) as string) * 12,
+      max: null,
+      text: m[0].trim(),
+    })),
+  // 18+, 21+, 18 and over: an adult cutoff needs no "ages" word.
+  (text) =>
+    [...text.matchAll(/(?<![$\d.])\b(18|21)\s*(?:\+|and over|and older|or older)(?!\d)/gi)].map(
+      (m) => ({ min: Number(m[1]) * 12, max: null, text: m[0].trim() }),
+    ),
   // all ages, kids of all ages, all-ages
   (text) =>
     [...text.matchAll(/\b(?:(?:kids|guests|children|families)\s+of\s+)?all[\s-]ages\b/gi)].map(
@@ -173,9 +190,18 @@ const KEYWORDS: { pattern: RegExp; min: number; max: number | null }[] = [
   { pattern: /\b(babies|baby|infants?|lapsit)\b/i, min: 0, max: 17 },
   { pattern: /\btoddlers?\b/i, min: 12, max: 35 },
   { pattern: /\b(pre-?k|preschool(?:ers?)?)\b/i, min: 36, max: 59 },
+  {
+    pattern: /\belementary(?:[\s-]school)?\s+(?:age|aged|students|kids|children)\b/i,
+    min: 60,
+    max: 143,
+  },
+  { pattern: /\bschool[\s-]aged?\s+(?:kids|children)\b/i, min: 60, max: 155 },
+  { pattern: /\bmiddle[\s-]school(?:ers?)?\b/i, min: 132, max: 179 },
+  { pattern: /\bhigh[\s-]school(?:ers?)?\b/i, min: 168, max: 227 },
   { pattern: /\b(tweens?)\b/i, min: 108, max: 155 },
   { pattern: /\b(teens?|teenagers?)\b/i, min: 156, max: 227 },
   { pattern: /\badults?\s+(only|book club|program|class|workshop)\b/i, min: 216, max: null },
+  { pattern: /\b(?:for|just for)\s+adults\b/i, min: 216, max: null },
   { pattern: /^adult\b/i, min: 216, max: null },
 ];
 

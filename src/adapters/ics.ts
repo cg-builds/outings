@@ -148,9 +148,10 @@ function toEvent(
     stringProp(vevent, "description") ??
     stringProp(vevent, "x-alt-desc") ??
     stringProp(master, "x-alt-desc");
-  // X- properties are not unescaped by ical.js, so "\," and "\n" arrive literally.
+  // X- properties are not unescaped by ical.js, so "\," and "\n" arrive literally. Some feeds
+  // also backslash quotes, which iCal never asks for ("\"Artlady\"").
   const description = htmlToText(
-    htmlDescription?.replace(/\\n/gi, "\n").replace(/\\([,;\\])/g, "$1") ?? null,
+    htmlDescription?.replace(/\\n/gi, "\n").replace(/\\([,;"'\\])/g, "$1") ?? null,
   );
   const location = stringProp(vevent, "location")?.replace(/\s+/g, " ") ?? null;
   const rrule = master.getFirstProperty("rrule");

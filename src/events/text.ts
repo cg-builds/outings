@@ -2,8 +2,21 @@ import * as cheerio from "cheerio";
 import type { EventInput } from "./model.ts";
 
 /** HTML (or text with entities) to plain text with paragraph breaks kept. Empty becomes null. */
+/** A named or numeric entity still in the text after one decode ("&nbsp;" from "&amp;nbsp;"). */
+const LEFTOVER_ENTITY = /&(?:[a-z][a-z0-9]{1,8}|#\d{1,7}|#x[0-9a-f]{1,6});/i;
+
 export function htmlToText(html: string | null | undefined): string | null {
   if (!html) return null;
+  let text = htmlPass(html);
+  // Double-escaped sources ("&amp;nbsp;", "&amp;amp;") need more than one decode. Each pass can
+  // only shorten the text, and two extra passes cover every feed seen so far.
+  for (let i = 0; i < 2 && text !== null && LEFTOVER_ENTITY.test(text); i++) {
+    text = htmlPass(text.replace(/</g, "&lt;"));
+  }
+  return text;
+}
+
+function htmlPass(html: string): string | null {
   const $ = cheerio.load(`<div id="root">${html}</div>`);
   $("br").replaceWith("\n");
   $("p, div, li, h1, h2, h3, h4").each((_, el) => {
