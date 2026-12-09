@@ -1,0 +1,16 @@
+# Outings settings. Copied to %APPDATA%\Outings\settings.yaml on first run; edit that copy.
+
+# Collect events for the current month plus this many months ahead.
+months_ahead: 2
+
+# Zone for sources that give local times without a zone.
+timezone: America/New_York
+
+# On logon (and on app start, from M3) sync again if the last good run is older than this.
+catch_up_hours: 20
+
+# Daily scheduled sync time, 24 hour clock.
+schedule_time: "06:30"
+
+# Minimum gap between two requests to the same website, in milliseconds.
+request_interval_ms: 1000

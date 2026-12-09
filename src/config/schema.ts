@@ -1,0 +1,73 @@
+import { z } from "zod";
+
+export const adapterNames = ["ics", "tec-rest", "dutchess"] as const;
+export type AdapterName = (typeof adapterNames)[number];
+
+const venueSchema = z
+  .object({
+    name: z.string().min(1).nullable().default(null),
+    address: z.string().min(1).nullable().default(null),
+    town: z.string().min(1).nullable().default(null),
+  })
+  .strict();
+
+export const sourceSchema = z
+  .object({
+    id: z
+      .string()
+      .regex(/^[a-z0-9][a-z0-9-]*$/, "use lowercase letters, digits and dashes, like my-library"),
+    name: z.string().min(1),
+    adapter: z.enum(adapterNames),
+    url: z.url(),
+    enabled: z.boolean().default(true),
+    /** Keep only events that carry at least one of these categories (case insensitive). */
+    categories: z.array(z.string().min(1)).optional(),
+    /** ics: the feed is a My Calendar feed that takes ?yr=&month= for later months. */
+    month_params: z.boolean().default(false),
+    /** dutchess: calendar category id, for example 13 for Family Fun. */
+    category_id: z.number().int().positive().optional(),
+    /** Used when an event gives no venue of its own. */
+    default_venue: venueSchema.optional(),
+  })
+  .strict();
+
+export type SourceConfig = z.infer<typeof sourceSchema>;
+
+export const sourcesFileSchema = z
+  .object({
+    sources: z.array(sourceSchema).min(1, "add at least one source"),
+  })
+  .strict()
+  .superRefine((file, ctx) => {
+    const seen = new Set<string>();
+    file.sources.forEach((s, i) => {
+      if (seen.has(s.id)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["sources", i, "id"],
+          message: `"${s.id}" is used by more than one source`,
+        });
+      }
+      seen.add(s.id);
+    });
+  });
+
+export const settingsSchema = z
+  .object({
+    /** How far ahead to collect events, in months after the current one. */
+    months_ahead: z.number().int().min(0).max(12).default(2),
+    /** Zone used to read local times from sources that give no zone. */
+    timezone: z.string().min(1).default("America/New_York"),
+    /** Sync again on start or logon when the last good run is older than this. */
+    catch_up_hours: z.number().positive().default(20),
+    /** Daily scheduled run time, 24 hour HH:MM. */
+    schedule_time: z
+      .string()
+      .regex(/^([01]\d|2[0-3]):[0-5]\d$/, "use 24 hour time like 06:30")
+      .default("06:30"),
+    /** Minimum gap between two requests to the same host. */
+    request_interval_ms: z.number().int().min(250).default(1000),
+  })
+  .strict();
+
+export type Settings = z.infer<typeof settingsSchema>;

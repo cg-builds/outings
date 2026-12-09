@@ -1,0 +1,36 @@
+# Outings sources. Copied to %APPDATA%\Outings\sources.yaml on first run; edit that copy.
+#
+# adapter:
+#   ics       any iCal feed (.ics). Libraries on WordPress "My Calendar" set month_params: true.
+#   tec-rest  any WordPress site running The Events Calendar: url is .../wp-json/tribe/events/v1/events
+#   dutchess  destinationdutchess.com calendar
+#
+# categories: keep only events with at least one of these categories (leave out to keep all).
+# default_venue: used when an event does not name its own venue.
+
+sources:
+  - id: hyde-park-library
+    name: Hyde Park Free Library
+    adapter: ics
+    url: https://hydeparklibrary.org/feed/my-calendar-ics/
+    month_params: true
+    categories: [Children]
+    default_venue:
+      name: Hyde Park Free Library
+      address: 2 Main Street, Hyde Park, NY 12538
+      town: Hyde Park
+
+  - id: mid-hudson-discovery-museum
+    name: Mid-Hudson Discovery Museum
+    adapter: tec-rest
+    url: https://mhdm.org/wp-json/tribe/events/v1/events
+    default_venue:
+      name: Mid-Hudson Discovery Museum
+      address: 75 North Water Street, Poughkeepsie, NY 12601
+      town: Poughkeepsie
+
+  - id: destination-dutchess
+    name: Destination Dutchess (Family Fun)
+    adapter: dutchess
+    url: https://destinationdutchess.com/calendar
+    category_id: 13
