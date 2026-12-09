@@ -146,7 +146,7 @@ function schedule(args: string[]): number {
     const config = loadConfig(paths.configDir);
     const time = flag(args, "--time") ?? config.settings.schedule_time;
     if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) {
-      throw new ConfigError(`--time must be 24 hour time like 06:30, not "${time}"`);
+      throw new ConfigError(`--time must be 24 hour time like 13:00, not "${time}"`);
     }
     const cliPath = join(import.meta.dirname, "cli.ts");
     const result = runPowerShell(

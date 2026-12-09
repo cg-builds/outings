@@ -9,8 +9,9 @@ timezone: America/New_York
 # On logon (and on app start, from M3) sync again if the last good run is older than this.
 catch_up_hours: 20
 
-# Daily scheduled sync time, 24 hour clock.
-schedule_time: "06:30"
+# Daily scheduled sync time, 24 hour clock. Pick a time the PC is usually on; a missed
+# start runs as soon as the PC is back, and there is also a catch-up at logon.
+schedule_time: "13:00"
 
 # Minimum gap between two requests to the same website, in milliseconds.
 request_interval_ms: 1000

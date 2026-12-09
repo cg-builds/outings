@@ -32,6 +32,7 @@ describe("config files", () => {
       months_ahead: 2,
       timezone: "America/New_York",
       request_interval_ms: 1000,
+      schedule_time: "13:00",
     });
   });
 
@@ -91,7 +92,7 @@ sources:
 
   it("checks the schedule time format", () => {
     expect(errorOf(() => parseSettingsYaml('schedule_time: "6:30pm"'))).toContain(
-      "use 24 hour time like 06:30",
+      "use 24 hour time like 13:00",
     );
   });
 });

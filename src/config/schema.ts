@@ -60,11 +60,11 @@ export const settingsSchema = z
     timezone: z.string().min(1).default("America/New_York"),
     /** Sync again on start or logon when the last good run is older than this. */
     catch_up_hours: z.number().positive().default(20),
-    /** Daily scheduled run time, 24 hour HH:MM. */
+    /** Daily scheduled run time, 24 hour HH:MM. Afternoon, since many home PCs are off in the morning. */
     schedule_time: z
       .string()
-      .regex(/^([01]\d|2[0-3]):[0-5]\d$/, "use 24 hour time like 06:30")
-      .default("06:30"),
+      .regex(/^([01]\d|2[0-3]):[0-5]\d$/, "use 24 hour time like 13:00")
+      .default("13:00"),
     /** Minimum gap between two requests to the same host. */
     request_interval_ms: z.number().int().min(250).default(1000),
   })
