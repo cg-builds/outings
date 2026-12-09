@@ -71,3 +71,17 @@ count dropped by more than half versus the last good run, which usually means th
 changed) or `failed`. Counts: `events_found`, `events_new`, `events_updated`, `events_gone`
 (upcoming events seen before but missing now; their rows are kept), `events_invalid` (failed
 validation, not stored). Plus `http_status`, `duration_ms` and a plain language `message`.
+
+## places (geocoding cache)
+
+One row per normalized place query ("2 main street, hyde park, ny"). Filled from OpenStreetMap
+Nominatim, at most one request per second, and kept forever. `status` is `ok` (lat / lng set) or
+`not_found`; misses are asked again after 30 days. Events copy lat / lng from here during sync and
+keep them while their venue, address and town are unchanged.
+
+## dedup_group_id
+
+Set during sync for upcoming events that list the same occurrence in different sources (same day,
+starts within 30 minutes, similar title after dropping venue words, or same venue and a looser
+title match). It holds the id of the copy to show: feed data over scraped pages, then the copy
+with more fields filled. Null for events alone in their group. Closures are never grouped.
