@@ -1,13 +1,8 @@
 import * as cheerio from "cheerio";
 import { z } from "zod";
+import { extractAge } from "../events/age.ts";
 import { blankEvent, type EventInput } from "../events/model.ts";
-import {
-  decodeTitle,
-  durationMinutes,
-  findAgeText,
-  htmlToText,
-  parseCost,
-} from "../events/text.ts";
+import { decodeTitle, durationMinutes, htmlToText, parseCost } from "../events/text.ts";
 import { monthsInWindow, zonedToUtc } from "../events/time.ts";
 import type { Adapter, AdapterContext } from "./types.ts";
 import { applyDefaultVenue } from "./types.ts";
@@ -153,7 +148,7 @@ function toEvent(
     town: detail?.town ?? (item.LocationCity?.trim() || null),
     cost_text: costText,
     ...parseCost(costText),
-    age_text: findAgeText(title, description),
+    ...extractAge(title, description),
     duration_minutes: durationMinutes(startsAt, endsAt),
     source_url: `${origin}/event-view/${item.slug}`,
   };

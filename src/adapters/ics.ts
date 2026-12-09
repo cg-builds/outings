@@ -1,6 +1,7 @@
 import ICAL from "ical.js";
+import { extractAge } from "../events/age.ts";
 import { blankEvent, type EventInput } from "../events/model.ts";
-import { durationMinutes, findAgeText, htmlToText } from "../events/text.ts";
+import { durationMinutes, htmlToText } from "../events/text.ts";
 import { monthsInWindow } from "../events/time.ts";
 import type { Adapter, AdapterContext } from "./types.ts";
 import { applyDefaultVenue, matchesCategories } from "./types.ts";
@@ -147,7 +148,10 @@ function toEvent(
     stringProp(vevent, "description") ??
     stringProp(vevent, "x-alt-desc") ??
     stringProp(master, "x-alt-desc");
-  const description = htmlToText(htmlDescription);
+  // X- properties are not unescaped by ical.js, so "\," and "\n" arrive literally.
+  const description = htmlToText(
+    htmlDescription?.replace(/\\n/gi, "\n").replace(/\\([,;\\])/g, "$1") ?? null,
+  );
   const location = stringProp(vevent, "location")?.replace(/\s+/g, " ") ?? null;
   const rrule = master.getFirstProperty("rrule");
   const status = String(vevent.getFirstPropertyValue("status") ?? "").toUpperCase();
@@ -174,7 +178,7 @@ function toEvent(
     recurrence_rule: rrule ? (rrule.getFirstValue()?.toString() ?? null) : null,
     status: status === "CANCELLED" ? "cancelled" : "scheduled",
     venue_name: location,
-    age_text: findAgeText(event.summary, description),
+    ...extractAge(event.summary ?? "", description, categories),
     duration_minutes: durationMinutes(startsAt, endsAt),
     source_url: url ? safeUrl(url) : null,
   };

@@ -2,7 +2,7 @@ import { existsSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { findAgeText, htmlToText, parseCost } from "../src/events/text.ts";
+import { htmlToText, parseCost } from "../src/events/text.ts";
 import { monthsInWindow, windowEndDate, zonedToUtc } from "../src/events/time.ts";
 import { installScript } from "../src/schedule/windows.ts";
 import { acquireLock, LockHeldError } from "../src/sync/lock.ts";
@@ -22,17 +22,6 @@ describe("parseCost", () => {
 
   it("keeps null for no text", () => {
     expect(parseCost(null)).toEqual({ cost_type: null, cost_amount_cents: null });
-  });
-});
-
-describe("findAgeText", () => {
-  it.each([
-    ["Storytime for preschoolers, ages 3 and up. Stories!", "ages 3 and up"],
-    ["children ages 1–3 and their caregivers", "children ages 1–3"],
-    ["Homeschool STEAM Club: Grades K-2", "Grades K-2"],
-    ["A concert for everyone", null],
-  ])("%s", (text, expected) => {
-    expect(findAgeText(text)).toBe(expected);
   });
 });
 

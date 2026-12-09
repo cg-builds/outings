@@ -53,26 +53,6 @@ export function parseCost(
   return none;
 }
 
-const AGE_PATTERNS = [
-  /\b(?:for\s+)?(?:children|kids|toddlers|babies|ages?)\s+(?:ages?\s+)?\d+\s*(?:months?|mos?\.?|years?|yrs?\.?)?\s*(?:-|–|to|and)\s*\d+\s*(?:months?|mos?\.?|years?|yrs?\.?)?(?:\s+old)?/i,
-  /\bages?\s+\d+\s*(?:months?|years?)?\s*(?:\+|and up|and older|and under|& up|or older|or younger)/i,
-  /\b(?:ages?|grades?)\s+(?:\d+|k|pre-?k)\s*(?:-|–|to)\s*\d+\b/i,
-  /\b(?:birth|newborns?)\s*(?:-|–|to)\s*\d+\s*(?:months?|years?)?/i,
-  /\bages?\s+\d+\b/i,
-];
-
-/** The first age phrase in the source text, word for word, or null. Parsing waits for M2. */
-export function findAgeText(...texts: (string | null)[]): string | null {
-  for (const text of texts) {
-    if (!text) continue;
-    for (const pattern of AGE_PATTERNS) {
-      const match = text.match(pattern);
-      if (match) return match[0].trim();
-    }
-  }
-  return null;
-}
-
 /** Minutes between two ISO instants, or null for dates, missing values or non positive spans. */
 export function durationMinutes(start: string, end: string | null): number | null {
   if (!end || !start.includes("T") || !end.includes("T")) return null;

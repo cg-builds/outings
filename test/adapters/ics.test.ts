@@ -60,7 +60,11 @@ describe("ics adapter on the saved Hyde Park Free Library feeds", () => {
     // The January feed lists Mother Goose Storytime on Jan 4 with UNTIL=20261214.
     const motherGoose = (await runLibrary()).filter((e) => e.title === "Mother Goose Storytime");
     expect(motherGoose.map((e) => e.starts_at)).toEqual(["2027-01-04T14:30:00.000Z"]);
-    expect(motherGoose[0]?.age_text).toBeNull();
+    expect(motherGoose[0]).toMatchObject({
+      age_text: "babies through 36 months",
+      age_min_months: 0,
+      age_max_months: 36,
+    });
     expect(motherGoose[0]?.description).toContain("babies through 36 months");
   });
 

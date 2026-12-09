@@ -1,12 +1,7 @@
 import { z } from "zod";
+import { extractAge } from "../events/age.ts";
 import { blankEvent, type EventInput } from "../events/model.ts";
-import {
-  decodeTitle,
-  durationMinutes,
-  findAgeText,
-  htmlToText,
-  parseCost,
-} from "../events/text.ts";
+import { decodeTitle, durationMinutes, htmlToText, parseCost } from "../events/text.ts";
 import type { Adapter, AdapterContext } from "./types.ts";
 import { applyDefaultVenue, matchesCategories } from "./types.ts";
 
@@ -128,7 +123,11 @@ function toEvent(e: z.infer<typeof tecEventSchema>, ctx: AdapterContext): EventI
     town: venue?.city?.trim() || null,
     cost_text: costText,
     ...parseCost(costText),
-    age_text: findAgeText(title, description),
+    ...extractAge(
+      title,
+      description,
+      e.categories.map((c) => decodeTitle(c.name)),
+    ),
     duration_minutes: durationMinutes(startsAt, endsAt),
     source_url: e.url,
   };
