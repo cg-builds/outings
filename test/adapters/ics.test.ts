@@ -97,7 +97,8 @@ describe("ics adapter on the saved Hyde Park Free Library feeds", () => {
 
   it("uses the feed's own LOCATION when it has one", async () => {
     const craft = (await runLibrary()).find((e) => e.title === "Gingerbread House Craft");
-    expect(craft?.venue_name).toBe("Hyde Park Library 2 Main St Hyde Park New York 12538");
+    expect(craft?.venue_name).toBe("Hyde Park Library");
+    expect(craft?.address).toBe("2 Main St Hyde Park New York 12538");
   });
 
   it("gives every occurrence a unique, stable key", async () => {

@@ -25,3 +25,4 @@ logs/
 .impeccable/review/
 .impeccable/mocks/
 .impeccable/build/
+.taste-skill/audit-*/

@@ -6,8 +6,8 @@
   --frame: #5b3a1e;
   --ink: #24201b;
   --ink-soft: #4a4136;
-  --stamp-red: #a8241c;
-  --stamp-blue: #1f4e8c;
+  --stamp-red: #8e1c15;
+  --stamp-blue: #173f73;
   --index: #fbf8ef;
   --rule: #b9cde0;
   --rule-red: #d98c8f;
@@ -123,7 +123,7 @@ input {
   margin: 0;
   font-family: var(--display);
   font-weight: 400;
-  font-size: clamp(2rem, 5vw, 3.1rem);
+  font-size: clamp(1.75rem, 4vw, 2.4rem);
   line-height: 1;
   letter-spacing: 0.01em;
 }
@@ -435,7 +435,6 @@ main {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   transform: rotate(var(--sr, -3deg));
-  opacity: 0.92;
 }
 
 .stamp.blue {
@@ -604,7 +603,7 @@ main {
 .postit-label {
   display: block;
   font-family: var(--display);
-  font-size: 0.62rem;
+  font-size: 0.72rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -614,7 +613,7 @@ main {
   font-family: var(--hand);
   font-weight: 700;
   font-size: 1.08rem;
-  line-height: 1.05;
+  line-height: 1.25;
   overflow-wrap: anywhere;
 }
 

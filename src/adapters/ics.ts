@@ -177,12 +177,27 @@ function toEvent(
         : null,
     recurrence_rule: rrule ? (rrule.getFirstValue()?.toString() ?? null) : null,
     status: status === "CANCELLED" ? "cancelled" : "scheduled",
-    venue_name: location,
+    ...splitLocation(location),
     ...extractAge(event.summary ?? "", description, categories),
     duration_minutes: durationMinutes(startsAt, endsAt),
     source_url: url ? safeUrl(url) : null,
   };
   return applyDefaultVenue(result, ctx.source);
+}
+
+/**
+ * Some feeds pack venue and street address into LOCATION ("Hyde Park Library 2 Main St Hyde Park
+ * New York 12538"). When the text ends in a ZIP code and has a house number after a name, split
+ * it there. Otherwise the whole text stays the venue name. Nothing is added or guessed.
+ */
+export function splitLocation(location: string | null): {
+  venue_name: string | null;
+  address?: string;
+} {
+  if (!location) return { venue_name: null };
+  const m = /^(.*\D)\s+(\d+[A-Za-z]?\s+\D.*\b\d{5}(?:-\d{4})?)$/.exec(location);
+  if (!m?.[1] || !m[2] || m[1].includes(",")) return { venue_name: location };
+  return { venue_name: m[1].trim(), address: m[2].trim() };
 }
 
 /** My Calendar UIDs look like "<occurrence group>-<event id>"; the event id ties a series together. */

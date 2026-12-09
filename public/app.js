@@ -703,6 +703,8 @@ function setView(view) {
   ]) {
     $(id).setAttribute("aria-selected", String(v === view));
   }
+  // The view lives in the address, so a bookmark or reload keeps it.
+  history.replaceState(null, "", view === "calendar" ? "#/calendar" : location.pathname);
   load();
 }
 
@@ -765,7 +767,11 @@ async function init() {
     if (e.target === dialog) dialog.close();
   });
   dialog.addEventListener("close", () => state.lastFocus?.focus?.());
-  await load();
+  if (location.hash === "#/calendar") setView("calendar");
+  else await load();
+  // #/event/123 opens that card, so links from the weekly digest land on it.
+  const linked = /^#\/event\/(\d+)$/.exec(location.hash);
+  if (linked) openCard(Number(linked[1]), null);
 }
 
 init();
