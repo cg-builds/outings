@@ -85,7 +85,9 @@ export function requiredScore(driveMinutes: number, maxMinutes: number): number 
     [30, 60],
     [45, 80],
     [60, 92],
-    [90, 97],
+    // Past an hour only a one-of-a-kind outing is worth it: 97 and up.
+    [61, 97],
+    [120, 99],
   ];
   for (let i = 1; i < points.length; i++) {
     const [x0, y0] = points[i - 1] as [number, number];

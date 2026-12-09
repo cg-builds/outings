@@ -13,6 +13,7 @@ import { toIcs } from "./calendar/ics.ts";
 import { ConfigError, loadConfig } from "./config/load.ts";
 import type { Kid, Settings } from "./config/schema.ts";
 import { openDb } from "./db/index.ts";
+import { buildDemo } from "./demo/build.ts";
 import { digestFor, isDigestDue, sendDigest, writePreview } from "./digest/send.ts";
 import { localDate } from "./events/time.ts";
 import { PoliteFetcher } from "./fetch/polite.ts";
@@ -52,6 +53,7 @@ const USAGE = `Usage:
   outings plan [--kid NAME]                            this weekend's plan with weather
   outings digest --preview | --send                    weekly email (preview writes an HTML file)
   outings export-ics [--going] [--days 14] [--out FILE] calendar file of picks or "we're going"
+  outings demo [--town "Hyde Park, NY"]                 build demo/index.html, a read-only snapshot
   outings extract --url URL | --file PATH              try the local LLM on a page, email or flyer
   outings eval build | run --models a,b | report       LLM extraction eval`;
 
@@ -236,6 +238,42 @@ async function digest(args: string[]): Promise<number> {
 Preview: ${file}
 Nothing was sent. Use --send to email it.`);
   return 0;
+}
+
+/** `demo [--town "Hyde Park, NY"]`: one self-contained read-only HTML file in demo/. */
+async function demo(args: string[]): Promise<number> {
+  const { settings } = loadConfig(paths.configDir);
+  const town = flag(args, "--town") ?? "Hyde Park, NY";
+  const db = openDb(paths.dbFile);
+  try {
+    const fetcher = new PoliteFetcher({
+      cacheDir: paths.cacheDir,
+      minIntervalMs: settings.request_interval_ms,
+    });
+    // The town's center, looked up by name; the family's own home setting is never read here.
+    const townCenter = await resolveHome(new Geocoder(db, fetcher, settings), {
+      ...settings,
+      home: { label: town, lat: null, lng: null },
+    });
+    const root = dirname(import.meta.dirname);
+    const { html, events } = buildDemo({
+      db,
+      settings,
+      townCenter,
+      townLabel: town,
+      now: new Date(),
+      publicDir: join(root, "public"),
+    });
+    mkdirSync(join(root, "demo"), { recursive: true });
+    const out = join(root, "demo", "index.html");
+    writeFileSync(out, html);
+    console.log(
+      `Wrote ${out}: ${events} events, ${(Buffer.byteLength(html) / 1024).toFixed(0)} KB`,
+    );
+    return 0;
+  } finally {
+    db.close();
+  }
 }
 
 function exportIcs(args: string[]): number {
@@ -588,6 +626,8 @@ async function main(argv: string[]): Promise<number> {
       return digest(rest);
     case "export-ics":
       return exportIcs(rest);
+    case "demo":
+      return demo(rest);
     default:
       console.log(USAGE);
       return command ? 2 : 0;

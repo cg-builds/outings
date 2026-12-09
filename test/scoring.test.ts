@@ -94,6 +94,9 @@ describe("worth the drive", () => {
     expect(requiredScore(60, 60)).toBe(92);
     expect(requiredScore(52, 60)).toBeGreaterThan(80);
     expect(requiredScore(61, 60)).toBe(OUT_OF_RANGE);
+    expect(requiredScore(61, 120)).toBe(97);
+    expect(requiredScore(120, 120)).toBe(99);
+    expect(requiredScore(121, 120)).toBe(OUT_OF_RANGE);
     expect(requiredScore(80, 90)).toBeGreaterThan(92);
   });
 });
