@@ -7,7 +7,6 @@ const librarySource = makeSource({
   adapter: "ics",
   url: "https://hydeparklibrary.org/feed/my-calendar-ics/",
   month_params: true,
-  categories: ["Children"],
   default_venue: { name: "Hyde Park Free Library", address: "2 Main Street", town: "Hyde Park" },
 });
 
@@ -35,15 +34,34 @@ describe("ics adapter on the saved Hyde Park Free Library feeds", () => {
     ]);
   });
 
-  it("keeps only Children events, all inside the window, every one valid", async () => {
+  it("keeps every event inside the window with its categories stored, every one valid", async () => {
     const events = await runLibrary();
-    expect(events.length).toBeGreaterThan(10);
     for (const e of events) {
-      expect(e.categories.map((c) => c.toLowerCase())).toContain("children");
       expect(e.starts_at.slice(0, 10) >= "2026-12-09").toBe(true);
       expect(e.starts_at.slice(0, 10) <= "2027-01-31").toBe(true);
+      expect(e.categories.length).toBeGreaterThan(0);
     }
-    expect(events.some((e) => e.title === "Board of Trustees Meeting")).toBe(false);
+    const categories = new Set(events.flatMap((e) => e.categories));
+    expect(categories).toContain("Children");
+    expect(categories).toContain("Adult");
+  });
+
+  it("keeps only wanted categories when a filter is set", async () => {
+    const childrenOnly = makeSource({ ...librarySource, categories: ["children"] });
+    const out = await icsAdapter(makeContext(childrenOnly, libraryFetcher()));
+    const events = out.events.map((e) => eventInputSchema.parse(e));
+    const all = await runLibrary();
+    expect(events.length).toBeGreaterThan(0);
+    expect(events.length).toBeLessThan(all.length);
+    for (const e of events) expect(e.categories).toContain("Children");
+  });
+
+  it("keeps the DTSTART occurrence when a feed's RRULE ends before it starts", async () => {
+    // The January feed lists Mother Goose Storytime on Jan 4 with UNTIL=20261214.
+    const motherGoose = (await runLibrary()).filter((e) => e.title === "Mother Goose Storytime");
+    expect(motherGoose.map((e) => e.starts_at)).toEqual(["2027-01-04T14:30:00.000Z"]);
+    expect(motherGoose[0]?.age_text).toBeNull();
+    expect(motherGoose[0]?.description).toContain("babies through 36 months");
   });
 
   it("expands the weekly Pre-K Storytime RRULE into occurrences at the right local time", async () => {

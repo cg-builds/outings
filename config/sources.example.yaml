@@ -14,7 +14,6 @@ sources:
     adapter: ics
     url: https://hydeparklibrary.org/feed/my-calendar-ics/
     month_params: true
-    categories: [Children]
     default_venue:
       name: Hyde Park Free Library
       address: 2 Main Street, Hyde Park, NY 12538
