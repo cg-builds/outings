@@ -2,7 +2,7 @@
   {
     "id": "page-67",
     "model": "mistral-small3.2:24b",
-    "ms": 13445,
+    "ms": 13601,
     "error": null,
     "events": [
       {
@@ -22,7 +22,7 @@
   {
     "id": "page-100",
     "model": "mistral-small3.2:24b",
-    "ms": 9740,
+    "ms": 10198,
     "error": null,
     "events": [
       {
@@ -78,7 +78,7 @@
   {
     "id": "page-103",
     "model": "mistral-small3.2:24b",
-    "ms": 9762,
+    "ms": 10813,
     "error": null,
     "events": [
       {
@@ -134,7 +134,7 @@
   {
     "id": "page-75",
     "model": "mistral-small3.2:24b",
-    "ms": 4502,
+    "ms": 5341,
     "error": null,
     "events": [
       {
@@ -166,7 +166,7 @@
   {
     "id": "page-78",
     "model": "mistral-small3.2:24b",
-    "ms": 2590,
+    "ms": 3063,
     "error": null,
     "events": [
       {
@@ -184,9 +184,53 @@
     ]
   },
   {
+    "id": "page-244",
+    "model": "mistral-small3.2:24b",
+    "ms": 9328,
+    "error": null,
+    "events": [
+      {
+        "title": "The New Deal Creative Arts Center Presents its Annual Holiday Variety Show: \"JOY!\"",
+        "date": "2026-12-12",
+        "start_time": "14:00",
+        "end_time": null,
+        "venue_name": "St. James' Episcopal Church",
+        "address": "4526 Albany Post Road, Hyde Park, NY 12538",
+        "town": "Hyde Park",
+        "cost_text": "$12 Students and Youth/$15 Adults in advance; $12 Students and Youth/$15 Adults at the door.",
+        "age_text": null,
+        "registration": null
+      },
+      {
+        "title": "The New Deal Creative Arts Center Presents its Annual Holiday Variety Show: \"JOY!\"",
+        "date": "2026-12-12",
+        "start_time": "19:00",
+        "end_time": null,
+        "venue_name": "St. James' Episcopal Church",
+        "address": "4526 Albany Post Road, Hyde Park, NY 12538",
+        "town": "Hyde Park",
+        "cost_text": "$12 Students and Youth/$15 Adults in advance; $12 Students and Youth/$15 Adults at the door.",
+        "age_text": null,
+        "registration": null
+      },
+      {
+        "title": "The New Deal Creative Arts Center Presents its Annual Holiday Variety Show: \"JOY!\"",
+        "date": "2026-12-13",
+        "start_time": "14:00",
+        "end_time": null,
+        "venue_name": "St. James' Episcopal Church",
+        "address": "4526 Albany Post Road, Hyde Park, NY 12538",
+        "town": "Hyde Park",
+        "cost_text": "$12 Students and Youth/$15 Adults in advance; $12 Students and Youth/$15 Adults at the door.",
+        "age_text": null,
+        "registration": null
+      }
+    ]
+  },
+  {
     "id": "page-59",
     "model": "mistral-small3.2:24b",
-    "ms": 9095,
+    "ms": 9508,
     "error": null,
     "events": [
       {
@@ -254,7 +298,7 @@
   {
     "id": "page-82",
     "model": "mistral-small3.2:24b",
-    "ms": 9789,
+    "ms": 10269,
     "error": null,
     "events": [
       {
@@ -310,7 +354,7 @@
   {
     "id": "page-68",
     "model": "mistral-small3.2:24b",
-    "ms": 2388,
+    "ms": 2500,
     "error": null,
     "events": [
       {
@@ -330,7 +374,7 @@
   {
     "id": "page-66",
     "model": "mistral-small3.2:24b",
-    "ms": 6883,
+    "ms": 7236,
     "error": null,
     "events": [
       {
@@ -374,7 +418,7 @@
   {
     "id": "page-76",
     "model": "mistral-small3.2:24b",
-    "ms": 4777,
+    "ms": 5001,
     "error": null,
     "events": [
       {
@@ -406,7 +450,7 @@
   {
     "id": "page-106",
     "model": "mistral-small3.2:24b",
-    "ms": 3020,
+    "ms": 3164,
     "error": null,
     "events": [
       {
@@ -426,7 +470,7 @@
   {
     "id": "page-102",
     "model": "mistral-small3.2:24b",
-    "ms": 8505,
+    "ms": 8939,
     "error": null,
     "events": [
       {
@@ -470,7 +514,7 @@
   {
     "id": "page-57",
     "model": "mistral-small3.2:24b",
-    "ms": 2892,
+    "ms": 3050,
     "error": null,
     "events": [
       {
@@ -490,7 +534,7 @@
   {
     "id": "page-63",
     "model": "mistral-small3.2:24b",
-    "ms": 2255,
+    "ms": 2368,
     "error": null,
     "events": [
       {
@@ -510,7 +554,7 @@
   {
     "id": "page-93",
     "model": "mistral-small3.2:24b",
-    "ms": 4764,
+    "ms": 4998,
     "error": null,
     "events": [
       {
@@ -540,9 +584,53 @@
     ]
   },
   {
+    "id": "page-245",
+    "model": "mistral-small3.2:24b",
+    "ms": 8637,
+    "error": null,
+    "events": [
+      {
+        "title": "The New Deal Creative Arts Center Presents its Annual Holiday Variety Show: \"JOY!\"",
+        "date": "2026-12-12",
+        "start_time": "14:00",
+        "end_time": null,
+        "venue_name": "St. James' Episcopal Church",
+        "address": "4526 Albany Post Road, Hyde Park, NY 12538",
+        "town": "Hyde Park",
+        "cost_text": "$12 Students and Youth/$15 Adults in advance; $12 Students and Youth/$15 Adults at the door.",
+        "age_text": null,
+        "registration": null
+      },
+      {
+        "title": "The New Deal Creative Arts Center Presents its Annual Holiday Variety Show: \"JOY!\"",
+        "date": "2026-12-12",
+        "start_time": "19:00",
+        "end_time": null,
+        "venue_name": "St. James' Episcopal Church",
+        "address": "4526 Albany Post Road, Hyde Park, NY 12538",
+        "town": "Hyde Park",
+        "cost_text": "$12 Students and Youth/$15 Adults in advance; $12 Students and Youth/$15 Adults at the door.",
+        "age_text": null,
+        "registration": null
+      },
+      {
+        "title": "The New Deal Creative Arts Center Presents its Annual Holiday Variety Show: \"JOY!\"",
+        "date": "2026-12-13",
+        "start_time": "14:00",
+        "end_time": null,
+        "venue_name": "St. James' Episcopal Church",
+        "address": "4526 Albany Post Road, Hyde Park, NY 12538",
+        "town": "Hyde Park",
+        "cost_text": "$12 Students and Youth/$15 Adults in advance; $12 Students and Youth/$15 Adults at the door.",
+        "age_text": null,
+        "registration": null
+      }
+    ]
+  },
+  {
     "id": "page-81",
     "model": "mistral-small3.2:24b",
-    "ms": 2390,
+    "ms": 2504,
     "error": null,
     "events": [
       {
@@ -562,7 +650,7 @@
   {
     "id": "page-88",
     "model": "mistral-small3.2:24b",
-    "ms": 4762,
+    "ms": 5006,
     "error": null,
     "events": [
       {
@@ -594,7 +682,7 @@
   {
     "id": "page-62",
     "model": "mistral-small3.2:24b",
-    "ms": 2423,
+    "ms": 2551,
     "error": null,
     "events": [
       {
@@ -614,7 +702,7 @@
   {
     "id": "page-90",
     "model": "mistral-small3.2:24b",
-    "ms": 4610,
+    "ms": 4837,
     "error": null,
     "events": [
       {
@@ -646,7 +734,7 @@
   {
     "id": "page-108",
     "model": "mistral-small3.2:24b",
-    "ms": 7108,
+    "ms": 7482,
     "error": null,
     "events": [
       {
@@ -690,7 +778,7 @@
   {
     "id": "page-80",
     "model": "mistral-small3.2:24b",
-    "ms": 2704,
+    "ms": 2841,
     "error": null,
     "events": [
       {
@@ -710,7 +798,7 @@
   {
     "id": "page-89",
     "model": "mistral-small3.2:24b",
-    "ms": 2475,
+    "ms": 2587,
     "error": null,
     "events": [
       {
@@ -730,7 +818,7 @@
   {
     "id": "page-98",
     "model": "mistral-small3.2:24b",
-    "ms": 2582,
+    "ms": 2711,
     "error": null,
     "events": [
       {
@@ -750,7 +838,7 @@
   {
     "id": "page-65",
     "model": "mistral-small3.2:24b",
-    "ms": 2760,
+    "ms": 2904,
     "error": null,
     "events": [
       {
@@ -770,7 +858,7 @@
   {
     "id": "page-97",
     "model": "mistral-small3.2:24b",
-    "ms": 2286,
+    "ms": 2399,
     "error": null,
     "events": [
       {
@@ -790,7 +878,7 @@
   {
     "id": "page-74",
     "model": "mistral-small3.2:24b",
-    "ms": 6968,
+    "ms": 7298,
     "error": null,
     "events": [
       {
@@ -834,7 +922,7 @@
   {
     "id": "page-60",
     "model": "mistral-small3.2:24b",
-    "ms": 2658,
+    "ms": 2785,
     "error": null,
     "events": [
       {
@@ -854,7 +942,7 @@
   {
     "id": "page-104",
     "model": "mistral-small3.2:24b",
-    "ms": 7116,
+    "ms": 7465,
     "error": null,
     "events": [
       {
@@ -898,7 +986,7 @@
   {
     "id": "page-107",
     "model": "mistral-small3.2:24b",
-    "ms": 9771,
+    "ms": 10258,
     "error": null,
     "events": [
       {
@@ -954,7 +1042,7 @@
   {
     "id": "page-111",
     "model": "mistral-small3.2:24b",
-    "ms": 2643,
+    "ms": 2785,
     "error": null,
     "events": [
       {
@@ -974,7 +1062,7 @@
   {
     "id": "page-86",
     "model": "mistral-small3.2:24b",
-    "ms": 2347,
+    "ms": 2486,
     "error": null,
     "events": [
       {
@@ -994,7 +1082,7 @@
   {
     "id": "page-84",
     "model": "mistral-small3.2:24b",
-    "ms": 2470,
+    "ms": 2640,
     "error": null,
     "events": [
       {
@@ -1014,7 +1102,7 @@
   {
     "id": "page-77",
     "model": "mistral-small3.2:24b",
-    "ms": 2480,
+    "ms": 2658,
     "error": null,
     "events": [
       {
@@ -1034,7 +1122,7 @@
   {
     "id": "page-94",
     "model": "mistral-small3.2:24b",
-    "ms": 2536,
+    "ms": 2694,
     "error": null,
     "events": [
       {
@@ -1054,7 +1142,7 @@
   {
     "id": "page-79",
     "model": "mistral-small3.2:24b",
-    "ms": 2711,
+    "ms": 2856,
     "error": null,
     "events": [
       {
@@ -1074,7 +1162,7 @@
   {
     "id": "page-72",
     "model": "mistral-small3.2:24b",
-    "ms": 2830,
+    "ms": 2973,
     "error": null,
     "events": [
       {
@@ -1094,7 +1182,7 @@
   {
     "id": "page-83",
     "model": "mistral-small3.2:24b",
-    "ms": 2311,
+    "ms": 2474,
     "error": null,
     "events": [
       {
@@ -1114,7 +1202,7 @@
   {
     "id": "page-58",
     "model": "mistral-small3.2:24b",
-    "ms": 2391,
+    "ms": 2525,
     "error": null,
     "events": [
       {
@@ -1134,7 +1222,7 @@
   {
     "id": "page-70",
     "model": "mistral-small3.2:24b",
-    "ms": 4753,
+    "ms": 5110,
     "error": null,
     "events": [
       {
@@ -1166,7 +1254,7 @@
   {
     "id": "page-61",
     "model": "mistral-small3.2:24b",
-    "ms": 4344,
+    "ms": 4879,
     "error": null,
     "events": [
       {
@@ -1198,7 +1286,7 @@
   {
     "id": "page-71",
     "model": "mistral-small3.2:24b",
-    "ms": 2795,
+    "ms": 2833,
     "error": null,
     "events": [
       {
@@ -1218,7 +1306,7 @@
   {
     "id": "page-64",
     "model": "mistral-small3.2:24b",
-    "ms": 7073,
+    "ms": 7210,
     "error": null,
     "events": [
       {
@@ -1262,7 +1350,7 @@
   {
     "id": "page-99",
     "model": "mistral-small3.2:24b",
-    "ms": 2662,
+    "ms": 2679,
     "error": null,
     "events": [
       {
@@ -1282,7 +1370,7 @@
   {
     "id": "page-105",
     "model": "mistral-small3.2:24b",
-    "ms": 2206,
+    "ms": 2212,
     "error": null,
     "events": [
       {
@@ -1302,7 +1390,7 @@
   {
     "id": "page-55",
     "model": "mistral-small3.2:24b",
-    "ms": 2776,
+    "ms": 2802,
     "error": null,
     "events": [
       {
@@ -1322,7 +1410,7 @@
   {
     "id": "page-56",
     "model": "mistral-small3.2:24b",
-    "ms": 2491,
+    "ms": 2483,
     "error": null,
     "events": [
       {
@@ -1342,7 +1430,7 @@
   {
     "id": "page-92",
     "model": "mistral-small3.2:24b",
-    "ms": 2510,
+    "ms": 2569,
     "error": null,
     "events": [
       {
@@ -1362,7 +1450,7 @@
   {
     "id": "blurb-187",
     "model": "mistral-small3.2:24b",
-    "ms": 2188,
+    "ms": 2240,
     "error": null,
     "events": [
       {
@@ -1382,7 +1470,7 @@
   {
     "id": "blurb-50",
     "model": "mistral-small3.2:24b",
-    "ms": 2753,
+    "ms": 2759,
     "error": null,
     "events": [
       {
@@ -1402,7 +1490,7 @@
   {
     "id": "blurb-124",
     "model": "mistral-small3.2:24b",
-    "ms": 2188,
+    "ms": 2181,
     "error": null,
     "events": [
       {
@@ -1422,7 +1510,7 @@
   {
     "id": "blurb-22",
     "model": "mistral-small3.2:24b",
-    "ms": 2891,
+    "ms": 2892,
     "error": null,
     "events": [
       {
@@ -1442,7 +1530,7 @@
   {
     "id": "blurb-26",
     "model": "mistral-small3.2:24b",
-    "ms": 2866,
+    "ms": 2859,
     "error": null,
     "events": [
       {
@@ -1462,7 +1550,7 @@
   {
     "id": "blurb-48",
     "model": "mistral-small3.2:24b",
-    "ms": 2775,
+    "ms": 2766,
     "error": null,
     "events": [
       {
@@ -1482,7 +1570,7 @@
   {
     "id": "blurb-37",
     "model": "mistral-small3.2:24b",
-    "ms": 8890,
+    "ms": 8887,
     "error": null,
     "events": [
       {
@@ -1526,7 +1614,7 @@
   {
     "id": "blurb-27",
     "model": "mistral-small3.2:24b",
-    "ms": 2699,
+    "ms": 2697,
     "error": null,
     "events": [
       {
@@ -1546,7 +1634,7 @@
   {
     "id": "blurb-40",
     "model": "mistral-small3.2:24b",
-    "ms": 2717,
+    "ms": 2730,
     "error": null,
     "events": [
       {
@@ -1566,7 +1654,7 @@
   {
     "id": "blurb-34",
     "model": "mistral-small3.2:24b",
-    "ms": 2665,
+    "ms": 2703,
     "error": null,
     "events": [
       {
@@ -1586,7 +1674,7 @@
   {
     "id": "blurb-25",
     "model": "mistral-small3.2:24b",
-    "ms": 2558,
+    "ms": 2571,
     "error": null,
     "events": [
       {
@@ -1606,7 +1694,7 @@
   {
     "id": "blurb-29",
     "model": "mistral-small3.2:24b",
-    "ms": 2641,
+    "ms": 2654,
     "error": null,
     "events": [
       {
@@ -1626,7 +1714,7 @@
   {
     "id": "blurb-53",
     "model": "mistral-small3.2:24b",
-    "ms": 2304,
+    "ms": 2301,
     "error": null,
     "events": [
       {
@@ -1646,7 +1734,7 @@
   {
     "id": "blurb-33",
     "model": "mistral-small3.2:24b",
-    "ms": 2547,
+    "ms": 2551,
     "error": null,
     "events": [
       {
@@ -1666,7 +1754,7 @@
   {
     "id": "blurb-21",
     "model": "mistral-small3.2:24b",
-    "ms": 2651,
+    "ms": 2660,
     "error": null,
     "events": [
       {
@@ -1706,7 +1794,7 @@
   {
     "id": "blurb-230",
     "model": "mistral-small3.2:24b",
-    "ms": 2259,
+    "ms": 2263,
     "error": null,
     "events": [
       {
@@ -1726,7 +1814,7 @@
   {
     "id": "blurb-31",
     "model": "mistral-small3.2:24b",
-    "ms": 2417,
+    "ms": 2424,
     "error": null,
     "events": [
       {
@@ -1746,7 +1834,7 @@
   {
     "id": "blurb-188",
     "model": "mistral-small3.2:24b",
-    "ms": 2187,
+    "ms": 2189,
     "error": null,
     "events": [
       {
@@ -1766,7 +1854,7 @@
   {
     "id": "blurb-23",
     "model": "mistral-small3.2:24b",
-    "ms": 2480,
+    "ms": 2479,
     "error": null,
     "events": [
       {
@@ -1786,7 +1874,7 @@
   {
     "id": "blurb-142",
     "model": "mistral-small3.2:24b",
-    "ms": 2172,
+    "ms": 2167,
     "error": null,
     "events": [
       {
@@ -1806,7 +1894,7 @@
   {
     "id": "blurb-42",
     "model": "mistral-small3.2:24b",
-    "ms": 2535,
+    "ms": 2547,
     "error": null,
     "events": [
       {
@@ -1826,7 +1914,7 @@
   {
     "id": "blurb-184",
     "model": "mistral-small3.2:24b",
-    "ms": 2368,
+    "ms": 2381,
     "error": null,
     "events": [
       {
@@ -1846,7 +1934,7 @@
   {
     "id": "blurb-38",
     "model": "mistral-small3.2:24b",
-    "ms": 2309,
+    "ms": 2318,
     "error": null,
     "events": [
       {
@@ -1866,7 +1954,7 @@
   {
     "id": "blurb-183",
     "model": "mistral-small3.2:24b",
-    "ms": 2377,
+    "ms": 2396,
     "error": null,
     "events": [
       {
@@ -1886,7 +1974,7 @@
   {
     "id": "blurb-39",
     "model": "mistral-small3.2:24b",
-    "ms": 2325,
+    "ms": 2318,
     "error": null,
     "events": [
       {
@@ -1906,7 +1994,7 @@
   {
     "id": "blurb-194",
     "model": "mistral-small3.2:24b",
-    "ms": 2161,
+    "ms": 2167,
     "error": null,
     "events": [
       {
@@ -1926,7 +2014,7 @@
   {
     "id": "blurb-51",
     "model": "mistral-small3.2:24b",
-    "ms": 2344,
+    "ms": 2350,
     "error": null,
     "events": [
       {
@@ -1946,7 +2034,7 @@
   {
     "id": "blurb-140",
     "model": "mistral-small3.2:24b",
-    "ms": 2188,
+    "ms": 2205,
     "error": null,
     "events": [
       {
@@ -1966,7 +2054,7 @@
   {
     "id": "blurb-44",
     "model": "mistral-small3.2:24b",
-    "ms": 2267,
+    "ms": 2261,
     "error": null,
     "events": [
       {
@@ -1986,7 +2074,7 @@
   {
     "id": "blurb-178",
     "model": "mistral-small3.2:24b",
-    "ms": 11659,
+    "ms": 12543,
     "error": null,
     "events": [
       {
@@ -2004,8 +2092,8 @@
       {
         "title": "Cardmaking with Nana's Notes",
         "date": "2027-02-04",
-        "start_time": null,
-        "end_time": null,
+        "start_time": "17:30",
+        "end_time": "19:30",
         "venue_name": "Hyde Park Free Library",
         "address": "2 Main Street, Hyde Park, NY 12538",
         "town": "Hyde Park",
@@ -2016,8 +2104,8 @@
       {
         "title": "Cardmaking with Nana's Notes",
         "date": "2027-03-04",
-        "start_time": null,
-        "end_time": null,
+        "start_time": "17:30",
+        "end_time": "19:30",
         "venue_name": "Hyde Park Free Library",
         "address": "2 Main Street, Hyde Park, NY 12538",
         "town": "Hyde Park",
@@ -2028,8 +2116,8 @@
       {
         "title": "Cardmaking with Nana's Notes",
         "date": "2027-04-01",
-        "start_time": null,
-        "end_time": null,
+        "start_time": "17:30",
+        "end_time": "19:30",
         "venue_name": "Hyde Park Free Library",
         "address": "2 Main Street, Hyde Park, NY 12538",
         "town": "Hyde Park",
@@ -2040,8 +2128,8 @@
       {
         "title": "Cardmaking with Nana's Notes",
         "date": "2027-05-06",
-        "start_time": null,
-        "end_time": null,
+        "start_time": "17:30",
+        "end_time": "19:30",
         "venue_name": "Hyde Park Free Library",
         "address": "2 Main Street, Hyde Park, NY 12538",
         "town": "Hyde Park",
@@ -2052,8 +2140,8 @@
       {
         "title": "Cardmaking with Nana's Notes",
         "date": "2027-06-03",
-        "start_time": null,
-        "end_time": null,
+        "start_time": "17:30",
+        "end_time": "19:30",
         "venue_name": "Hyde Park Free Library",
         "address": "2 Main Street, Hyde Park, NY 12538",
         "town": "Hyde Park",
@@ -2066,7 +2154,7 @@
   {
     "id": "blurb-195",
     "model": "mistral-small3.2:24b",
-    "ms": 2336,
+    "ms": 2354,
     "error": null,
     "events": [
       {
@@ -2086,7 +2174,7 @@
   {
     "id": "blurb-191",
     "model": "mistral-small3.2:24b",
-    "ms": 2165,
+    "ms": 2162,
     "error": null,
     "events": [
       {
@@ -2126,7 +2214,7 @@
   {
     "id": "blurb-146",
     "model": "mistral-small3.2:24b",
-    "ms": 2134,
+    "ms": 2138,
     "error": null,
     "events": [
       {
@@ -2146,7 +2234,7 @@
   {
     "id": "blurb-138",
     "model": "mistral-small3.2:24b",
-    "ms": 2161,
+    "ms": 2169,
     "error": null,
     "events": [
       {
@@ -2166,7 +2254,7 @@
   {
     "id": "blurb-189",
     "model": "mistral-small3.2:24b",
-    "ms": 2319,
+    "ms": 2323,
     "error": null,
     "events": [
       {
@@ -2186,7 +2274,7 @@
   {
     "id": "blurb-237",
     "model": "mistral-small3.2:24b",
-    "ms": 2283,
+    "ms": 2295,
     "error": null,
     "events": [
       {
@@ -2206,7 +2294,7 @@
   {
     "id": "blurb-139",
     "model": "mistral-small3.2:24b",
-    "ms": 2273,
+    "ms": 2277,
     "error": null,
     "events": [
       {
@@ -2226,7 +2314,7 @@
   {
     "id": "blurb-8",
     "model": "mistral-small3.2:24b",
-    "ms": 2274,
+    "ms": 2262,
     "error": null,
     "events": [
       {
@@ -2246,7 +2334,7 @@
   {
     "id": "blurb-4",
     "model": "mistral-small3.2:24b",
-    "ms": 2184,
+    "ms": 2191,
     "error": null,
     "events": [
       {
@@ -2286,7 +2374,7 @@
   {
     "id": "blurb-153",
     "model": "mistral-small3.2:24b",
-    "ms": 2286,
+    "ms": 2293,
     "error": null,
     "events": [
       {
@@ -2306,7 +2394,7 @@
   {
     "id": "blurb-7",
     "model": "mistral-small3.2:24b",
-    "ms": 2227,
+    "ms": 2236,
     "error": null,
     "events": [
       {
@@ -2326,7 +2414,7 @@
   {
     "id": "blurb-185",
     "model": "mistral-small3.2:24b",
-    "ms": 2186,
+    "ms": 2188,
     "error": null,
     "events": [
       {
@@ -2346,7 +2434,7 @@
   {
     "id": "blurb-128",
     "model": "mistral-small3.2:24b",
-    "ms": 2297,
+    "ms": 2285,
     "error": null,
     "events": [
       {
@@ -2366,7 +2454,7 @@
   {
     "id": "blurb-1",
     "model": "mistral-small3.2:24b",
-    "ms": 2246,
+    "ms": 2238,
     "error": null,
     "events": [
       {
@@ -2386,7 +2474,7 @@
   {
     "id": "blurb-199",
     "model": "mistral-small3.2:24b",
-    "ms": 2198,
+    "ms": 2203,
     "error": null,
     "events": [
       {
