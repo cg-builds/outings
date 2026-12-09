@@ -29,3 +29,4 @@ logs/
 
 # Installer builds (tools/build-installer.ps1).
 dist/
+share/
