@@ -1,0 +1,17 @@
+{
+  "_about": "Hand corrections to the drafted gold labels, made by Claude while checking every listing. CG has not reviewed these yet.",
+  "fixes": [
+    {
+      "title": "Adult Book Club Meeting",
+      "field": "age_text",
+      "value": null,
+      "why": "The adapter took the event name as an age phrase; the listing gives no age."
+    },
+    {
+      "title": "Planetarium Show: Tilt",
+      "field": "age_text",
+      "value": "Ages: 4+",
+      "why": "The adapter joined two phrases; the first one says it."
+    }
+  ]
+}

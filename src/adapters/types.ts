@@ -1,6 +1,7 @@
 import type { Settings, SourceConfig } from "../config/schema.ts";
 import type { EventInput } from "../events/model.ts";
 import type { Fetcher } from "../fetch/polite.ts";
+import type { LlmClient } from "../llm/ollama.ts";
 
 export interface AdapterContext {
   source: SourceConfig;
@@ -11,6 +12,10 @@ export interface AdapterContext {
   fromDate: string;
   /** Last date to collect, inclusive. */
   toDate: string;
+  /** Local LLM, for sources without structured data. */
+  llm?: LlmClient;
+  /** Reads a saved secret (an app password) by name; null when none is saved. */
+  secret?: (name: string) => string | null;
 }
 
 export interface AdapterOutput {

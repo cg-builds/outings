@@ -44,7 +44,7 @@ beforeEach(() => {
 
 function adaptersWith(ics: Adapter, tec?: Adapter): Record<AdapterName, Adapter> {
   const never: Adapter = async () => ({ events: [], httpStatus: null, notes: [] });
-  return { ics, "tec-rest": tec ?? never, dutchess: never };
+  return { ics, "tec-rest": tec ?? never, dutchess: never, "llm-page": never, newsletter: never };
 }
 
 const sourceA = makeSource({ id: "a", name: "Source A", adapter: "ics" });

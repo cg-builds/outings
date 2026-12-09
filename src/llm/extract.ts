@@ -66,16 +66,19 @@ export const EXTRACTION_JSON_SCHEMA = {
 
 export function systemPrompt(today: string): string {
   return [
-    "You extract kids' and family events from text for a local events calendar.",
+    "You extract events from text for a local events calendar.",
+    "Extract every event the text lists, whatever the audience (adults, kids, closures). The app filters later.",
     "Rules:",
     "- Only use facts written in the text. If the text doesn't say something, use null. Never guess.",
     "- title, venue_name, address, town, cost_text and age_text are copied word for word from the text.",
+    "- address is the full street address as written: street, town, state and ZIP when given. Not the venue name.",
+    '- town is only the town or city name, e.g. "Poughkeepsie", without state or ZIP.',
+    "- When a listing gives several dates or sessions, make one entry per date and time it lists.",
     '- cost_text is the phrase about price or admission, e.g. "Free!" or "$12 adults; $10 kids".',
     '- age_text is the phrase about who it is for by age or grade, e.g. "ages 3-5", "toddlers", "all ages".',
     '- registration: "required" or "recommended" only when the text says so; "none" only when the text says no registration is needed; otherwise null.',
     "- date is YYYY-MM-DD. If the year is missing, pick the next such date on or after " +
       `${today}. start_time and end_time are 24 hour HH:MM.`,
-    "- One entry per distinct event. A recurring event listed with several dates is one entry per date given.",
     "- If the text holds no event, return an empty list.",
   ].join("\n");
 }

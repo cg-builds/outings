@@ -1,11 +1,22 @@
 #!/usr/bin/env node
-import { appendFileSync, mkdirSync } from "node:fs";
+import {
+  appendFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, join } from "node:path";
 import { ConfigError, loadConfig } from "./config/load.ts";
 import { openDb } from "./db/index.ts";
 import { localDate } from "./events/time.ts";
 import { PoliteFetcher } from "./fetch/polite.ts";
 import { Geocoder, resolveHome } from "./geo/geocode.ts";
+import { applyFixes, buildEvalSet, type EvalItem, type LabelFix } from "./llm/evalset.ts";
+import { type ItemRun, markdownTable, runModel, score } from "./llm/evaluate.ts";
+import { Ollama } from "./llm/ollama.ts";
+import { getSecret } from "./mail/secrets.ts";
 import { resolvePaths } from "./paths.ts";
 import {
   installScript,
@@ -86,6 +97,10 @@ async function sync(trigger: Trigger): Promise<number> {
       settings: config.settings,
       fetcher,
       trigger,
+      services: {
+        llm: new Ollama(config.settings.llm.url),
+        secret: (name) => getSecret(paths.configDir, name),
+      },
       onSourceDone: printReportRow,
     });
     const extra = await enrichUpcoming(db, config.settings, fetcher);
@@ -245,6 +260,79 @@ async function serve(args: string[]): Promise<number> {
   });
 }
 
+const EVAL_DIR = join(dirname(import.meta.dirname), "eval");
+const EVAL_SET = join(EVAL_DIR, "listings.json");
+/** Dates in the eval set are read as if today were this day, so results don't drift. */
+const EVAL_TODAY = "2026-12-01";
+
+function readJson<T>(file: string): T {
+  return JSON.parse(readFileSync(file, "utf8")) as T;
+}
+
+/** `eval build`, `eval run --models a,b [--limit n]`, `eval report`. */
+async function evaluate(args: string[]): Promise<number> {
+  const sub = args[0];
+  mkdirSync(EVAL_DIR, { recursive: true });
+  if (sub === "build") {
+    const db = openDb(paths.dbFile);
+    try {
+      const items = buildEvalSet(db, {
+        cacheDir: paths.cacheDir,
+        blurbs: Number(flag(args, "--blurbs") ?? 48),
+      });
+      const fixFile = join(EVAL_DIR, "label-fixes.json");
+      const fixes = existsSync(fixFile) ? readJson<{ fixes: LabelFix[] }>(fixFile).fixes : [];
+      const applied = applyFixes(items, fixes);
+      writeFileSync(EVAL_SET, `${JSON.stringify(items, null, 1)}\n`);
+      console.log(`Wrote ${items.length} listings to ${EVAL_SET} (${applied} hand fixes applied)`);
+    } finally {
+      db.close();
+    }
+    return 0;
+  }
+  if (!existsSync(EVAL_SET)) throw new ConfigError("No eval set yet. Run: npm run eval -- build");
+  const items = readJson<EvalItem[]>(EVAL_SET);
+  if (sub === "run") {
+    const models = (flag(args, "--models") ?? "").split(",").filter(Boolean);
+    if (models.length === 0)
+      throw new ConfigError("--models is required, e.g. --models qwen3.8:27b");
+    const limit = Number(flag(args, "--limit") ?? items.length);
+    const client = new Ollama();
+    for (const model of models) {
+      const runs = await runModel(client, model, items.slice(0, limit), EVAL_TODAY, (run, i) => {
+        log(
+          `${model} ${i + 1}/${limit} ${run.id} ${run.ms} ms${run.error ? ` ERROR ${run.error}` : ""}`,
+        );
+      });
+      writeFileSync(
+        join(EVAL_DIR, `runs-${model.replace(/[^\w.-]+/g, "_")}.json`),
+        `${JSON.stringify(runs, null, 1)}
+`,
+      );
+    }
+    return 0;
+  }
+  if (sub === "report") {
+    const files = readdirSync(EVAL_DIR).filter((f) => f.startsWith("runs-") && f.endsWith(".json"));
+    const scores = files.flatMap((f) => {
+      const runs = readJson<ItemRun[]>(join(EVAL_DIR, f));
+      const subset = items.filter((i) => runs.some((r) => r.id === i.id));
+      return [score(subset, runs, "raw"), score(subset, runs, "grounded")];
+    });
+    scores.sort((a, b) => b.overall - a.overall);
+    const table = markdownTable(scores);
+    writeFileSync(
+      join(EVAL_DIR, "results.md"),
+      `${table}
+`,
+    );
+    console.log(table);
+    return 0;
+  }
+  console.log("Usage: eval build | eval run --models a,b [--limit n] | eval report");
+  return 2;
+}
+
 function schedule(args: string[]): number {
   const sub = args[0];
   if (sub === "install") {
@@ -300,6 +388,8 @@ async function main(argv: string[]): Promise<number> {
       return serve(rest);
     case "schedule":
       return schedule(rest);
+    case "eval":
+      return evaluate(rest);
     default:
       console.log(USAGE);
       return command ? 2 : 0;

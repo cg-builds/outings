@@ -1,7 +1,7 @@
 import ICAL from "ical.js";
 import { extractAge } from "../events/age.ts";
 import { blankEvent, type EventInput } from "../events/model.ts";
-import { durationMinutes, htmlToText } from "../events/text.ts";
+import { decodeTitle, durationMinutes, htmlToText } from "../events/text.ts";
 import { monthsInWindow } from "../events/time.ts";
 import type { Adapter, AdapterContext } from "./types.ts";
 import { applyDefaultVenue, matchesCategories } from "./types.ts";
@@ -159,7 +159,8 @@ function toEvent(
 
   const base = blankEvent({
     source_event_key: `${uid}@${startsAt}`,
-    title: (event.summary ?? "").trim() || "(untitled)",
+    // My Calendar double-encodes entities in SUMMARY ("&amp;amp;"), so decode twice.
+    title: decodeTitle(decodeTitle(event.summary ?? "")) || "(untitled)",
     starts_at: startsAt,
     extraction_method: "feed",
   });

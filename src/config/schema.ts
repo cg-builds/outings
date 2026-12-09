@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const adapterNames = ["ics", "tec-rest", "dutchess"] as const;
+export const adapterNames = ["ics", "tec-rest", "dutchess", "llm-page", "newsletter"] as const;
 export type AdapterName = (typeof adapterNames)[number];
 
 const venueSchema = z
@@ -28,8 +28,30 @@ export const sourceSchema = z
     category_id: z.number().int().positive().optional(),
     /** Used when an event gives no venue of its own. */
     default_venue: venueSchema.optional(),
+    /** newsletter: the mail address to log in with. The app password is a saved secret. */
+    user: z.string().min(3).optional(),
+    /** newsletter: read messages from the last this many days. */
+    since_days: z.number().int().min(1).max(120).default(21),
+    /** newsletter: read at most this many of the newest messages per sync. */
+    max_messages: z.number().int().min(1).max(200).default(25),
   })
-  .strict();
+  .strict()
+  .superRefine((s, ctx) => {
+    if (s.adapter === "newsletter" && !s.url.startsWith("imaps://")) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["url"],
+        message: "newsletter url looks like imaps://imap.gmail.com:993/Outings",
+      });
+    }
+    if (s.adapter === "newsletter" && !s.user) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["user"],
+        message: "newsletter sources need user (the mail address)",
+      });
+    }
+  });
 
 export type SourceConfig = z.infer<typeof sourceSchema>;
 
@@ -96,6 +118,15 @@ export const settingsSchema = z
         road_factor: z.number().min(1).max(3).default(1.3),
         /** Average driving speed for the estimate, door to door. */
         average_mph: z.number().min(10).max(80).default(40),
+      })
+      .strict()
+      .prefault({}),
+    llm: z
+      .object({
+        /** Local Ollama server. Free, runs on this PC, no key. */
+        url: z.url().default("http://127.0.0.1:11434"),
+        /** Model used for messy pages and newsletters; see the eval table in the README. */
+        model: z.string().min(1).default("qwen3.8:27b"),
       })
       .strict()
       .prefault({}),

@@ -1,0 +1,26 @@
+Return-Path: <news@example.org>
+Message-ID: <sample-001@example.org>
+Date: Tue, 01 Dec 2026 09:15:00 -0500
+From: =?UTF-8?Q?Example_Town_Library?= <news@example.org>
+To: family@example.com
+Subject: =?UTF-8?B?RGVjZW1iZXIgYXQgdGhlIGxpYnJhcnkg4piD?=
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="b1"
+
+This is a made-up sample newsletter for tests. It describes no real event.
+--b1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+View this email in your browser.
+--b1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<html><body><h1>December at the library</h1>
+<h2>Toddler Story Time</h2><p>Saturday, December 12, 10:30 =E2=80=93 11:15 am<br>
+Example Town Library, 1 Sample Street, Exampleville, NY 12345</p>
+<p>For ages 2 to 4. Free! Registration required.</p>
+<h2>Gingerbread Craft</h2><p>Tuesday, December 15 at 4:00 pm. Cost: $5 per kid.=
+</p><p>Unsubscribe</p></body></html>
+--b1--

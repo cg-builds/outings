@@ -1,5 +1,5 @@
 import { adapters as defaultAdapters } from "../adapters/index.ts";
-import type { Adapter } from "../adapters/types.ts";
+import type { Adapter, AdapterContext } from "../adapters/types.ts";
 import type { AdapterName, Settings, SourceConfig } from "../config/schema.ts";
 import { countGone, syncSourcesTable, upsertEvents } from "../db/events.ts";
 import type { Db } from "../db/index.ts";
@@ -43,6 +43,8 @@ export interface RunSyncOptions {
   trigger: Trigger;
   now?: () => Date;
   adapters?: Record<AdapterName, Adapter>;
+  /** Local LLM and secret reader, handed to the adapters that need them. */
+  services?: Pick<AdapterContext, "llm" | "secret">;
   onSourceDone?: (report: SourceReport) => void;
 }
 
@@ -62,7 +64,16 @@ export async function runSync(options: RunSyncOptions): Promise<RunReport> {
 
   const reports: SourceReport[] = [];
   for (const source of options.sources.filter((s) => s.enabled)) {
-    const report = await runSource(db, runId, source, settings, fetcher, adapters, now);
+    const report = await runSource(
+      db,
+      runId,
+      source,
+      settings,
+      fetcher,
+      adapters,
+      now,
+      options.services ?? {},
+    );
     reports.push(report);
     options.onSourceDone?.(report);
   }
@@ -85,6 +96,7 @@ async function runSource(
   fetcher: Fetcher,
   adapters: Record<AdapterName, Adapter>,
   now: () => Date,
+  services: Pick<AdapterContext, "llm" | "secret">,
 ): Promise<SourceReport> {
   const started = now();
   const startedIso = started.toISOString();
@@ -119,6 +131,7 @@ async function runSource(
       now: started,
       fromDate: today,
       toDate: windowEndDate(today, settings.months_ahead),
+      ...services,
     });
     report.httpStatus = output.httpStatus;
 
