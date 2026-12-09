@@ -24,9 +24,10 @@ export function installScript(options: {
     "$ErrorActionPreference = 'Stop'",
     `$action = New-ScheduledTaskAction -Execute ${psQuote(options.nodePath)} -Argument ${psQuote(args)} -WorkingDirectory ${psQuote(options.workingDir)}`,
     `$daily = New-ScheduledTaskTrigger -Daily -At ${psQuote(options.time)}`,
-    "$logon = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME",
+    "$me = '{0}\\{1}' -f $env:USERDOMAIN, $env:USERNAME",
+    "$logon = New-ScheduledTaskTrigger -AtLogOn -User $me",
     "$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Minutes 30)",
-    "$principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive -RunLevel Limited",
+    "$principal = New-ScheduledTaskPrincipal -UserId $me -LogonType Interactive -RunLevel Limited",
     `Register-ScheduledTask -TaskName ${psQuote(TASK_NAME)} -TaskPath ${psQuote(TASK_PATH)} -Action $action -Trigger $daily,$logon -Settings $settings -Principal $principal -Description 'Fetches kid events for Outings. Created by: outings schedule install' -Force | Out-Null`,
     `Write-Output "installed"`,
   ].join("\n");
@@ -59,8 +60,15 @@ export function runPowerShell(script: string): { ok: boolean; output: string } {
   if (process.platform !== "win32") {
     return { ok: false, output: "The scheduler is Windows only for now." };
   }
+  // Errors go to stdout as plain text: stderr under -EncodedCommand is CLIXML.
+  const wrapped = [
+    "$ProgressPreference = 'SilentlyContinue'",
+    "try {",
+    script,
+    "} catch { Write-Output $_.Exception.Message; exit 1 }",
+  ].join("\n");
   // -EncodedCommand avoids every quoting problem with paths that hold spaces or "&".
-  const encoded = Buffer.from(script, "utf16le").toString("base64");
+  const encoded = Buffer.from(wrapped, "utf16le").toString("base64");
   const result = spawnSync(
     "powershell.exe",
     ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-EncodedCommand", encoded],

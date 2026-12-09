@@ -63,7 +63,7 @@ function printReportRow(r: SourceReport): void {
 async function sync(trigger: Trigger): Promise<number> {
   const config = loadConfig(paths.configDir);
   for (const file of config.created)
-    log(`Created ${file} from the example. Edit it to add sources.`);
+    log(`Created ${file} from the example. Edit it to change your setup.`);
   const db = openDb(paths.dbFile);
   let release: (() => void) | null = null;
   try {
