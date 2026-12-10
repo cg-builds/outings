@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { parseRobots, type RobotsRules } from "./robots.ts";
 
 export const USER_AGENT =
-  "OutingsBot/0.1 (+https://github.com/cgbot7/outings; personal kids events calendar)";
+  "OutingsBot/0.1 (+https://github.com/cg-builds/outings; personal kids events calendar)";
 const AGENT_TOKEN = "OutingsBot";
 
 export interface FetchResult {
