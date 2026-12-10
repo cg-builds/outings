@@ -4,6 +4,13 @@
 #   ics       any iCal feed (.ics). Libraries on WordPress "My Calendar" set month_params: true.
 #   tec-rest  any WordPress site running The Events Calendar: url is .../wp-json/tribe/events/v1/events
 #   dutchess  destinationdutchess.com calendar
+#   jsonld, assabet, libcal, engaged-patrons, librarymarket, squarespace: hosted calendars
+#   nys-parks, nps, eventbrite: regional and ticket calendars (nps and eventbrite need a key)
+#   newsletter, llm-page: mail and plain pages read by the local Ollama model
+#   `npm run detect -- https://some-library.org` names the adapter for a site.
+#
+# kid_filter: keep only events that look meant for kids (for big regional calendars).
+# refresh_hours: read the site at most this often. robots: owner-approved needs 24 or more.
 #
 # categories: keep only events with at least one of these categories (leave out to keep all).
 # default_venue: used when an event does not name its own venue.
@@ -37,3 +44,158 @@ sources:
     adapter: dutchess
     url: https://destinationdutchess.com/calendar
     category_id: 13
+
+  # Libraries on hosted calendar platforms (found by `npm run detect`, December 2026).
+  - id: staatsburg-library
+    name: Staatsburg Library
+    adapter: ics
+    url: https://staatsburglibrary.org/feed/my-calendar-ics/
+    month_params: true
+    venue_setting: indoor
+    default_venue:
+      name: Staatsburg Library
+      address: 70 Old Post Road, Staatsburg, NY 12580
+      town: Staatsburg
+
+  - id: starr-library
+    name: Starr Library (Rhinebeck)
+    adapter: engaged-patrons
+    url: https://engagedpatrons.org/EventsCalendar.cfm?SiteID=3635
+    venue_setting: indoor
+    default_venue:
+      name: Starr Library
+      address: 68 West Market Street, Rhinebeck, NY 12572
+      town: Rhinebeck
+
+  - id: tivoli-library
+    name: Tivoli Free Library
+    adapter: engaged-patrons
+    url: https://engagedpatrons.org/EventsCalendar.cfm?SiteID=6141
+    venue_setting: indoor
+    default_venue:
+      name: Tivoli Free Library
+      address: 86 Broadway, Tivoli, NY 12583
+      town: Tivoli
+
+  - id: red-hook-library
+    name: Red Hook Public Library
+    adapter: assabet
+    url: https://redhooklibrary.assabetinteractive.com/calendar/
+    venue_setting: indoor
+    default_venue:
+      name: Red Hook Public Library
+      address: 7444 South Broadway, Red Hook, NY 12571
+      town: Red Hook
+
+  - id: pleasant-valley-library
+    name: Pleasant Valley Free Library
+    adapter: assabet
+    url: https://pleasantvalleylibrary.assabetinteractive.com/calendar/
+    venue_setting: indoor
+    default_venue:
+      name: Pleasant Valley Free Library
+      address: 1584 Main Street, Pleasant Valley, NY 12569
+      town: Pleasant Valley
+
+  - id: kingston-library
+    name: Kingston Library
+    adapter: assabet
+    url: https://kingstonlibrary.assabetinteractive.com/calendar/
+    venue_setting: indoor
+    default_venue:
+      name: Kingston Library
+      address: 55 Franklin Street, Kingston, NY 12401
+      town: Kingston
+
+  # Off: this LibCal site's robots.txt asks every bot to stay out (checked 2026-12-10).
+  - id: morton-library
+    name: Morton Memorial Library (Rhinecliff)
+    adapter: libcal
+    enabled: false
+    url: https://mortonlibrary.libcal.com/calendar?cid=21842
+    venue_setting: indoor
+    default_venue:
+      name: Morton Memorial Library
+      address: 82 Kelly Street, Rhinecliff, NY 12574
+      town: Rhinecliff
+
+  # robots.txt disallows this calendar. The family chose to read it gently: one list read a
+  # day, the honest user agent, list pages only (never one page per event).
+  - id: poughkeepsie-library
+    name: Poughkeepsie Public Library District
+    adapter: librarymarket
+    url: https://poughkeepsie.librarycalendar.com/events/list?age_groups[1]=1
+    robots: owner-approved
+    refresh_hours: 24
+    max_pages: 2
+    venue_setting: indoor
+    default_venue:
+      town: Poughkeepsie
+
+  # Venues.
+  - id: locust-grove
+    name: Locust Grove Estate
+    adapter: squarespace
+    url: https://www.lgny.org/upcomingevents
+    default_venue:
+      name: Locust Grove Estate
+      address: 2683 South Road, Poughkeepsie, NY 12601
+      town: Poughkeepsie
+
+  # Regional calendars.
+  - id: hudson-valley-tourism
+    name: Hudson Valley Tourism (kid friendly only)
+    adapter: tec-rest
+    url: https://travelhudsonvalley.com/wp-json/tribe/events/v1/events
+    kid_filter: true
+
+  # Off: parks.ny.gov robots.txt forbids the region filter and asks for 5 minutes between
+  # requests (checked 2026-12-10). Turn on only if the family decides to read it anyway.
+  - id: nys-parks-nearby
+    name: NY State Parks near Hyde Park
+    adapter: nys-parks
+    enabled: false
+    url: https://parks.ny.gov/visit/events
+    regions: [Taconic, Palisades]
+    parks:
+      - Staatsburgh State Historic Site
+      - Mills-Norrie State Park
+      - Margaret Lewis Norrie State Park
+      - Ogden Mills & Ruth Livingston Mills State Park
+      - Clermont State Historic Site
+      - Olana State Historic Site
+      - Walkway Over the Hudson State Historic Park
+      - Bear Mountain State Park
+    refresh_hours: 24
+
+  # Needs a free key from https://www.nps.gov/subjects/developer/get-started.htm, saved with
+  # `npm run secret -- set api:nps` (never in this file).
+  - id: nps-hyde-park
+    name: National Park Service, Hyde Park sites
+    adapter: nps
+    url: https://developer.nps.gov/api/v1/events
+    park_codes: [hofr, vama, elro]
+
+  # Needs a private token saved with `npm run secret -- set api:eventbrite`. Organizer ids come
+  # from organizer page addresses (eventbrite.com/o/name-12345678901).
+  - id: eventbrite-organizers
+    name: Eventbrite organizers
+    adapter: eventbrite
+    url: https://www.eventbriteapi.com/v3/
+    enabled: false
+    organizer_ids: ["00000000000"]
+
+  # Newsletters and forwarded posts in the Gmail set up in the Setup tab (app password saved
+  # there). Make a Gmail label "Outings" and a filter that files these senders into it.
+  - id: newsletters
+    name: Kids newsletters and forwarded posts
+    adapter: newsletter
+    url: imaps://imap.gmail.com:993/Outings
+    user: you@gmail.com
+    enabled: false
+    senders:
+      - macaronikid.com
+      - kidsoutandabout.com
+      - hvparent.com
+      - starrlibrary.org
+      - hydeparklibrary.org

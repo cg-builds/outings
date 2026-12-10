@@ -20,7 +20,26 @@ describe("config files", () => {
     const sources = parseSourcesYaml(
       readFileSync(join(repoConfig, "sources.example.yaml"), "utf8"),
     );
-    expect(sources.map((s) => s.adapter)).toEqual(["ics", "tec-rest", "dutchess"]);
+    expect(new Set(sources.map((s) => s.adapter))).toEqual(
+      new Set([
+        "ics",
+        "tec-rest",
+        "dutchess",
+        "engaged-patrons",
+        "assabet",
+        "libcal",
+        "librarymarket",
+        "squarespace",
+        "nys-parks",
+        "nps",
+        "eventbrite",
+        "newsletter",
+      ]),
+    );
+    // Sources that need a secret or a mail account start switched off.
+    for (const s of sources.filter((s) => ["eventbrite", "newsletter"].includes(s.adapter))) {
+      expect(s.enabled).toBe(false);
+    }
     const settings = parseSettingsYaml(
       readFileSync(join(repoConfig, "settings.example.yaml"), "utf8"),
     );
