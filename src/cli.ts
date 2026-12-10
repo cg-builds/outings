@@ -89,13 +89,13 @@ function readTrigger(args: string[], fallback: Trigger): Trigger {
 }
 
 function pad(text: string, width: number): string {
-  return text.length >= width ? text : text + " ".repeat(width - text.length);
+  return text.length >= width ? `${text} ` : text + " ".repeat(width - text.length);
 }
 
 function printReportRow(r: SourceReport): void {
   const counts = `${r.found} found, ${r.inserted} new, ${r.updated} updated, ${r.gone} gone`;
   log(
-    `  ${pad(r.status.toUpperCase(), 8)}${pad(r.name, 38)}${pad(counts, 46)}${(r.durationMs / 1000).toFixed(1)}s`,
+    `  ${pad(r.status.toUpperCase(), 8)}${pad(r.name, 44)}${pad(counts, 46)}${(r.durationMs / 1000).toFixed(1)}s`,
   );
   if (r.message) log(`          ${r.message}`);
 }
@@ -324,7 +324,7 @@ function sources(): number {
       return 0;
     }
     console.log(
-      `${pad("SOURCE", 38)}${pad("HEALTH", 9)}${pad("LAST GOOD RUN", 22)}${pad("FAILS", 7)}${pad("LAST FOUND", 12)}UPCOMING`,
+      `${pad("SOURCE", 44)}${pad("HEALTH", 9)}${pad("LAST GOOD RUN", 22)}${pad("FAILS", 7)}${pad("LAST FOUND", 12)}UPCOMING`,
     );
     for (const r of rows) {
       const health = !r.enabled
@@ -336,7 +336,7 @@ function sources(): number {
             : r.lastStatus;
       const lastGood = r.lastGoodAt ? r.lastGoodAt.slice(0, 16).replace("T", " ") : "never";
       console.log(
-        `${pad(r.name, 38)}${pad(health, 9)}${pad(lastGood, 22)}${pad(String(r.failuresInRow), 7)}${pad(String(r.lastFound ?? "-"), 12)}${r.upcoming}`,
+        `${pad(r.name, 44)}${pad(health, 9)}${pad(lastGood, 22)}${pad(String(r.failuresInRow), 7)}${pad(String(r.lastFound ?? "-"), 12)}${r.upcoming}`,
       );
       if (r.lastMessage && r.lastStatus !== "ok") console.log(`  ${r.lastMessage}`);
     }
