@@ -1,0 +1,17 @@
+{
+  "_note": "Hand written in the shape of Eventbrite's documented response; see page1.",
+  "pagination": { "object_count": 2, "page_size": 1, "has_more_items": false },
+  "events": [
+    {
+      "id": "1984159212617",
+      "name": { "text": "Paper Flowers Workshop" },
+      "description": { "text": "Make paper flowers to take home." },
+      "url": "https://www.eventbrite.com/e/paper-flowers-workshop-tickets-1984159212617",
+      "start": { "utc": "2027-01-09T18:00:00Z" },
+      "end": { "utc": "2027-01-09T19:30:00Z" },
+      "status": "live",
+      "is_free": false,
+      "venue": { "name": "Locust Grove Historic Site", "address": { "city": "Poughkeepsie" } }
+    }
+  ]
+}

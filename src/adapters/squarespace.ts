@@ -55,9 +55,12 @@ export function parseSquarespaceEvents(
       startsAt = gStart;
       endsAt = gEnd ?? null;
     } else {
-      const start = card.find("time.event-time-localized-start, time.event-time-12hr-start").first();
+      const start = card
+        .find("time.event-time-localized-start, time.event-time-12hr-start")
+        .first();
       const end = card.find("time.event-time-localized-end, time.event-time-12hr-end").first();
-      const range = parseTimeRange(`${start.text()} - ${end.text()}`) ?? parseTimeRange(start.text());
+      const range =
+        parseTimeRange(`${start.text()} - ${end.text()}`) ?? parseTimeRange(start.text());
       if (range) {
         startsAt = zonedToUtc(day, range.start, tz);
         const endDay = end.attr("datetime") ?? day;
@@ -70,7 +73,10 @@ export function parseSquarespaceEvents(
     const addressItem = card.find(".eventlist-meta-address").first();
     const mapHref = addressItem.find("a").attr("href");
     const address = mapHref
-      ? (new URL(mapHref).searchParams.get("q")?.replace(/\s+United States$/, "").trim() ?? null)
+      ? (new URL(mapHref).searchParams
+          .get("q")
+          ?.replace(/\s+United States$/, "")
+          .trim() ?? null)
       : null;
     addressItem.find("a").remove();
     const venue = decodeTitle(addressItem.text()) || null;

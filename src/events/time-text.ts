@@ -49,7 +49,7 @@ function to24(c: Clock, meridiem: "am" | "pm" | null): number | null {
   const mer = c.meridiem ?? meridiem;
   if (c.hour > 12) return c.hour * 60 + c.minute;
   if (!mer) return null;
-  const h = c.hour % 12 + (mer === "pm" ? 12 : 0);
+  const h = (c.hour % 12) + (mer === "pm" ? 12 : 0);
   return h * 60 + c.minute;
 }
 
@@ -96,9 +96,10 @@ export function parseTimeRange(text: string): TimeRange | null {
  * date is placed on or after today, allowing a month back for listings still shown.
  */
 export function parseMonthDay(text: string, today: string): string | null {
-  const m = /\b(jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?/i.exec(
-    text,
-  );
+  const m =
+    /\b(jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?/i.exec(
+      text,
+    );
   if (!m) return null;
   const month = MONTHS[(m[1] as string).toLowerCase()] as number;
   const day = Number(m[2]);

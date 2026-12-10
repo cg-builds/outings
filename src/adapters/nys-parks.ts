@@ -70,7 +70,10 @@ export const nysParksAdapter: Adapter = async (ctx) => {
 };
 
 function normalizePark(name: string): string {
-  return decodeTitle(name).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  return decodeTitle(name)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
 }
 
 export function parseParksList(html: string, today: string): Card[] {
@@ -117,9 +120,7 @@ export function parseParksDetail(html: string): Detail {
   const params = gcal ? new URL(gcal).searchParams : null;
   const [start, end] = (params?.get("dates") ?? "").split("/");
   const byline = (icon: string) =>
-    decodeTitle(
-      $(`use[href$="#${icon}"]`).closest(".c-byline").first().text(),
-    ) || null;
+    decodeTitle($(`use[href$="#${icon}"]`).closest(".c-byline").first().text()) || null;
   const registration = $(".c-callout__title")
     .filter((_, el) => /registration/i.test($(el).text()))
     .first()

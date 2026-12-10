@@ -186,7 +186,13 @@ export class PoliteFetcher implements Fetcher {
     this.notes.push(
       `${host} could not be reached (${err.message.replace(cached.url, "the page")}); used the copy saved ${cached.fetchedAt.slice(0, 10)}`,
     );
-    return { url: cached.url, status: cached.status, body: cached.body, fromCache: true, stale: true };
+    return {
+      url: cached.url,
+      status: cached.status,
+      body: cached.body,
+      fromCache: true,
+      stale: true,
+    };
   }
 
   /** Asks again after network errors, timeouts, 429 and 5xx, waiting longer each time. */
@@ -203,15 +209,17 @@ export class PoliteFetcher implements Fetcher {
       } catch (err) {
         error = err as FetchError;
       }
-      const retriable = error !== null || (response !== null && RETRY_STATUSES.has(response.status));
+      const retriable =
+        error !== null || (response !== null && RETRY_STATUSES.has(response.status));
       if (!retriable || attempt >= this.retries) {
         if (error) throw error;
         return response as Response;
       }
       const retryAfter = Number(response?.headers.get("retry-after"));
-      const waitMs = Number.isFinite(retryAfter) && retryAfter > 0
-        ? Math.min(retryAfter, 60) * 1000
-        : this.backoffMs * 2 ** attempt;
+      const waitMs =
+        Number.isFinite(retryAfter) && retryAfter > 0
+          ? Math.min(retryAfter, 60) * 1000
+          : this.backoffMs * 2 ** attempt;
       await response?.body?.cancel().catch(() => undefined);
       await this.sleep(waitMs);
     }

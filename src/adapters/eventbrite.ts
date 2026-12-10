@@ -118,7 +118,12 @@ export function toEvent(e: z.infer<typeof eventSchema>, ctx: AdapterContext): Ev
   const lng = Number(address?.longitude);
   const costText = e.is_free === true ? "Free" : null;
   return {
-    ...blankEvent({ source_event_key: e.id, title, starts_at: startsAt, extraction_method: "feed" }),
+    ...blankEvent({
+      source_event_key: e.id,
+      title,
+      starts_at: startsAt,
+      extraction_method: "feed",
+    }),
     description,
     image_url: e.logo?.url && /^https:\/\//.test(e.logo.url) ? e.logo.url : null,
     ends_at: endsAt && endsAt > startsAt ? endsAt : null,

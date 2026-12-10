@@ -62,7 +62,11 @@ export const sourceSchema = z
      * Serve pages from the disk cache without asking the server until they are this many hours
      * old. Use it for sites that ask to be read rarely.
      */
-    refresh_hours: z.number().min(1).max(24 * 14).optional(),
+    refresh_hours: z
+      .number()
+      .min(1)
+      .max(24 * 14)
+      .optional(),
     /** Give up on this source after this many seconds; the other sources still run. */
     timeout_seconds: z.number().int().min(10).max(1800).default(300),
     /**
@@ -77,7 +81,9 @@ export const sourceSchema = z
     /** nys-parks: region filters as the site writes them ("Taconic", "Palisades"). */
     regions: z.array(z.string().min(1)).optional(),
     /** nps: park codes, like hofr (Roosevelt home), vama (Vanderbilt), elro (Eleanor Roosevelt). */
-    park_codes: z.array(z.string().regex(/^[a-z]{4}$/, "a 4 letter park code like hofr")).optional(),
+    park_codes: z
+      .array(z.string().regex(/^[a-z]{4}$/, "a 4 letter park code like hofr"))
+      .optional(),
     /** eventbrite: organizer ids from organizer page addresses. */
     organizer_ids: z.array(z.string().regex(/^\d+$/, "digits only")).optional(),
   })
@@ -87,11 +93,16 @@ export const sourceSchema = z
       ctx.addIssue({
         code: "custom",
         path: ["refresh_hours"],
-        message: 'robots: owner-approved needs refresh_hours of 24 or more (read at most once a day)',
+        message:
+          "robots: owner-approved needs refresh_hours of 24 or more (read at most once a day)",
       });
     }
     if (s.adapter === "nps" && (!s.park_codes || s.park_codes.length === 0)) {
-      ctx.addIssue({ code: "custom", path: ["park_codes"], message: "nps sources need park_codes" });
+      ctx.addIssue({
+        code: "custom",
+        path: ["park_codes"],
+        message: "nps sources need park_codes",
+      });
     }
     if (s.adapter === "eventbrite" && (!s.organizer_ids || s.organizer_ids.length === 0)) {
       ctx.addIssue({

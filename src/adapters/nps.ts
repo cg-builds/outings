@@ -38,9 +38,7 @@ const npsEventSchema = z
   })
   .passthrough();
 
-const pageSchema = z
-  .object({ total: z.string(), data: z.array(z.unknown()) })
-  .passthrough();
+const pageSchema = z.object({ total: z.string(), data: z.array(z.unknown()) }).passthrough();
 
 /**
  * National Park Service events through its official API (developer.nps.gov). Needs a free key,
@@ -117,7 +115,8 @@ export function toEvents(e: z.infer<typeof npsEventSchema>, ctx: AdapterContext)
     lat: hasPoint ? lat : null,
     lng: hasPoint ? lng : null,
     cost_text: costText,
-    ...parseCost(costText),
+    // isfree is the API's own yes or no, so it settles fee words parseCost can't read.
+    ...(free ? { cost_type: "free" as const, cost_amount_cents: null } : parseCost(costText)),
     ...extractAge(title, description, categories),
     registration: e.isregresrequired === "true" ? ("required" as const) : null,
     registration_url: e.isregresrequired === "true" ? httpsUrl(e.regresurl) : null,

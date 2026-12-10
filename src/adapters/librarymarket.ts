@@ -31,6 +31,29 @@ export const libraryMarketAdapter: Adapter = async (ctx) => {
   return { events: [...events.values()], httpStatus, notes };
 };
 
+/**
+ * LibraryMarket age groups carry their range in brackets: "Early Childhood (Birth - 2)",
+ * "Preschool (3-5)". When every group has one, the event's range is their union. Groups without
+ * numbers ("Families", "Everyone") leave it to the title and categories.
+ */
+export function ageGroupRange(
+  groups: string[],
+): Pick<EventInput, "age_min_months" | "age_max_months" | "age_text"> | null {
+  if (groups.length === 0) return null;
+  const ranges: [number, number][] = [];
+  for (const g of groups) {
+    const m = /\((birth|\d{1,2})\s*-\s*(\d{1,2})\)/i.exec(g);
+    if (!m) return null;
+    const low = /birth/i.test(m[1] as string) ? 0 : Number(m[1]);
+    ranges.push([low * 12, (Number(m[2]) + 1) * 12 - 1]);
+  }
+  return {
+    age_min_months: Math.min(...ranges.map((r) => r[0])),
+    age_max_months: Math.max(...ranges.map((r) => r[1])),
+    age_text: groups.join(", "),
+  };
+}
+
 export function parseLibraryMarketList(
   html: string,
   ctx: AdapterContext,
@@ -87,7 +110,7 @@ export function parseLibraryMarketList(
       all_day: /all day/i.test(when) ? true : null,
       venue_name: location || null,
       town: ctx.source.default_venue?.town ?? null,
-      ...extractAge(title, ageGroups.join(", ") || null, categories),
+      ...(ageGroupRange(ageGroups) ?? extractAge(title, null, categories)),
       duration_minutes: durationMinutes(startsAt, endsAt),
       source_url: new URL(href, origin).toString(),
     };

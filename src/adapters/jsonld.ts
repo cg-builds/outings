@@ -40,7 +40,7 @@ export function findJsonLdEvents(html: string): Json[] {
   };
   $('script[type="application/ld+json"]').each((_, el) => {
     // Some sites leave raw newlines or tabs inside strings, which JSON.parse refuses.
-    const text = $(el).text().replace(/[\u0000-\u001f]+/g, " ");
+    const text = [...$(el).text()].map((c) => (c.charCodeAt(0) < 32 ? " " : c)).join("");
     try {
       visit(JSON.parse(text));
     } catch {
@@ -80,9 +80,10 @@ export function readSchemaDate(
   timeZone: string,
 ): string | null {
   if (!value) return null;
-  const m = /^(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}:\d{2}(?::\d{2})?)(?:\.\d+)?(Z|[+-]\d{2}:?\d{2})?)?$/.exec(
-    value.trim(),
-  );
+  const m =
+    /^(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}:\d{2}(?::\d{2})?)(?:\.\d+)?(Z|[+-]\d{2}:?\d{2})?)?$/.exec(
+      value.trim(),
+    );
   if (!m) return null;
   const [, date, time, offset] = m as unknown as [string, string, string?, string?];
   if (!time) {
@@ -175,7 +176,10 @@ export function jsonLdToEvent(e: Json, ctx: AdapterContext, pageUrl: string): Ev
     if (end && end > startsAt && end.includes("T") === startsAt.includes("T")) endsAt = end;
   }
 
-  const description = htmlToText(str(e.description))?.replace(/\s*…?\s*Learn More$/i, "") ?? null;
+  // Some sites escape their HTML twice; a second pass turns "<a ...>Learn More</a>" into text.
+  let description = htmlToText(str(e.description));
+  if (description && /<[a-z][^>]*>/i.test(description)) description = htmlToText(description);
+  description = description?.replace(/\s*…?\s*(Learn|Read) More\s*$/i, "").trim() || null;
   const place = readPlace(e.location);
   const url = str(e.url);
   const sourceUrl = url && /^https?:\/\//.test(url) ? url : null;

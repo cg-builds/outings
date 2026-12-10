@@ -19,7 +19,9 @@ const KID_PHRASES = ["story time", "all ages", "pre k", "mommy and me", "daddy a
 
 /** Words in a title that mean grown-ups only, whatever else it says. */
 const ADULT_ONLY = new Set(
-  "wine beer brewery cocktail cocktails gala medicare tasting retirement bourbon whiskey".split(" "),
+  "wine beer brewery cocktail cocktails gala medicare tasting retirement bourbon whiskey".split(
+    " ",
+  ),
 );
 
 const ADULT_AGE_MONTHS = 18 * 12;

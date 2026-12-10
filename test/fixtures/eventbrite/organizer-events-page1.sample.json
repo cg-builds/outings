@@ -1,0 +1,30 @@
+{
+  "_note": "Hand written in the shape of Eventbrite's documented /v3/organizers/{id}/events/ response (no token was available to save a real one). Replace with a saved response once a token is set.",
+  "pagination": { "object_count": 2, "page_size": 1, "has_more_items": true, "continuation": "abc123" },
+  "events": [
+    {
+      "id": "2004030361759",
+      "name": { "text": "Guided Hike at the Grove", "html": "Guided Hike at the Grove" },
+      "description": { "text": "An easy family walk on the carriage roads. Ages 4 and up.", "html": "<p>An easy family walk</p>" },
+      "url": "https://www.eventbrite.com/e/guided-hike-at-the-grove-tickets-2004030361759",
+      "start": { "timezone": "America/New_York", "local": "2026-12-19T10:00:00", "utc": "2026-12-19T15:00:00Z" },
+      "end": { "timezone": "America/New_York", "local": "2026-12-19T11:30:00", "utc": "2026-12-19T16:30:00Z" },
+      "status": "live",
+      "is_free": true,
+      "online_event": false,
+      "logo": { "url": "https://img.evbuc.com/example.jpg" },
+      "venue": {
+        "name": "Locust Grove Historic Site",
+        "address": {
+          "address_1": "2683 South Road",
+          "city": "Poughkeepsie",
+          "region": "NY",
+          "postal_code": "12601",
+          "latitude": "41.6805",
+          "longitude": "-73.9302",
+          "localized_address_display": "2683 South Road, Poughkeepsie, NY 12601"
+        }
+      }
+    }
+  ]
+}
