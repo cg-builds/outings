@@ -13,6 +13,8 @@ export interface FetchResult {
   body: string;
   /** True when the body came from the disk cache (304 or still fresh). */
   fromCache: boolean;
+  /** True when the server could not be reached and an older cached copy was served instead. */
+  stale?: boolean;
 }
 
 export interface GetOptions {
@@ -24,12 +26,24 @@ export interface GetOptions {
    * robots.txt is written for crawlers and is not applied; rate limit and user agent still are.
    */
   publicApi?: boolean;
+  /**
+   * The family chose to read this site although its robots.txt asks bots not to (sources with
+   * robots: owner-approved). Rate limit, user agent and caching still apply.
+   */
+  ignoreRobots?: boolean;
+  /** Extra request headers, such as an API key. Never written to the cache or to messages. */
+  headers?: Record<string, string>;
 }
 
 /** What adapters depend on. Tests pass a fixture backed fake. */
 export interface Fetcher {
   get(url: string, options?: GetOptions): Promise<FetchResult>;
+  /** Problems the fetcher worked around since the last call (stale copies served). */
+  drainNotes?(): string[];
 }
+
+/** Statuses worth asking again for: rate limited or a server having a bad moment. */
+const RETRY_STATUSES = new Set([429, 500, 502, 503, 504]);
 
 export class FetchError extends Error {
   override name = "FetchError";
@@ -58,6 +72,12 @@ export interface PoliteFetcherOptions {
   fetchImpl?: typeof fetch;
   now?: () => number;
   sleep?: (ms: number) => Promise<void>;
+  /** Extra tries after a network error, timeout, 429 or 5xx. */
+  retries?: number;
+  /** First wait before a retry; doubles each time. */
+  backoffMs?: number;
+  /** When a server stays down, serve a cached copy up to this old instead of failing. */
+  staleMaxMs?: number;
 }
 
 /**
@@ -71,6 +91,10 @@ export class PoliteFetcher implements Fetcher {
   private readonly fetchImpl: typeof fetch;
   private readonly now: () => number;
   private readonly sleep: (ms: number) => Promise<void>;
+  private readonly retries: number;
+  private readonly backoffMs: number;
+  private readonly staleMaxMs: number;
+  private readonly notes: string[] = [];
   private readonly lastRequestAt = new Map<string, number>();
   private readonly robots = new Map<string, Promise<RobotsRules>>();
   private queue: Promise<unknown> = Promise.resolve();
@@ -82,6 +106,13 @@ export class PoliteFetcher implements Fetcher {
     this.fetchImpl = options.fetchImpl ?? fetch;
     this.now = options.now ?? Date.now;
     this.sleep = options.sleep ?? ((ms) => new Promise((resolve) => setTimeout(resolve, ms)));
+    this.retries = options.retries ?? 2;
+    this.backoffMs = options.backoffMs ?? 2000;
+    this.staleMaxMs = options.staleMaxMs ?? 7 * 24 * 60 * 60 * 1000;
+  }
+
+  drainNotes(): string[] {
+    return this.notes.splice(0);
   }
 
   get(url: string, options: GetOptions = {}): Promise<FetchResult> {
@@ -101,26 +132,39 @@ export class PoliteFetcher implements Fetcher {
       }
     }
 
-    const rules = options.publicApi ? null : await this.robotsFor(parsed);
+    const skipRobots = options.publicApi || options.ignoreRobots;
+    const rules = skipRobots ? null : await this.robotsFor(parsed);
     if (rules && !rules.allows(parsed.pathname + parsed.search)) {
       throw new FetchError(`robots.txt asks bots not to fetch ${url}`, url, null);
     }
+    const intervalMs = Math.max(this.minIntervalMs, (rules?.crawlDelaySeconds ?? 0) * 1000);
 
     const headers: Record<string, string> = {
+      ...options.headers,
       "User-Agent": USER_AGENT,
       Accept: options.accept ?? "*/*",
     };
     if (cached?.etag) headers["If-None-Match"] = cached.etag;
     if (cached?.lastModified) headers["If-Modified-Since"] = cached.lastModified;
 
-    const response = await this.request(url, headers);
+    let response: Response;
+    try {
+      response = await this.requestWithRetry(url, headers, intervalMs);
+    } catch (err) {
+      const stale = this.staleCopy(cached, err as Error);
+      if (stale) return stale;
+      throw err;
+    }
     if (response.status === 304 && cached) {
       this.writeCache({ ...cached, fetchedAt: new Date(this.now()).toISOString() });
       return { url, status: 304, body: cached.body, fromCache: true };
     }
     const body = await response.text();
     if (!response.ok) {
-      throw new FetchError(`${url} answered HTTP ${response.status}`, url, response.status);
+      const err = new FetchError(`${url} answered HTTP ${response.status}`, url, response.status);
+      const stale = RETRY_STATUSES.has(response.status) ? this.staleCopy(cached, err) : null;
+      if (stale) return stale;
+      throw err;
     }
     this.writeCache({
       url,
@@ -133,11 +177,55 @@ export class PoliteFetcher implements Fetcher {
     return { url, status: response.status, body, fromCache: false };
   }
 
-  private async request(url: string, headers: Record<string, string>): Promise<Response> {
+  /** An older cached copy when the server is down, so one bad day doesn't empty a source. */
+  private staleCopy(cached: CacheEntry | null, err: Error): FetchResult | null {
+    if (!cached) return null;
+    const age = this.now() - Date.parse(cached.fetchedAt);
+    if (!(age >= 0 && age <= this.staleMaxMs)) return null;
+    const host = new URL(cached.url).host;
+    this.notes.push(
+      `${host} could not be reached (${err.message.replace(cached.url, "the page")}); used the copy saved ${cached.fetchedAt.slice(0, 10)}`,
+    );
+    return { url: cached.url, status: cached.status, body: cached.body, fromCache: true, stale: true };
+  }
+
+  /** Asks again after network errors, timeouts, 429 and 5xx, waiting longer each time. */
+  private async requestWithRetry(
+    url: string,
+    headers: Record<string, string>,
+    intervalMs: number,
+  ): Promise<Response> {
+    for (let attempt = 0; ; attempt++) {
+      let response: Response | null = null;
+      let error: FetchError | null = null;
+      try {
+        response = await this.request(url, headers, intervalMs);
+      } catch (err) {
+        error = err as FetchError;
+      }
+      const retriable = error !== null || (response !== null && RETRY_STATUSES.has(response.status));
+      if (!retriable || attempt >= this.retries) {
+        if (error) throw error;
+        return response as Response;
+      }
+      const retryAfter = Number(response?.headers.get("retry-after"));
+      const waitMs = Number.isFinite(retryAfter) && retryAfter > 0
+        ? Math.min(retryAfter, 60) * 1000
+        : this.backoffMs * 2 ** attempt;
+      await response?.body?.cancel().catch(() => undefined);
+      await this.sleep(waitMs);
+    }
+  }
+
+  private async request(
+    url: string,
+    headers: Record<string, string>,
+    intervalMs = this.minIntervalMs,
+  ): Promise<Response> {
     const host = new URL(url).host;
     const last = this.lastRequestAt.get(host);
     if (last !== undefined) {
-      const wait = last + this.minIntervalMs - this.now();
+      const wait = last + intervalMs - this.now();
       if (wait > 0) await this.sleep(wait);
     }
     this.lastRequestAt.set(host, this.now());

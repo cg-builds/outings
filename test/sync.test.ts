@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import type { Adapter } from "../src/adapters/types.ts";
-import { type AdapterName, settingsSchema } from "../src/config/schema.ts";
+import { type AdapterName, adapterNames, settingsSchema } from "../src/config/schema.ts";
 import { type Db, openDb } from "../src/db/index.ts";
 import { blankEvent, type EventInput } from "../src/events/model.ts";
 import { isSyncDue, lastGoodRunAt, sourceHealth } from "../src/sync/health.ts";
@@ -44,7 +44,11 @@ beforeEach(() => {
 
 function adaptersWith(ics: Adapter, tec?: Adapter): Record<AdapterName, Adapter> {
   const never: Adapter = async () => ({ events: [], httpStatus: null, notes: [] });
-  return { ics, "tec-rest": tec ?? never, dutchess: never, "llm-page": never, newsletter: never };
+  const all = Object.fromEntries(adapterNames.map((n) => [n, never])) as Record<
+    AdapterName,
+    Adapter
+  >;
+  return { ...all, ics, "tec-rest": tec ?? never };
 }
 
 const sourceA = makeSource({ id: "a", name: "Source A", adapter: "ics" });

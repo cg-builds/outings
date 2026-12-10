@@ -1,6 +1,21 @@
 import { z } from "zod";
 
-export const adapterNames = ["ics", "tec-rest", "dutchess", "llm-page", "newsletter"] as const;
+export const adapterNames = [
+  "ics",
+  "tec-rest",
+  "dutchess",
+  "llm-page",
+  "newsletter",
+  "jsonld",
+  "assabet",
+  "libcal",
+  "engaged-patrons",
+  "librarymarket",
+  "squarespace",
+  "nys-parks",
+  "nps",
+  "eventbrite",
+] as const;
 export type AdapterName = (typeof adapterNames)[number];
 
 const venueSchema = z
@@ -36,9 +51,55 @@ export const sourceSchema = z
     since_days: z.number().int().min(1).max(120).default(21),
     /** newsletter: read at most this many of the newest messages per sync. */
     max_messages: z.number().int().min(1).max(200).default(25),
+    /**
+     * newsletter: read only mail from these senders (an address, or a domain like
+     * macaronikid.com). Mail you forward from `user` is always read. Empty reads every message.
+     */
+    senders: z.array(z.string().min(3)).default([]),
+    /** Keep only events that look meant for kids (words like storytime, family, toddler, ages). */
+    kid_filter: z.boolean().default(false),
+    /**
+     * Serve pages from the disk cache without asking the server until they are this many hours
+     * old. Use it for sites that ask to be read rarely.
+     */
+    refresh_hours: z.number().min(1).max(24 * 14).optional(),
+    /** Give up on this source after this many seconds; the other sources still run. */
+    timeout_seconds: z.number().int().min(10).max(1800).default(300),
+    /**
+     * "respect" (default) obeys robots.txt. "owner-approved" is for a site the family has decided
+     * to read anyway, gently: it needs refresh_hours of 24 or more and reads only list pages.
+     */
+    robots: z.enum(["respect", "owner-approved"]).default("respect"),
+    /** librarymarket: list pages to read, 24 events each. */
+    max_pages: z.number().int().min(1).max(20).default(3),
+    /** nys-parks: park names as the site writes them ("Staatsburgh State Historic Site"). */
+    parks: z.array(z.string().min(1)).optional(),
+    /** nys-parks: region filters as the site writes them ("Taconic", "Palisades"). */
+    regions: z.array(z.string().min(1)).optional(),
+    /** nps: park codes, like hofr (Roosevelt home), vama (Vanderbilt), elro (Eleanor Roosevelt). */
+    park_codes: z.array(z.string().regex(/^[a-z]{4}$/, "a 4 letter park code like hofr")).optional(),
+    /** eventbrite: organizer ids from organizer page addresses. */
+    organizer_ids: z.array(z.string().regex(/^\d+$/, "digits only")).optional(),
   })
   .strict()
   .superRefine((s, ctx) => {
+    if (s.robots === "owner-approved" && (s.refresh_hours ?? 0) < 24) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["refresh_hours"],
+        message: 'robots: owner-approved needs refresh_hours of 24 or more (read at most once a day)',
+      });
+    }
+    if (s.adapter === "nps" && (!s.park_codes || s.park_codes.length === 0)) {
+      ctx.addIssue({ code: "custom", path: ["park_codes"], message: "nps sources need park_codes" });
+    }
+    if (s.adapter === "eventbrite" && (!s.organizer_ids || s.organizer_ids.length === 0)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["organizer_ids"],
+        message: "eventbrite sources need organizer_ids",
+      });
+    }
     if (s.adapter === "newsletter" && !s.url.startsWith("imaps://")) {
       ctx.addIssue({
         code: "custom",

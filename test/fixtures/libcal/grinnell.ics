@@ -1,0 +1,2381 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Springshare//LibCal//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Grinnell Library Programs & Events
+X-WR-CALDESC:
+X-WR-TIMEZONE:America/New_York
+X-PUBLISHED-TTL:PT15M
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20261102
+DTEND;VALUE=DATE:20261103
+DTSTAMP:20261102T000000Z
+SUMMARY:Amy Baglione Art Exhibit
+DESCRIPTION:Amy Baglione Art Exhibit.
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17942843
+URL:https://grinnell-library.libcal.com/event/17942843
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261110T150000Z
+DTEND:20261110T154500Z
+DTSTAMP:20261110T000000Z
+SUMMARY:Toddler & Pre-K Storytime
+DESCRIPTION:Join Miss Molly for stories\, music\, and play. 18 months - 5 
+ years old.
+LOCATION:Community Room
+ORGANIZER;CN="Molly Stevens":MAILTO:mstevens@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857870
+URL:https://grinnell-library.libcal.com/event/17857870
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261110T160000Z
+DTEND:20261110T164500Z
+DTSTAMP:20261110T000000Z
+SUMMARY:Toddler & Pre-K Storytime
+DESCRIPTION:Join Miss Molly for stories\, music\, and play. 18 months - 5 
+ years old.
+LOCATION:Community Room
+ORGANIZER;CN="Molly Stevens":MAILTO:mstevens@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857826
+URL:https://grinnell-library.libcal.com/event/17857826
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261110T220000Z
+DTEND:20261110T230000Z
+DTSTAMP:20261110T000000Z
+SUMMARY:Teen Hangout
+DESCRIPTION:Hang out with friends and play board games and video games\, 
+ draw or color\, build with legos and relax. Snacks and drinks provided. 
+ Ages 11-17.
+LOCATION:Community Room
+ORGANIZER;CN="Jennifer Thompson":MAILTO:jthompson@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857293
+URL:https://grinnell-library.libcal.com/event/17857293
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261110T231500Z
+DTEND:20261111T004500Z
+DTSTAMP:20261110T000000Z
+SUMMARY:STRAY
+DESCRIPTION:Community Room reservation.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17967077
+URL:https://grinnell-library.libcal.com/event/17967077
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261111T150000Z
+DTEND:20261111T154500Z
+DTSTAMP:20261111T000000Z
+SUMMARY:Babies & Books
+DESCRIPTION:Join Miss Molly for stories\, music\, and play.
+LOCATION:Community Room
+ORGANIZER;CN="Molly Stevens":MAILTO:mstevens@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17856902
+URL:https://grinnell-library.libcal.com/event/17856902
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261111T160000Z
+DTEND:20261111T164500Z
+DTSTAMP:20261111T000000Z
+SUMMARY:Toddler & Pre-K Storytime
+DESCRIPTION:Join Miss Molly for stories\, music\, and play. 18 months - 5 
+ years old.
+LOCATION:Community Room
+ORGANIZER;CN="Molly Stevens":MAILTO:mstevens@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857827
+URL:https://grinnell-library.libcal.com/event/17857827
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261111T190000Z
+DTEND:20261111T200000Z
+DTSTAMP:20261111T000000Z
+SUMMARY:The Secret Lives of Library Birds
+DESCRIPTION:Have you ever wondered about the birds displayed in Grinnell 
+ since 1923? Now’s your chance to learn fun facts about those birds and to 
+ imagine the secrets they hold! In this workshop\, we’ll create bookmarks 
+ capturing the library bird of your choice through your artwork and writing. 
+ Ages 6 .
+LOCATION:Children's Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857572
+URL:https://grinnell-library.libcal.com/event/17857572
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261111T200000Z
+DTEND:20261111T204500Z
+DTSTAMP:20261111T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-16763978
+URL:https://grinnell-library.libcal.com/event/16763978
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261112T160000Z
+DTEND:20261112T164500Z
+DTSTAMP:20261112T000000Z
+SUMMARY:Dinosaur Club
+DESCRIPTION:Drop in to play with dinosaurs and other toys! All ages.
+LOCATION:Community Room
+ORGANIZER;CN="Molly Stevens":MAILTO:mstevens@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857057
+URL:https://grinnell-library.libcal.com/event/17857057
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261112T190000Z
+DTEND:20261112T203000Z
+DTSTAMP:20261112T000000Z
+SUMMARY:Brain Games
+DESCRIPTION:Join us as we keep our minds active playing word games\, 
+ solving math challenges\, and meeting new friends.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17405776
+URL:https://grinnell-library.libcal.com/event/17405776
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261113T150000Z
+DTEND:20261113T153000Z
+DTSTAMP:20261113T000000Z
+SUMMARY:Storytime with Mrs. A
+DESCRIPTION:Join Mrs. A for a weekly story and craft. Ages 2-5.
+LOCATION:Children's Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857182
+URL:https://grinnell-library.libcal.com/event/17857182
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261113T200000Z
+DTEND:20261113T210000Z
+DTSTAMP:20261113T000000Z
+SUMMARY:Community Room Reservation
+DESCRIPTION:Tri County Care
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17998312
+URL:https://grinnell-library.libcal.com/event/17998312
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261114T170000Z
+DTEND:20261114T183000Z
+DTSTAMP:20261114T000000Z
+SUMMARY:Let's Paint
+DESCRIPTION:Create an acrylic painting with step by step instruction by 
+ local artist Judith Campanaro. All supplies are included. No previous 
+ experience is required. Register in-person\, by phone\, or online.
+LOCATION:Community Room
+ORGANIZER;CN="Kristen Campbell":MAILTO:director@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17897682
+URL:https://grinnell-library.libcal.com/event/17897682
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261116T150000Z
+DTEND:20261116T153000Z
+DTSTAMP:20261116T000000Z
+SUMMARY:Storytime with Mrs. A
+DESCRIPTION:Join Mrs. A for a weekly story and craft. Ages 2-5.
+LOCATION:Children's Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857183
+URL:https://grinnell-library.libcal.com/event/17857183
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261116T160000Z
+DTEND:20261116T190000Z
+DTSTAMP:20261116T000000Z
+SUMMARY:Dutchess County Office for the Aging HICAP
+DESCRIPTION:Dutchess County Office for the Aging’s Health Insurance 
+ Information Counseling Assistance Program (HIICAP) works with Medicare 
+ beneficiaries to educate them about the Medicare Program\, Medigap 
+ policies\, Medicaid\, Medicare Advantage Plans\, Low-Income Subsidy 
+ Programs\, and other health insurance programs that are available in New 
+ York State. HIICAP counselors are available for individual counseling 
+ sessions to offer unbiased\, non-sales-oriented information to help 
+ beneficiaries make educated choices about their Medicare coverage. By 
+ appointment only. To schedule\, contact OFA HIICAP at 845-486-2566.\n\n
+LOCATION:Fiction Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17617964
+URL:https://grinnell-library.libcal.com/event/17617964
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261116T230000Z
+DTEND:20261117T000000Z
+DTSTAMP:20261116T000000Z
+SUMMARY:Maker Monday
+DESCRIPTION:Join fellow crafters for crafts and conversation. November: 
+ Circle Weaving. December: Mop Santa. All materials provided. Adults of all 
+ ages. Registration required.
+LOCATION:Community Room
+ORGANIZER;CN="Lori Garcia":MAILTO:lgarcia@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857159
+URL:https://grinnell-library.libcal.com/event/17857159
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261117T150000Z
+DTEND:20261117T154500Z
+DTSTAMP:20261117T000000Z
+SUMMARY:Toddler & Pre-K Storytime
+DESCRIPTION:Join Miss Molly for stories\, music\, and play. 18 months - 5 
+ years old.
+LOCATION:Community Room
+ORGANIZER;CN="Molly Stevens":MAILTO:mstevens@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857871
+URL:https://grinnell-library.libcal.com/event/17857871
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261117T160000Z
+DTEND:20261117T164500Z
+DTSTAMP:20261117T000000Z
+SUMMARY:Toddler & Pre-K Storytime
+DESCRIPTION:Join Miss Molly for stories\, music\, and play. 18 months - 5 
+ years old.
+LOCATION:Community Room
+ORGANIZER;CN="Molly Stevens":MAILTO:mstevens@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857828
+URL:https://grinnell-library.libcal.com/event/17857828
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261117T200000Z
+DTEND:20261117T204500Z
+DTSTAMP:20261117T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17995928
+URL:https://grinnell-library.libcal.com/event/17995928
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261117T220000Z
+DTEND:20261117T230000Z
+DTSTAMP:20261117T000000Z
+SUMMARY:Teen Hangout
+DESCRIPTION:Hang out with friends and play board games and video games\, 
+ draw or color\, build with legos and relax. Snacks and drinks provided. 
+ Ages 11-17.
+LOCATION:Community Room
+ORGANIZER;CN="Jennifer Thompson":MAILTO:jthompson@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857294
+URL:https://grinnell-library.libcal.com/event/17857294
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261118T150000Z
+DTEND:20261118T154500Z
+DTSTAMP:20261118T000000Z
+SUMMARY:Babies & Books
+DESCRIPTION:Join Miss Molly for stories\, music\, and play.
+LOCATION:Community Room
+ORGANIZER;CN="Molly Stevens":MAILTO:mstevens@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17856903
+URL:https://grinnell-library.libcal.com/event/17856903
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261118T160000Z
+DTEND:20261118T164500Z
+DTSTAMP:20261118T000000Z
+SUMMARY:Toddler & Pre-K Storytime
+DESCRIPTION:Join Miss Molly for stories\, music\, and play. 18 months - 5 
+ years old.
+LOCATION:Community Room
+ORGANIZER;CN="Molly Stevens":MAILTO:mstevens@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857829
+URL:https://grinnell-library.libcal.com/event/17857829
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261118T190000Z
+DTEND:20261118T200000Z
+DTSTAMP:20261118T000000Z
+SUMMARY:Half-Day of School Crafts
+DESCRIPTION:Wednesday\, November 18th: Adopt a Fish Craft. Thursday\, 
+ November 19th: Owl Craft. Ages 5 . While supplies last!
+LOCATION:Children's Room
+ORGANIZER;CN="Molly Stevens":MAILTO:mstevens@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857093
+URL:https://grinnell-library.libcal.com/event/17857093
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261119T000000Z
+DTEND:20261119T010000Z
+DTSTAMP:20261118T000000Z
+SUMMARY:Grinnell Library District Board Meeting
+DESCRIPTION:Grinnell Library District Board Meeting. Open to the public.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-15693045
+URL:https://grinnell-library.libcal.com/event/15693045
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261119T150000Z
+DTEND:20261119T180000Z
+DTSTAMP:20261119T000000Z
+SUMMARY:Access: Mobile Grocery
+DESCRIPTION:Mobile Grocery provides access to free shelf-stable\, fresh\, 
+ and refrigerated items (availability may vary and may be limited). Team 
+ members  will be on hand to answer questions about other resources that may 
+ be available. Active Medicaid required to participate.
+ORGANIZER;CN="Kristen Campbell":MAILTO:director@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17748164
+URL:https://grinnell-library.libcal.com/event/17748164
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261119T160000Z
+DTEND:20261119T164500Z
+DTSTAMP:20261119T000000Z
+SUMMARY:Dinosaur Club
+DESCRIPTION:Drop in to play with dinosaurs and other toys! All ages.
+LOCATION:Community Room
+ORGANIZER;CN="Molly Stevens":MAILTO:mstevens@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857058
+URL:https://grinnell-library.libcal.com/event/17857058
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261119T190000Z
+DTEND:20261119T200000Z
+DTSTAMP:20261119T000000Z
+SUMMARY:Half-Day of School Crafts
+DESCRIPTION:Wednesday\, November 18th: Adopt a Fish Craft. Thursday\, 
+ November 19th: Owl Craft. Ages 5 . While supplies last!
+LOCATION:Children's Room
+ORGANIZER;CN="Molly Stevens":MAILTO:mstevens@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857094
+URL:https://grinnell-library.libcal.com/event/17857094
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261119T190000Z
+DTEND:20261119T203000Z
+DTSTAMP:20261119T000000Z
+SUMMARY:Brain Games
+DESCRIPTION:Join us as we keep our minds active playing word games\, 
+ solving math challenges\, and meeting new friends.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17405777
+URL:https://grinnell-library.libcal.com/event/17405777
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261119T223000Z
+DTEND:20261119T233000Z
+DTSTAMP:20261119T000000Z
+SUMMARY:Teen Crafts
+DESCRIPTION:Crafts for teens. November: Fabric Pumpkins on Wood. December: 
+ Mason Jar Snowman. Ages 11-17.
+LOCATION:Community Room
+ORGANIZER;CN="Jennifer Thompson":MAILTO:jthompson@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857272
+URL:https://grinnell-library.libcal.com/event/17857272
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261120T150000Z
+DTEND:20261120T153000Z
+DTSTAMP:20261120T000000Z
+SUMMARY:Storytime with Mrs. A
+DESCRIPTION:Join Mrs. A for a weekly story and craft. Ages 2-5.
+LOCATION:Children's Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857184
+URL:https://grinnell-library.libcal.com/event/17857184
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261120T150000Z
+DTEND:20261120T154500Z
+DTSTAMP:20261120T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-16764012
+URL:https://grinnell-library.libcal.com/event/16764012
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261120T200000Z
+DTEND:20261120T204500Z
+DTSTAMP:20261120T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-16764041
+URL:https://grinnell-library.libcal.com/event/16764041
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261122T190000Z
+DTEND:20261122T193000Z
+DTSTAMP:20261122T000000Z
+SUMMARY:Sunday Storytime
+DESCRIPTION:Spend time with Mrs. A for a fun story and craft activity. 
+ Second and fourth Sundays of the month. Ages 2-5.
+LOCATION:Children's Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857218
+URL:https://grinnell-library.libcal.com/event/17857218
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261123T150000Z
+DTEND:20261123T153000Z
+DTSTAMP:20261123T000000Z
+SUMMARY:Storytime with Mrs. A
+DESCRIPTION:Join Mrs. A for a weekly story and craft. Ages 2-5.
+LOCATION:Children's Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857185
+URL:https://grinnell-library.libcal.com/event/17857185
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261123T160000Z
+DTEND:20261123T190000Z
+DTSTAMP:20261123T000000Z
+SUMMARY:Dutchess County Office for the Aging HICAP
+DESCRIPTION:Dutchess County Office for the Aging’s Health Insurance 
+ Information Counseling Assistance Program (HIICAP) works with Medicare 
+ beneficiaries to educate them about the Medicare Program\, Medigap 
+ policies\, Medicaid\, Medicare Advantage Plans\, Low-Income Subsidy 
+ Programs\, and other health insurance programs that are available in New 
+ York State. HIICAP counselors are available for individual counseling 
+ sessions to offer unbiased\, non-sales-oriented information to help 
+ beneficiaries make educated choices about their Medicare coverage. By 
+ appointment only. To schedule\, contact OFA HIICAP at 845-486-2566.\n\n
+LOCATION:Fiction Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17617965
+URL:https://grinnell-library.libcal.com/event/17617965
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261124T150000Z
+DTEND:20261124T154500Z
+DTSTAMP:20261124T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-18040793
+URL:https://grinnell-library.libcal.com/event/18040793
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261124T200000Z
+DTEND:20261124T204500Z
+DTSTAMP:20261124T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-18031536
+URL:https://grinnell-library.libcal.com/event/18031536
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20261125
+DTEND;VALUE=DATE:20261126
+DTSTAMP:20261125T000000Z
+SUMMARY:Library Closing at 2pm
+DESCRIPTION:Library closing at 2pm
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-15693020
+URL:https://grinnell-library.libcal.com/event/15693020
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20261126
+DTEND;VALUE=DATE:20261127
+DTSTAMP:20261126T000000Z
+SUMMARY:Library Closed
+DESCRIPTION:Library closed
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-15693006
+URL:https://grinnell-library.libcal.com/event/15693006
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261128T210000Z
+DTEND:20261128T220000Z
+DTSTAMP:20261128T000000Z
+SUMMARY:Cookies & Cocoa
+DESCRIPTION:Join us before the Village tree lighting for some festive 
+ treats. All ages.
+LOCATION:Community Room
+ORGANIZER;CN="Kristen Campbell":MAILTO:director@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17913503
+URL:https://grinnell-library.libcal.com/event/17913503
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261130T150000Z
+DTEND:20261130T153000Z
+DTSTAMP:20261130T000000Z
+SUMMARY:Storytime with Mrs. A
+DESCRIPTION:Join Mrs. A for a weekly story and craft. Ages 2-5.
+LOCATION:Children's Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857187
+URL:https://grinnell-library.libcal.com/event/17857187
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261130T160000Z
+DTEND:20261130T190000Z
+DTSTAMP:20261130T000000Z
+SUMMARY:Dutchess County Office for the Aging HICAP
+DESCRIPTION:Dutchess County Office for the Aging’s Health Insurance 
+ Information Counseling Assistance Program (HIICAP) works with Medicare 
+ beneficiaries to educate them about the Medicare Program\, Medigap 
+ policies\, Medicaid\, Medicare Advantage Plans\, Low-Income Subsidy 
+ Programs\, and other health insurance programs that are available in New 
+ York State. HIICAP counselors are available for individual counseling 
+ sessions to offer unbiased\, non-sales-oriented information to help 
+ beneficiaries make educated choices about their Medicare coverage. By 
+ appointment only. To schedule\, contact OFA HIICAP at 845-486-2566.\n\n
+LOCATION:Fiction Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17617966
+URL:https://grinnell-library.libcal.com/event/17617966
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+DTSTAMP:20261201T000000Z
+SUMMARY:Judith Campanaro Art Exhibit
+DESCRIPTION:Judith Campanaro art exhibit.
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17897851
+URL:https://grinnell-library.libcal.com/event/17897851
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261201T150000Z
+DTEND:20261201T154500Z
+DTSTAMP:20261201T000000Z
+SUMMARY:Toddler & Pre-K Storytime
+DESCRIPTION:Join Miss Molly for stories\, music\, and play. 18 months - 5 
+ years old.
+LOCATION:Community Room
+ORGANIZER;CN="Molly Stevens":MAILTO:mstevens@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857873
+URL:https://grinnell-library.libcal.com/event/17857873
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261201T160000Z
+DTEND:20261201T164500Z
+DTSTAMP:20261201T000000Z
+SUMMARY:Toddler & Pre-K Storytime
+DESCRIPTION:Join Miss Molly for stories\, music\, and play. 18 months - 5 
+ years old.
+LOCATION:Community Room
+ORGANIZER;CN="Molly Stevens":MAILTO:mstevens@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857832
+URL:https://grinnell-library.libcal.com/event/17857832
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261201T190000Z
+DTEND:20261201T203000Z
+DTSTAMP:20261201T000000Z
+SUMMARY:Community Room Reservation
+DESCRIPTION:Community Room Reservation - J.O.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-18112540
+URL:https://grinnell-library.libcal.com/event/18112540
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261202T150000Z
+DTEND:20261202T154500Z
+DTSTAMP:20261202T000000Z
+SUMMARY:Babies & Books
+DESCRIPTION:Join Miss Molly for stories\, music\, and play.
+LOCATION:Community Room
+ORGANIZER;CN="Molly Stevens":MAILTO:mstevens@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17856915
+URL:https://grinnell-library.libcal.com/event/17856915
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261202T160000Z
+DTEND:20261202T164500Z
+DTSTAMP:20261202T000000Z
+SUMMARY:Toddler & Pre-K Storytime
+DESCRIPTION:Join Miss Molly for stories\, music\, and play. 18 months - 5 
+ years old.
+LOCATION:Community Room
+ORGANIZER;CN="Molly Stevens":MAILTO:mstevens@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857833
+URL:https://grinnell-library.libcal.com/event/17857833
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261202T190000Z
+DTEND:20261202T194500Z
+DTSTAMP:20261202T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-18066249
+URL:https://grinnell-library.libcal.com/event/18066249
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261202T200000Z
+DTEND:20261202T204500Z
+DTSTAMP:20261202T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-16763981
+URL:https://grinnell-library.libcal.com/event/16763981
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261203T160000Z
+DTEND:20261203T164500Z
+DTSTAMP:20261203T000000Z
+SUMMARY:Play-Doh Playtime
+DESCRIPTION:Join us for fun with Play-Doh! Ages 3 .
+LOCATION:Community Room
+ORGANIZER;CN="Molly Stevens":MAILTO:mstevens@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857538
+URL:https://grinnell-library.libcal.com/event/17857538
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261203T190000Z
+DTEND:20261203T203000Z
+DTSTAMP:20261203T000000Z
+SUMMARY:Brain Games
+DESCRIPTION:Join us as we keep our minds active playing word games\, 
+ solving math challenges\, and meeting new friends.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17405779
+URL:https://grinnell-library.libcal.com/event/17405779
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261203T230000Z
+DTEND:20261204T000000Z
+DTSTAMP:20261203T000000Z
+SUMMARY:Friends of Grinnell Library Meeting
+DESCRIPTION:Grinnell Library's Friends get together once a month to plan 
+ fun and worthwhile activities that support the library and its programs. 
+ New members always welcome!
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-15868600
+URL:https://grinnell-library.libcal.com/event/15868600
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261204T150000Z
+DTEND:20261204T153000Z
+DTSTAMP:20261204T000000Z
+SUMMARY:Storytime with Mrs. A
+DESCRIPTION:Join Mrs. A for a weekly story and craft. Ages 2-5.
+LOCATION:Children's Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857188
+URL:https://grinnell-library.libcal.com/event/17857188
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261204T160000Z
+DTEND:20261204T190000Z
+DTSTAMP:20261204T000000Z
+SUMMARY:Dutchess County Office for the Aging HICAP
+DESCRIPTION:Dutchess County Office for the Aging’s Health Insurance 
+ Information Counseling Assistance Program (HIICAP) works with Medicare 
+ beneficiaries to educate them about the Medicare Program\, Medigap 
+ policies\, Medicaid\, Medicare Advantage Plans\, Low-Income Subsidy 
+ Programs\, and other health insurance programs that are available in New 
+ York State. HIICAP counselors are available for individual counseling 
+ sessions to offer unbiased\, non-sales-oriented information to help 
+ beneficiaries make educated choices about their Medicare coverage. By 
+ appointment only. To schedule\, contact OFA HIICAP at 845-486-2566.\n\n
+LOCATION:Fiction Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17617925
+URL:https://grinnell-library.libcal.com/event/17617925
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261205T150000Z
+DTEND:20261205T170000Z
+DTSTAMP:20261205T000000Z
+SUMMARY:Coloring Club
+DESCRIPTION:Drop-in for fun coloring\, doodling\, and drawing. All ages 
+ welcome!
+LOCATION:Children's Room
+ORGANIZER;CN="Nancy Wendel":MAILTO:events@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17856931
+URL:https://grinnell-library.libcal.com/event/17856931
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261205T190000Z
+DTEND:20261205T210000Z
+DTSTAMP:20261205T000000Z
+SUMMARY:Lego Club
+DESCRIPTION:Drop-in at the Children's Room and have your creation be put on 
+ display. All ages.
+LOCATION:Children's Room
+ORGANIZER;CN="Nancy Wendel":MAILTO:events@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857107
+URL:https://grinnell-library.libcal.com/event/17857107
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261206T183000Z
+DTEND:20261206T190000Z
+DTSTAMP:20261206T000000Z
+SUMMARY:Teen Library Council
+DESCRIPTION:Suggest future teen programs\, events\, and more! Ages 14-18.
+LOCATION:Community Room
+ORGANIZER;CN="Jennifer Thompson":MAILTO:jthompson@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857339
+URL:https://grinnell-library.libcal.com/event/17857339
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261207T150000Z
+DTEND:20261207T153000Z
+DTSTAMP:20261207T000000Z
+SUMMARY:Storytime with Mrs. A
+DESCRIPTION:Join Mrs. A for a weekly story and craft. Ages 2-5.
+LOCATION:Children's Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857189
+URL:https://grinnell-library.libcal.com/event/17857189
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261207T160000Z
+DTEND:20261207T190000Z
+DTSTAMP:20261207T000000Z
+SUMMARY:Dutchess County Office for the Aging HICAP
+DESCRIPTION:Dutchess County Office for the Aging’s Health Insurance 
+ Information Counseling Assistance Program (HIICAP) works with Medicare 
+ beneficiaries to educate them about the Medicare Program\, Medigap 
+ policies\, Medicaid\, Medicare Advantage Plans\, Low-Income Subsidy 
+ Programs\, and other health insurance programs that are available in New 
+ York State. HIICAP counselors are available for individual counseling 
+ sessions to offer unbiased\, non-sales-oriented information to help 
+ beneficiaries make educated choices about their Medicare coverage. By 
+ appointment only. To schedule\, contact OFA HIICAP at 845-486-2566.\n\n
+LOCATION:Fiction Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17617967
+URL:https://grinnell-library.libcal.com/event/17617967
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261207T210000Z
+DTEND:20261207T223000Z
+DTSTAMP:20261207T000000Z
+SUMMARY:Watercolor Workshop
+DESCRIPTION:Join local artist and educator Judith Campanaro for a 
+ watercolor workshop! Discover new techniques and methods to broaden your 
+ skill set and assist you in creating your own distinctive style. Each month 
+ will feature a different project.  All supplies are included. No previous 
+ experience is required. Register in-person\, by phone\, or online.\n
+LOCATION:Community Room
+ORGANIZER;CN="Kristen Campbell":MAILTO:director@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17897616
+URL:https://grinnell-library.libcal.com/event/17897616
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261207T230000Z
+DTEND:20261208T000000Z
+DTSTAMP:20261207T000000Z
+SUMMARY:DCLA Virtual Program Series: Cornelius Vanderbilt: First Gilded Age Tycoon
+DESCRIPTION:Learn about Cornelius Vanderbilt\, from 16-year-old ferry 
+ operator to big-time Gilded Age tycoon and robber baron. His tiny ferry 
+ business would grow into a massive steamship company as Vanderbilt drove 
+ his competitors out of business. He went on to build a railroad empire from 
+ New York to Chicago and the first Grand Central Station at 42 Street. 
+ During the Gilded Age\, the Vanderbilts built huge mansions and hosted 
+ grand parties.  Find out what happened to his fortune. Presented by Rick 
+ Feingold. Please note: this is an online program. To register\, click HERE.
+LOCATION:Online
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17772300
+URL:https://grinnell-library.libcal.com/event/17772300
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261208T150000Z
+DTEND:20261208T154500Z
+DTSTAMP:20261208T000000Z
+SUMMARY:Toddler & Pre-K Storytime
+DESCRIPTION:Join Miss Molly for stories\, music\, and play. 18 months - 5 
+ years old.
+LOCATION:Community Room
+ORGANIZER;CN="Molly Stevens":MAILTO:mstevens@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857874
+URL:https://grinnell-library.libcal.com/event/17857874
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261208T160000Z
+DTEND:20261208T164500Z
+DTSTAMP:20261208T000000Z
+SUMMARY:Toddler & Pre-K Storytime
+DESCRIPTION:Join Miss Molly for stories\, music\, and play. 18 months - 5 
+ years old.
+LOCATION:Community Room
+ORGANIZER;CN="Molly Stevens":MAILTO:mstevens@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857834
+URL:https://grinnell-library.libcal.com/event/17857834
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261208T223000Z
+DTEND:20261208T233000Z
+DTSTAMP:20261208T000000Z
+SUMMARY:Chocolate Creations: Holiday Cheer
+DESCRIPTION:Come and create delicious holiday themed chocolate bites. Ages 
+ 11-18.
+LOCATION:Community Room
+ORGANIZER;CN="Jennifer Thompson":MAILTO:jthompson@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857603
+URL:https://grinnell-library.libcal.com/event/17857603
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261209T150000Z
+DTEND:20261209T154500Z
+DTSTAMP:20261209T000000Z
+SUMMARY:Babies & Books
+DESCRIPTION:Join Miss Molly for stories\, music\, and play.
+LOCATION:Community Room
+ORGANIZER;CN="Molly Stevens":MAILTO:mstevens@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17856916
+URL:https://grinnell-library.libcal.com/event/17856916
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261209T160000Z
+DTEND:20261209T164500Z
+DTSTAMP:20261209T000000Z
+SUMMARY:Toddler & Pre-K Storytime
+DESCRIPTION:Join Miss Molly for stories\, music\, and play. 18 months - 5 
+ years old.
+LOCATION:Community Room
+ORGANIZER;CN="Molly Stevens":MAILTO:mstevens@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857835
+URL:https://grinnell-library.libcal.com/event/17857835
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261209T200000Z
+DTEND:20261209T204500Z
+DTSTAMP:20261209T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-16763982
+URL:https://grinnell-library.libcal.com/event/16763982
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261209T233000Z
+DTEND:20261210T003000Z
+DTSTAMP:20261209T000000Z
+SUMMARY:Readers Rendezvous
+DESCRIPTION:We will be discussing Bright Lights\, Big Christmas by Mary Kay 
+ Andrews. This adult book club meets monthly.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-15279644
+URL:https://grinnell-library.libcal.com/event/15279644
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261210T160000Z
+DTEND:20261210T164500Z
+DTSTAMP:20261210T000000Z
+SUMMARY:Play-Doh Playtime
+DESCRIPTION:Join us for fun with Play-Doh! Ages 3 .
+LOCATION:Community Room
+ORGANIZER;CN="Molly Stevens":MAILTO:mstevens@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857539
+URL:https://grinnell-library.libcal.com/event/17857539
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261210T190000Z
+DTEND:20261210T203000Z
+DTSTAMP:20261210T000000Z
+SUMMARY:Brain Games
+DESCRIPTION:Join us as we keep our minds active playing word games\, 
+ solving math challenges\, and meeting new friends.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17405780
+URL:https://grinnell-library.libcal.com/event/17405780
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261211T150000Z
+DTEND:20261211T153000Z
+DTSTAMP:20261211T000000Z
+SUMMARY:Storytime with Mrs. A
+DESCRIPTION:Join Mrs. A for a weekly story and craft. Ages 2-5.
+LOCATION:Children's Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857190
+URL:https://grinnell-library.libcal.com/event/17857190
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261211T150000Z
+DTEND:20261211T154500Z
+DTSTAMP:20261211T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-16764015
+URL:https://grinnell-library.libcal.com/event/16764015
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261211T200000Z
+DTEND:20261211T204500Z
+DTSTAMP:20261211T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-16764044
+URL:https://grinnell-library.libcal.com/event/16764044
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261212T170000Z
+DTEND:20261212T183000Z
+DTSTAMP:20261212T000000Z
+SUMMARY:Let's Paint
+DESCRIPTION:Create an acrylic painting with step by step instruction by 
+ local artist Judith Campanaro. All supplies are included. No previous 
+ experience is required. Register in-person\, by phone\, or online.
+LOCATION:Community Room
+ORGANIZER;CN="Kristen Campbell":MAILTO:director@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17897687
+URL:https://grinnell-library.libcal.com/event/17897687
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261213T190000Z
+DTEND:20261213T193000Z
+DTSTAMP:20261213T000000Z
+SUMMARY:Sunday Storytime
+DESCRIPTION:Spend time with Mrs. A for a fun story and craft activity. 
+ Second and fourth Sundays of the month. Ages 2-5.
+LOCATION:Children's Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857219
+URL:https://grinnell-library.libcal.com/event/17857219
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261214T150000Z
+DTEND:20261214T153000Z
+DTSTAMP:20261214T000000Z
+SUMMARY:Storytime with Mrs. A
+DESCRIPTION:Join Mrs. A for a weekly story and craft. Ages 2-5.
+LOCATION:Children's Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857191
+URL:https://grinnell-library.libcal.com/event/17857191
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261215T150000Z
+DTEND:20261215T154500Z
+DTSTAMP:20261215T000000Z
+SUMMARY:Toddler & Pre-K Storytime
+DESCRIPTION:Join Miss Molly for stories\, music\, and play. 18 months - 5 
+ years old.
+LOCATION:Community Room
+ORGANIZER;CN="Molly Stevens":MAILTO:mstevens@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857875
+URL:https://grinnell-library.libcal.com/event/17857875
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261215T160000Z
+DTEND:20261215T164500Z
+DTSTAMP:20261215T000000Z
+SUMMARY:Toddler & Pre-K Storytime
+DESCRIPTION:Join Miss Molly for stories\, music\, and play. 18 months - 5 
+ years old.
+LOCATION:Community Room
+ORGANIZER;CN="Molly Stevens":MAILTO:mstevens@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857836
+URL:https://grinnell-library.libcal.com/event/17857836
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261216T150000Z
+DTEND:20261216T154500Z
+DTSTAMP:20261216T000000Z
+SUMMARY:Babies & Books
+DESCRIPTION:Join Miss Molly for stories\, music\, and play.
+LOCATION:Community Room
+ORGANIZER;CN="Molly Stevens":MAILTO:mstevens@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17856918
+URL:https://grinnell-library.libcal.com/event/17856918
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261216T160000Z
+DTEND:20261216T164500Z
+DTSTAMP:20261216T000000Z
+SUMMARY:Toddler & Pre-K Storytime
+DESCRIPTION:Join Miss Molly for stories\, music\, and play. 18 months - 5 
+ years old.
+LOCATION:Community Room
+ORGANIZER;CN="Molly Stevens":MAILTO:mstevens@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857837
+URL:https://grinnell-library.libcal.com/event/17857837
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261216T190000Z
+DTEND:20261216T194500Z
+DTSTAMP:20261216T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-18139111
+URL:https://grinnell-library.libcal.com/event/18139111
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261216T200000Z
+DTEND:20261216T204500Z
+DTSTAMP:20261216T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-16763983
+URL:https://grinnell-library.libcal.com/event/16763983
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261217T000000Z
+DTEND:20261217T010000Z
+DTSTAMP:20261216T000000Z
+SUMMARY:Grinnell Library District Board Meeting
+DESCRIPTION:Grinnell Library District Board Meeting. Open to the public.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-15693046
+URL:https://grinnell-library.libcal.com/event/15693046
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261217T160000Z
+DTEND:20261217T164500Z
+DTSTAMP:20261217T000000Z
+SUMMARY:Play-Doh Playtime
+DESCRIPTION:Join us for fun with Play-Doh! Ages 3 .
+LOCATION:Community Room
+ORGANIZER;CN="Molly Stevens":MAILTO:mstevens@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857540
+URL:https://grinnell-library.libcal.com/event/17857540
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261217T190000Z
+DTEND:20261217T203000Z
+DTSTAMP:20261217T000000Z
+SUMMARY:Brain Games
+DESCRIPTION:Join us as we keep our minds active playing word games\, 
+ solving math challenges\, and meeting new friends.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17405781
+URL:https://grinnell-library.libcal.com/event/17405781
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261217T223000Z
+DTEND:20261217T233000Z
+DTSTAMP:20261217T000000Z
+SUMMARY:Teen Crafts
+DESCRIPTION:Crafts for teens. November: Fabric Pumpkins on Wood. December: 
+ Mason Jar Snowman. Ages 11-17.
+LOCATION:Community Room
+ORGANIZER;CN="Jennifer Thompson":MAILTO:jthompson@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857273
+URL:https://grinnell-library.libcal.com/event/17857273
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261218T150000Z
+DTEND:20261218T153000Z
+DTSTAMP:20261218T000000Z
+SUMMARY:Storytime with Mrs. A
+DESCRIPTION:Join Mrs. A for a weekly story and craft. Ages 2-5.
+LOCATION:Children's Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857192
+URL:https://grinnell-library.libcal.com/event/17857192
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261219T150000Z
+DTEND:20261219T160000Z
+DTSTAMP:20261219T000000Z
+SUMMARY:Winter Carnival
+DESCRIPTION:Join us for music\, food\, and games! Hosted by the Teen 
+ Library Council. Kids of all ages.
+LOCATION:Community Room
+ORGANIZER;CN="Jennifer Thompson":MAILTO:jthompson@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857517
+URL:https://grinnell-library.libcal.com/event/17857517
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261221T230000Z
+DTEND:20261222T000000Z
+DTSTAMP:20261221T000000Z
+SUMMARY:Maker Monday
+DESCRIPTION:Join fellow crafters for crafts and conversation. November: 
+ Circle Weaving. December: Mop Santa. All materials provided. Adults of all 
+ ages. Registration required.
+LOCATION:Community Room
+ORGANIZER;CN="Lori Garcia":MAILTO:lgarcia@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857160
+URL:https://grinnell-library.libcal.com/event/17857160
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261222T150000Z
+DTEND:20261222T154500Z
+DTSTAMP:20261222T000000Z
+SUMMARY:Toddler & Pre-K Storytime
+DESCRIPTION:Join Miss Molly for stories\, music\, and play. 18 months - 5 
+ years old.
+LOCATION:Community Room
+ORGANIZER;CN="Molly Stevens":MAILTO:mstevens@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857876
+URL:https://grinnell-library.libcal.com/event/17857876
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261222T160000Z
+DTEND:20261222T164500Z
+DTSTAMP:20261222T000000Z
+SUMMARY:Toddler & Pre-K Storytime
+DESCRIPTION:Join Miss Molly for stories\, music\, and play. 18 months - 5 
+ years old.
+LOCATION:Community Room
+ORGANIZER;CN="Molly Stevens":MAILTO:mstevens@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857838
+URL:https://grinnell-library.libcal.com/event/17857838
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261222T223000Z
+DTEND:20261222T233000Z
+DTSTAMP:20261222T000000Z
+SUMMARY:Gingerbread House Decorating Contest
+DESCRIPTION:Gingerbread house decorating contest. Ages 11-17.
+LOCATION:Community Room
+ORGANIZER;CN="Jennifer Thompson":MAILTO:jthompson@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857675
+URL:https://grinnell-library.libcal.com/event/17857675
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261223T150000Z
+DTEND:20261223T154500Z
+DTSTAMP:20261223T000000Z
+SUMMARY:Babies & Books
+DESCRIPTION:Join Miss Molly for stories\, music\, and play.
+LOCATION:Community Room
+ORGANIZER;CN="Molly Stevens":MAILTO:mstevens@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17856919
+URL:https://grinnell-library.libcal.com/event/17856919
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261223T160000Z
+DTEND:20261223T164500Z
+DTSTAMP:20261223T000000Z
+SUMMARY:Toddler & Pre-K Storytime
+DESCRIPTION:Join Miss Molly for stories\, music\, and play. 18 months - 5 
+ years old.
+LOCATION:Community Room
+ORGANIZER;CN="Molly Stevens":MAILTO:mstevens@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857839
+URL:https://grinnell-library.libcal.com/event/17857839
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+DTSTAMP:20261224T000000Z
+SUMMARY:Library Closed
+DESCRIPTION:Library closed
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-15693012
+URL:https://grinnell-library.libcal.com/event/15693012
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+DTSTAMP:20261231T000000Z
+SUMMARY:Library Closing at 2pm
+DESCRIPTION:Library closing at 2pm
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-15693022
+URL:https://grinnell-library.libcal.com/event/15693022
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261231T160000Z
+DTEND:20261231T180000Z
+DTSTAMP:20261231T000000Z
+SUMMARY:Noon Year's Eve Party
+DESCRIPTION:Ring in the new year early with a kid friendly celebration with 
+ crafts\, games\, food\, and fun! Kids of all ages.
+LOCATION:Community Room
+ORGANIZER;CN="Jennifer Thompson":MAILTO:jthompson@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857475
+URL:https://grinnell-library.libcal.com/event/17857475
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+DTSTAMP:20270101T000000Z
+SUMMARY:Library Closed
+DESCRIPTION:Library closed
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857949
+URL:https://grinnell-library.libcal.com/event/17857949
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270104T160000Z
+DTEND:20270104T190000Z
+DTSTAMP:20270104T000000Z
+SUMMARY:Dutchess County Office for the Aging HICAP
+DESCRIPTION:Dutchess County Office for the Aging’s Health Insurance 
+ Information Counseling Assistance Program (HIICAP) works with Medicare 
+ beneficiaries to educate them about the Medicare Program\, Medigap 
+ policies\, Medicaid\, Medicare Advantage Plans\, Low-Income Subsidy 
+ Programs\, and other health insurance programs that are available in New 
+ York State. HIICAP counselors are available for individual counseling 
+ sessions to offer unbiased\, non-sales-oriented information to help 
+ beneficiaries make educated choices about their Medicare coverage. By 
+ appointment only. To schedule\, contact OFA HIICAP at 845-486-2566.\n\n
+LOCATION:Fiction Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-18132730
+URL:https://grinnell-library.libcal.com/event/18132730
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270106T200000Z
+DTEND:20270106T204500Z
+DTSTAMP:20270106T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858154
+URL:https://grinnell-library.libcal.com/event/17858154
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270108T150000Z
+DTEND:20270108T154500Z
+DTSTAMP:20270108T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858239
+URL:https://grinnell-library.libcal.com/event/17858239
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270108T200000Z
+DTEND:20270108T204500Z
+DTSTAMP:20270108T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858155
+URL:https://grinnell-library.libcal.com/event/17858155
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270111T160000Z
+DTEND:20270111T190000Z
+DTSTAMP:20270111T000000Z
+SUMMARY:Dutchess County Office for the Aging HICAP
+DESCRIPTION:Dutchess County Office for the Aging’s Health Insurance 
+ Information Counseling Assistance Program (HIICAP) works with Medicare 
+ beneficiaries to educate them about the Medicare Program\, Medigap 
+ policies\, Medicaid\, Medicare Advantage Plans\, Low-Income Subsidy 
+ Programs\, and other health insurance programs that are available in New 
+ York State. HIICAP counselors are available for individual counseling 
+ sessions to offer unbiased\, non-sales-oriented information to help 
+ beneficiaries make educated choices about their Medicare coverage. By 
+ appointment only. To schedule\, contact OFA HIICAP at 845-486-2566.\n\n
+LOCATION:Fiction Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-18132731
+URL:https://grinnell-library.libcal.com/event/18132731
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270113T200000Z
+DTEND:20270113T204500Z
+DTSTAMP:20270113T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858156
+URL:https://grinnell-library.libcal.com/event/17858156
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270114T230000Z
+DTEND:20270115T004500Z
+DTSTAMP:20270114T000000Z
+SUMMARY:STRAY
+DESCRIPTION:Community Room reservation.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-18003652
+URL:https://grinnell-library.libcal.com/event/18003652
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270115T150000Z
+DTEND:20270115T154500Z
+DTSTAMP:20270115T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858240
+URL:https://grinnell-library.libcal.com/event/17858240
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270115T200000Z
+DTEND:20270115T204500Z
+DTSTAMP:20270115T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858157
+URL:https://grinnell-library.libcal.com/event/17858157
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270118T160000Z
+DTEND:20270118T190000Z
+DTSTAMP:20270118T000000Z
+SUMMARY:Dutchess County Office for the Aging HICAP
+DESCRIPTION:Dutchess County Office for the Aging’s Health Insurance 
+ Information Counseling Assistance Program (HIICAP) works with Medicare 
+ beneficiaries to educate them about the Medicare Program\, Medigap 
+ policies\, Medicaid\, Medicare Advantage Plans\, Low-Income Subsidy 
+ Programs\, and other health insurance programs that are available in New 
+ York State. HIICAP counselors are available for individual counseling 
+ sessions to offer unbiased\, non-sales-oriented information to help 
+ beneficiaries make educated choices about their Medicare coverage. By 
+ appointment only. To schedule\, contact OFA HIICAP at 845-486-2566.\n\n
+LOCATION:Fiction Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-18132732
+URL:https://grinnell-library.libcal.com/event/18132732
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270120T200000Z
+DTEND:20270120T204500Z
+DTSTAMP:20270120T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858158
+URL:https://grinnell-library.libcal.com/event/17858158
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270122T150000Z
+DTEND:20270122T154500Z
+DTSTAMP:20270122T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858241
+URL:https://grinnell-library.libcal.com/event/17858241
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270122T200000Z
+DTEND:20270122T204500Z
+DTSTAMP:20270122T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858159
+URL:https://grinnell-library.libcal.com/event/17858159
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270125T160000Z
+DTEND:20270125T190000Z
+DTSTAMP:20270125T000000Z
+SUMMARY:Dutchess County Office for the Aging HICAP
+DESCRIPTION:Dutchess County Office for the Aging’s Health Insurance 
+ Information Counseling Assistance Program (HIICAP) works with Medicare 
+ beneficiaries to educate them about the Medicare Program\, Medigap 
+ policies\, Medicaid\, Medicare Advantage Plans\, Low-Income Subsidy 
+ Programs\, and other health insurance programs that are available in New 
+ York State. HIICAP counselors are available for individual counseling 
+ sessions to offer unbiased\, non-sales-oriented information to help 
+ beneficiaries make educated choices about their Medicare coverage. By 
+ appointment only. To schedule\, contact OFA HIICAP at 845-486-2566.\n\n
+LOCATION:Fiction Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-18132733
+URL:https://grinnell-library.libcal.com/event/18132733
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270127T200000Z
+DTEND:20270127T204500Z
+DTSTAMP:20270127T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858160
+URL:https://grinnell-library.libcal.com/event/17858160
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270129T150000Z
+DTEND:20270129T154500Z
+DTSTAMP:20270129T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858242
+URL:https://grinnell-library.libcal.com/event/17858242
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270129T200000Z
+DTEND:20270129T204500Z
+DTSTAMP:20270129T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858161
+URL:https://grinnell-library.libcal.com/event/17858161
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270203T200000Z
+DTEND:20270203T204500Z
+DTSTAMP:20270203T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858162
+URL:https://grinnell-library.libcal.com/event/17858162
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270205T150000Z
+DTEND:20270205T154500Z
+DTSTAMP:20270205T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858243
+URL:https://grinnell-library.libcal.com/event/17858243
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270205T200000Z
+DTEND:20270205T204500Z
+DTSTAMP:20270205T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858163
+URL:https://grinnell-library.libcal.com/event/17858163
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270210T200000Z
+DTEND:20270210T204500Z
+DTSTAMP:20270210T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858164
+URL:https://grinnell-library.libcal.com/event/17858164
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270212T150000Z
+DTEND:20270212T154500Z
+DTSTAMP:20270212T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858244
+URL:https://grinnell-library.libcal.com/event/17858244
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270217T200000Z
+DTEND:20270217T204500Z
+DTSTAMP:20270217T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858166
+URL:https://grinnell-library.libcal.com/event/17858166
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270219T150000Z
+DTEND:20270219T154500Z
+DTSTAMP:20270219T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858245
+URL:https://grinnell-library.libcal.com/event/17858245
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270219T200000Z
+DTEND:20270219T204500Z
+DTSTAMP:20270219T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858167
+URL:https://grinnell-library.libcal.com/event/17858167
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270224T200000Z
+DTEND:20270224T204500Z
+DTSTAMP:20270224T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858168
+URL:https://grinnell-library.libcal.com/event/17858168
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270226T150000Z
+DTEND:20270226T154500Z
+DTSTAMP:20270226T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858246
+URL:https://grinnell-library.libcal.com/event/17858246
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270226T200000Z
+DTEND:20270226T204500Z
+DTSTAMP:20270226T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858169
+URL:https://grinnell-library.libcal.com/event/17858169
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270303T200000Z
+DTEND:20270303T204500Z
+DTSTAMP:20270303T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858170
+URL:https://grinnell-library.libcal.com/event/17858170
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270305T150000Z
+DTEND:20270305T154500Z
+DTSTAMP:20270305T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858247
+URL:https://grinnell-library.libcal.com/event/17858247
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270305T200000Z
+DTEND:20270305T204500Z
+DTSTAMP:20270305T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858171
+URL:https://grinnell-library.libcal.com/event/17858171
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270310T200000Z
+DTEND:20270310T204500Z
+DTSTAMP:20270310T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858172
+URL:https://grinnell-library.libcal.com/event/17858172
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270312T150000Z
+DTEND:20270312T154500Z
+DTSTAMP:20270312T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858248
+URL:https://grinnell-library.libcal.com/event/17858248
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270312T200000Z
+DTEND:20270312T204500Z
+DTSTAMP:20270312T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858173
+URL:https://grinnell-library.libcal.com/event/17858173
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270317T190000Z
+DTEND:20270317T194500Z
+DTSTAMP:20270317T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858174
+URL:https://grinnell-library.libcal.com/event/17858174
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270319T140000Z
+DTEND:20270319T144500Z
+DTSTAMP:20270319T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858249
+URL:https://grinnell-library.libcal.com/event/17858249
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270319T190000Z
+DTEND:20270319T194500Z
+DTSTAMP:20270319T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858175
+URL:https://grinnell-library.libcal.com/event/17858175
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270324T190000Z
+DTEND:20270324T194500Z
+DTSTAMP:20270324T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858176
+URL:https://grinnell-library.libcal.com/event/17858176
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270326T140000Z
+DTEND:20270326T144500Z
+DTSTAMP:20270326T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858250
+URL:https://grinnell-library.libcal.com/event/17858250
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270326T190000Z
+DTEND:20270326T194500Z
+DTSTAMP:20270326T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858177
+URL:https://grinnell-library.libcal.com/event/17858177
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+DTSTAMP:20270328T000000Z
+SUMMARY:Library Closed
+DESCRIPTION:Library closed
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857960
+URL:https://grinnell-library.libcal.com/event/17857960
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270331T190000Z
+DTEND:20270331T194500Z
+DTSTAMP:20270331T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858178
+URL:https://grinnell-library.libcal.com/event/17858178
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270402T140000Z
+DTEND:20270402T144500Z
+DTSTAMP:20270402T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858251
+URL:https://grinnell-library.libcal.com/event/17858251
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270402T190000Z
+DTEND:20270402T194500Z
+DTSTAMP:20270402T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858179
+URL:https://grinnell-library.libcal.com/event/17858179
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270407T190000Z
+DTEND:20270407T194500Z
+DTSTAMP:20270407T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858180
+URL:https://grinnell-library.libcal.com/event/17858180
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270409T140000Z
+DTEND:20270409T144500Z
+DTSTAMP:20270409T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858252
+URL:https://grinnell-library.libcal.com/event/17858252
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270409T190000Z
+DTEND:20270409T194500Z
+DTSTAMP:20270409T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858181
+URL:https://grinnell-library.libcal.com/event/17858181
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270414T190000Z
+DTEND:20270414T194500Z
+DTSTAMP:20270414T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858182
+URL:https://grinnell-library.libcal.com/event/17858182
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270416T140000Z
+DTEND:20270416T144500Z
+DTSTAMP:20270416T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858253
+URL:https://grinnell-library.libcal.com/event/17858253
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270416T190000Z
+DTEND:20270416T194500Z
+DTSTAMP:20270416T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858183
+URL:https://grinnell-library.libcal.com/event/17858183
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270421T190000Z
+DTEND:20270421T194500Z
+DTSTAMP:20270421T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858184
+URL:https://grinnell-library.libcal.com/event/17858184
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270423T140000Z
+DTEND:20270423T144500Z
+DTSTAMP:20270423T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858254
+URL:https://grinnell-library.libcal.com/event/17858254
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270423T190000Z
+DTEND:20270423T194500Z
+DTSTAMP:20270423T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858185
+URL:https://grinnell-library.libcal.com/event/17858185
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270428T190000Z
+DTEND:20270428T194500Z
+DTSTAMP:20270428T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858186
+URL:https://grinnell-library.libcal.com/event/17858186
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270430T140000Z
+DTEND:20270430T144500Z
+DTSTAMP:20270430T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858255
+URL:https://grinnell-library.libcal.com/event/17858255
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270430T190000Z
+DTEND:20270430T194500Z
+DTSTAMP:20270430T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858187
+URL:https://grinnell-library.libcal.com/event/17858187
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270505T190000Z
+DTEND:20270505T194500Z
+DTSTAMP:20270505T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858188
+URL:https://grinnell-library.libcal.com/event/17858188
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270507T140000Z
+DTEND:20270507T144500Z
+DTSTAMP:20270507T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858256
+URL:https://grinnell-library.libcal.com/event/17858256
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270507T190000Z
+DTEND:20270507T194500Z
+DTSTAMP:20270507T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858189
+URL:https://grinnell-library.libcal.com/event/17858189
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270512T190000Z
+DTEND:20270512T194500Z
+DTSTAMP:20270512T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858190
+URL:https://grinnell-library.libcal.com/event/17858190
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270514T140000Z
+DTEND:20270514T144500Z
+DTSTAMP:20270514T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858257
+URL:https://grinnell-library.libcal.com/event/17858257
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270514T190000Z
+DTEND:20270514T194500Z
+DTSTAMP:20270514T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858191
+URL:https://grinnell-library.libcal.com/event/17858191
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270519T190000Z
+DTEND:20270519T194500Z
+DTSTAMP:20270519T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858192
+URL:https://grinnell-library.libcal.com/event/17858192
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270521T140000Z
+DTEND:20270521T144500Z
+DTSTAMP:20270521T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858258
+URL:https://grinnell-library.libcal.com/event/17858258
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270521T190000Z
+DTEND:20270521T194500Z
+DTSTAMP:20270521T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858193
+URL:https://grinnell-library.libcal.com/event/17858193
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270526T190000Z
+DTEND:20270526T194500Z
+DTSTAMP:20270526T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858194
+URL:https://grinnell-library.libcal.com/event/17858194
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270528T140000Z
+DTEND:20270528T144500Z
+DTSTAMP:20270528T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858259
+URL:https://grinnell-library.libcal.com/event/17858259
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270528T190000Z
+DTEND:20270528T194500Z
+DTSTAMP:20270528T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858195
+URL:https://grinnell-library.libcal.com/event/17858195
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270531
+DTEND;VALUE=DATE:20270601
+DTSTAMP:20270531T000000Z
+SUMMARY:Library Closed
+DESCRIPTION:Library closed
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17857987
+URL:https://grinnell-library.libcal.com/event/17857987
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270602T190000Z
+DTEND:20270602T194500Z
+DTSTAMP:20270602T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858196
+URL:https://grinnell-library.libcal.com/event/17858196
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270604T140000Z
+DTEND:20270604T144500Z
+DTSTAMP:20270604T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858260
+URL:https://grinnell-library.libcal.com/event/17858260
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270604T190000Z
+DTEND:20270604T194500Z
+DTSTAMP:20270604T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858197
+URL:https://grinnell-library.libcal.com/event/17858197
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270609T190000Z
+DTEND:20270609T194500Z
+DTSTAMP:20270609T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858198
+URL:https://grinnell-library.libcal.com/event/17858198
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270611T140000Z
+DTEND:20270611T144500Z
+DTSTAMP:20270611T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858261
+URL:https://grinnell-library.libcal.com/event/17858261
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270611T190000Z
+DTEND:20270611T194500Z
+DTSTAMP:20270611T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858199
+URL:https://grinnell-library.libcal.com/event/17858199
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270616T190000Z
+DTEND:20270616T194500Z
+DTSTAMP:20270616T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858200
+URL:https://grinnell-library.libcal.com/event/17858200
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270618T140000Z
+DTEND:20270618T144500Z
+DTSTAMP:20270618T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858262
+URL:https://grinnell-library.libcal.com/event/17858262
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270618T190000Z
+DTEND:20270618T194500Z
+DTSTAMP:20270618T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858201
+URL:https://grinnell-library.libcal.com/event/17858201
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270623T190000Z
+DTEND:20270623T194500Z
+DTSTAMP:20270623T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858202
+URL:https://grinnell-library.libcal.com/event/17858202
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270625T140000Z
+DTEND:20270625T144500Z
+DTSTAMP:20270625T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858263
+URL:https://grinnell-library.libcal.com/event/17858263
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270625T190000Z
+DTEND:20270625T194500Z
+DTSTAMP:20270625T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858203
+URL:https://grinnell-library.libcal.com/event/17858203
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270627
+DTEND;VALUE=DATE:20270628
+DTSTAMP:20270627T000000Z
+SUMMARY:Library Closed
+DESCRIPTION:Library closed
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858083
+URL:https://grinnell-library.libcal.com/event/17858083
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270630T190000Z
+DTEND:20270630T194500Z
+DTSTAMP:20270630T000000Z
+SUMMARY:Tech Tutor
+DESCRIPTION:Sign up for one-on-one tech help.
+LOCATION:Community Room
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858204
+URL:https://grinnell-library.libcal.com/event/17858204
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270705
+DTEND;VALUE=DATE:20270706
+DTSTAMP:20270705T000000Z
+SUMMARY:Library Closed
+DESCRIPTION:Library closed
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858002
+URL:https://grinnell-library.libcal.com/event/17858002
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270905
+DTEND;VALUE=DATE:20270906
+DTSTAMP:20270905T000000Z
+SUMMARY:Library Closed
+DESCRIPTION:Library closed
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858014
+URL:https://grinnell-library.libcal.com/event/17858014
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20271124
+DTEND;VALUE=DATE:20271125
+DTSTAMP:20271124T000000Z
+SUMMARY:Library Closing at 2pm
+DESCRIPTION:Library closing at 2pm
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858027
+URL:https://grinnell-library.libcal.com/event/17858027
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20271125
+DTEND;VALUE=DATE:20271126
+DTSTAMP:20271125T000000Z
+SUMMARY:Library Closed
+DESCRIPTION:Library closed
+ORGANIZER;CN="Rachael Jelley":MAILTO:rjelley@grinnell-library.org
+CATEGORIES:
+UID:LibCal-21750-17858025
+URL:https://grinnell-library.libcal.com/event/17858025
+END:VEVENT
+
+END:VCALENDAR

@@ -47,3 +47,19 @@ export function matchesCategories(categories: string[], wanted: string[] | undef
   const have = new Set(categories.map((c) => c.trim().toLowerCase()));
   return wanted.some((w) => have.has(w.trim().toLowerCase()));
 }
+
+/**
+ * Library feeds often name only the room ("Community Room"). When the source has a default
+ * venue, the room is kept in front of the library's name and the library's address is used.
+ */
+export function applyRoomVenue(event: EventInput, source: SourceConfig): EventInput {
+  const venue = source.default_venue;
+  if (!venue?.name) return applyDefaultVenue(event, source);
+  if (event.address) return event;
+  if (!event.venue_name) return applyDefaultVenue(event, source);
+  if (/online|virtual|zoom/i.test(event.venue_name)) return event;
+  const room = event.venue_name.includes(venue.name)
+    ? event.venue_name
+    : `${event.venue_name}, ${venue.name}`;
+  return { ...event, venue_name: room, address: venue.address, town: event.town ?? venue.town };
+}

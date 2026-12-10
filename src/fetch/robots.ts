@@ -4,6 +4,8 @@
  */
 export interface RobotsRules {
   allows(pathAndQuery: string): boolean;
+  /** Seconds the site asks crawlers to wait between requests, or null when it doesn't say. */
+  crawlDelaySeconds: number | null;
 }
 
 interface Rule {
@@ -12,8 +14,8 @@ interface Rule {
 }
 
 export function parseRobots(text: string, agentToken: string): RobotsRules {
-  const groups: { agents: string[]; rules: Rule[] }[] = [];
-  let current: { agents: string[]; rules: Rule[] } | null = null;
+  const groups: { agents: string[]; rules: Rule[]; delay: number | null }[] = [];
+  let current: { agents: string[]; rules: Rule[]; delay: number | null } | null = null;
   let lastWasAgent = false;
 
   for (const raw of text.split(/\r?\n/)) {
@@ -25,7 +27,7 @@ export function parseRobots(text: string, agentToken: string): RobotsRules {
     const value = line.slice(idx + 1).trim();
     if (field === "user-agent") {
       if (!current || !lastWasAgent) {
-        current = { agents: [], rules: [] };
+        current = { agents: [], rules: [], delay: null };
         groups.push(current);
       }
       current.agents.push(value.toLowerCase());
@@ -36,6 +38,10 @@ export function parseRobots(text: string, agentToken: string): RobotsRules {
       // An empty Disallow means "allow everything" and adds no rule.
       if (value === "") continue;
       current.rules.push({ allow: field === "allow", pattern: value });
+    } else if (field === "crawl-delay") {
+      lastWasAgent = false;
+      const seconds = Number(value);
+      if (current && Number.isFinite(seconds) && seconds > 0) current.delay = seconds;
     } else {
       lastWasAgent = false;
     }
@@ -45,8 +51,12 @@ export function parseRobots(text: string, agentToken: string): RobotsRules {
   const mine = groups.filter((g) => g.agents.some((a) => a !== "*" && token.includes(a)));
   const chosen = mine.length > 0 ? mine : groups.filter((g) => g.agents.includes("*"));
   const rules = chosen.flatMap((g) => g.rules);
+  const delays = chosen.map((g) => g.delay).filter((d): d is number => d !== null);
+  // A site asking for more than a minute between requests is capped, so a sync still finishes.
+  const crawlDelaySeconds = delays.length > 0 ? Math.min(Math.max(...delays), 60) : null;
 
   return {
+    crawlDelaySeconds,
     allows(pathAndQuery: string): boolean {
       let best: Rule | null = null;
       for (const rule of rules) {
