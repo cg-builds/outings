@@ -33,3 +33,7 @@ share/
 
 # Local tool config with machine paths.
 opencode.json
+
+# Local work log (kept on disk, not published).
+docs/STATUS.md
+docs/status-archive.md
