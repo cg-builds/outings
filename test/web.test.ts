@@ -156,7 +156,8 @@ describe("web app", () => {
     });
     await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
     port = (server.address() as AddressInfo).port;
-    origin = `http://localhost:${port}`;
+    // The server listens on 127.0.0.1; "localhost" may try ::1 first and time out under load.
+    origin = `http://127.0.0.1:${port}`;
   });
 
   afterEach(() => {
