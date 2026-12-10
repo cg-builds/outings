@@ -86,17 +86,33 @@ is explained in [config/settings.example.yaml](../config/settings.example.yaml).
 Sources live in `%APPDATA%\Outings\sources.yaml`. Outings prefers generic readers, so most places
 need no code:
 
-| Adapter      | Reads                                                                   |
-| ------------ | ----------------------------------------------------------------------- |
-| `ics`        | any iCal feed (most library and town calendars offer one)               |
-| `tec-rest`   | any WordPress site running The Events Calendar                          |
-| `dutchess`   | the Destination Dutchess tourism calendar                               |
-| `llm-page`   | an events page with no feed, read by a local model (see below)          |
-| `newsletter` | event newsletters in a Gmail label, read over IMAP with an app password |
+| Adapter           | Reads                                                                   |
+| ----------------- | ----------------------------------------------------------------------- |
+| `ics`             | any iCal feed (most library and town calendars offer one)               |
+| `tec-rest`        | any WordPress site running The Events Calendar                          |
+| `dutchess`        | the Destination Dutchess tourism calendar                               |
+| `llm-page`        | an events page with no feed, read by a local model (see below)          |
+| `newsletter`      | event newsletters in a Gmail label, read over IMAP with an app password |
+| `jsonld`          | any page that marks its events up with schema.org (many CMS calendars)  |
+| `assabet`         | Assabet Interactive library calendars (Red Hook, Pleasant Valley)       |
+| `libcal`          | Springshare LibCal calendars, through their public iCal export          |
+| `engaged-patrons` | Engaged Patrons library calendars (Starr, Tivoli)                       |
+| `librarymarket`   | LibraryMarket calendars (librarycalendar.com), list pages only          |
+| `squarespace`     | Squarespace event pages (Locust Grove)                                  |
+| `nys-parks`       | parks.ny.gov events, filtered by region and park                        |
+| `nps`             | National Park Service events API (free key, saved as a secret)          |
+| `eventbrite`      | chosen Eventbrite organizers (private token, saved as a secret)         |
+
+Not sure which one a site needs? `npm run detect -- https://some-library.org` looks at the page
+and prints a block to paste into `sources.yaml`. Keys go in with
+`npm run secret -- set api:nps` (pasted, never typed on the command line, never in a file in the
+repo). Big regional calendars can set `kid_filter: true`. The full list of sources tried near Hyde
+Park, and the newsletters worth subscribing to, is in [sources.md](sources.md).
 
 It is a polite guest: a named user agent, at most one request per second per site, robots.txt
-respected, and responses cached so unchanged pages aren't downloaded again. One source failing
-never stops the others, and events that drop out of a feed are kept, not deleted.
+respected, and responses cached so unchanged pages aren't downloaded again. Failed requests are
+retried with a growing pause. One source failing, or hanging past its timeout, never stops the
+others, and events that drop out of a feed are kept, not deleted.
 
 **Packs** share sources between families. Only public web calendars go in a pack, never a mail
 account.

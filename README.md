@@ -44,8 +44,11 @@ A sync (`npm run sync`, or the daily Windows task running `catch-up`) loads `sou
 lock file, and runs each enabled source through its adapter. Adapters fetch through one polite HTTP
 client (named user agent, robots.txt, at most one request per second per host, ETag and
 Last-Modified with a disk cache) and return normalized events, which are validated with Zod and
-upserted. Events missing from a feed keep their row; a source whose count drops by half is flagged,
-not acted on. After the sources run, cross-source duplicates are grouped and venues are geocoded.
+upserted. Each source runs on its own with a timeout; the fetcher retries network errors, 429 and
+5xx with backoff, honours Crawl-delay and Retry-After, and serves a recent cached copy when a server
+stays down. Events missing from a feed keep their row; a source whose count drops by half or to zero
+is flagged, not acted on, and `npm run sources` (or the Setup tab) shows each source's last success,
+item count and last error. After the sources run, cross-source duplicates are grouped and venues are geocoded.
 
 The board (`npm run serve`, `http://localhost:4517`) ranks upcoming events for the chosen kid on
 every request: age fit from the birthday, an estimated drive from home, a nap check, an appeal score
@@ -56,7 +59,7 @@ The same ranking feeds the weekend planner, the weekly email, calendar exports a
 | ---- | ---------------- | -------------------------------------------------------------------------------- | ------------------------------- | -------------------------------------------- |
 | 1    | Config           | `src/config/load.ts`, `schema.ts`                                                | `sources.yaml`, `settings.yaml` | validated sources and settings               |
 | 2    | Polite fetch     | `src/fetch/polite.ts`, `robots.ts`                                               | URLs                            | response bodies, cached on disk              |
-| 3    | Adapters         | `src/adapters/` (`ics`, `tec-rest`, `dutchess`, `llm-page`, `newsletter`)        | feeds, JSON, HTML, mail         | normalized events with raw text kept         |
+| 3    | Adapters         | `src/adapters/` (14 adapters, see [docs/sources.md](docs/sources.md))            | feeds, JSON, HTML, mail         | normalized events with raw text kept         |
 | 4    | Local model      | `src/llm/extract.ts`, `ollama.ts`                                                | page or mail text, flyer image  | events, with ungrounded fields cleared       |
 | 5    | Store and health | `src/sync/run.ts`, `src/db/events.ts`                                            | events                          | `events`, `runs`, `source_runs` rows         |
 | 6    | Enrich           | `src/sync/enrich.ts`, `src/scoring/dedup.ts`, `src/geo/geocode.ts`               | upcoming events                 | duplicate groups, coordinates                |
@@ -178,6 +181,8 @@ More commands and a guide for families: [docs/USER-GUIDE.md](docs/USER-GUIDE.md)
 - [docs/architecture.md](docs/architecture.md): components, data model, entry points, trust
   boundaries.
 - [docs/USER-GUIDE.md](docs/USER-GUIDE.md): install, setup, sources, packs, privacy.
+- [docs/sources.md](docs/sources.md): every source, its adapter and its live status, plus
+  newsletters worth subscribing to.
 - [docs/SCHEMA.md](docs/SCHEMA.md): every table and field rule.
 - [docs/DESIGN.md](docs/DESIGN.md): the bulletin board design brief.
 - [docs/MILESTONES.md](docs/MILESTONES.md): the milestone plan.
