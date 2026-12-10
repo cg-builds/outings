@@ -30,3 +30,6 @@ logs/
 # Installer builds (tools/build-installer.ps1).
 dist/
 share/
+
+# Local tool config with machine paths.
+opencode.json

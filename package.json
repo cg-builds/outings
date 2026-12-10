@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Finds things to do with kids near you, from local library, museum and tourism calendars.",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=22.18"

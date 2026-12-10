@@ -62,6 +62,15 @@ npm run sync      # fetch every source
 npm run serve     # open http://localhost:4517
 ```
 
+For newsletters, flyers and pages without a feed, install [Ollama](https://ollama.com) and pull
+the default model (any model you set under `llm` in `settings.yaml` works):
+
+```powershell
+ollama pull qwen3.8:27b
+```
+
+Feed-based sources (the library and museum calendars) work without Ollama.
+
 If `npm install` fails with a node-gyp or Visual Studio error, run
 `npm install --ignore-scripts` (better-sqlite3 ships prebuilt binaries) or update npm with
 `npm install -g npm@11`.
@@ -177,3 +186,8 @@ TypeScript on Node with no build step, SQLite (better-sqlite3), Zod for config, 
 `node:http` server and a vanilla JavaScript page with self-hosted fonts. See
 [docs/DESIGN.md](docs/DESIGN.md), [docs/SCHEMA.md](docs/SCHEMA.md) and
 [docs/MILESTONES.md](docs/MILESTONES.md).
+
+## License
+
+[MIT](LICENSE). Fonts (Bowlby One, Courier Prime, Caveat) come from @fontsource under the
+SIL Open Font License.
