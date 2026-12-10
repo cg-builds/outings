@@ -5,6 +5,7 @@ import { icsFileName } from "../calendar/ics.ts";
 import { ConfigError, loadConfig } from "../config/load.ts";
 import { applyImport, exportPack, parsePack, planImport } from "../config/packs.ts";
 import { applySetup, readSetup, setupSchema } from "../config/setup.ts";
+import { localDate } from "../events/time.ts";
 import {
   deleteEntry,
   JournalError,
@@ -14,6 +15,7 @@ import {
   savePhoto,
 } from "../family/journal.ts";
 import { SecretError } from "../mail/secrets.ts";
+import { sourceHealth } from "../sync/health.ts";
 import {
   type ApiContext,
   bulkIcs,
@@ -177,6 +179,11 @@ export async function handle(
     send(res, 200, ics.body, "text/calendar; charset=utf-8", {
       "Content-Disposition": `attachment; filename="${going ? "outings-going" : "outings-picks"}.ics"`,
     });
+    return;
+  }
+  if (path === "/api/sources" && req.method === "GET") {
+    const today = localDate(new Date(), ctx.settings.timezone);
+    json(res, 200, { sources: sourceHealth(ctx.db, today) });
     return;
   }
   if (path === "/api/now" && req.method === "GET") {

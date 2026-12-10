@@ -1,7 +1,13 @@
 import { readFileSync } from "node:fs";
 import { Duplex } from "node:stream";
 import { describe, expect, it } from "vitest";
-import { newsletterAdapter, parseMailboxUrl } from "../src/adapters/newsletter.ts";
+import {
+  cleanSubject,
+  newsletterAdapter,
+  parseMailboxUrl,
+  senderAddress,
+  senderAllowed,
+} from "../src/adapters/newsletter.ts";
 import type { AdapterContext } from "../src/adapters/types.ts";
 import { settingsSchema, sourceSchema } from "../src/config/schema.ts";
 import type { ChatOptions, ChatResult, LlmClient } from "../src/llm/ollama.ts";
@@ -234,6 +240,25 @@ describe("newsletter adapter", () => {
     expect(craft?.age_text).toBeNull();
     expect(out.notes.some((n) => n.includes("cleared"))).toBe(true);
     expect(server?.commands.some((c) => c.includes("LOGOUT"))).toBe(true);
+  });
+
+  it("reads only listed senders, plus mail the family forwards", async () => {
+    expect(senderAddress("Macaroni KID <News@MacaroniKid.com>")).toBe("news@macaronikid.com");
+    const list = ["macaronikid.com", "editor@hvparent.com"];
+    expect(senderAllowed("Macaroni KID <news@macaronikid.com>", list, "family@example.com")).toBe(
+      true,
+    );
+    expect(senderAllowed("x@hydepark.macaronikid.com", list, "family@example.com")).toBe(true);
+    expect(senderAllowed("editor@hvparent.com", list, "family@example.com")).toBe(true);
+    expect(senderAllowed("ads@hvparent.com", list, "family@example.com")).toBe(false);
+    expect(senderAllowed("Me <Family@Example.com>", list, "family@example.com")).toBe(true);
+    expect(senderAllowed("anyone@x.test", [], "family@example.com")).toBe(true);
+    expect(cleanSubject("Fwd: FW: Storytime at the farm")).toBe("Storytime at the farm");
+
+    const adapter = newsletterAdapter(async () => new ImapClient(new FakeImapServer(EML)));
+    const blocked = await adapter(ctx({ source: { ...source, senders: ["macaronikid.com"] } }));
+    expect(blocked.events).toHaveLength(0);
+    expect(blocked.notes).toContain("skipped 2 messages from senders not on the list");
   });
 
   it("fails clearly without a saved password, before connecting", async () => {

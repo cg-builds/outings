@@ -27,7 +27,9 @@
     "digest": "node src/cli.ts digest",
     "export-ics": "node src/cli.ts export-ics",
     "demo": "node src/cli.ts demo",
-    "pack": "node src/cli.ts pack"
+    "pack": "node src/cli.ts pack",
+    "detect": "node src/cli.ts detect",
+    "secret": "node src/cli.ts secret"
   },
   "dependencies": {
     "@fontsource/bowlby-one": "^5.3.1",

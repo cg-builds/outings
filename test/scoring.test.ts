@@ -20,7 +20,7 @@ import {
   OUT_OF_RANGE,
   requiredScore,
 } from "../src/scoring/score.ts";
-import { titleTokens } from "../src/scoring/text.ts";
+import { dice, titleTokens } from "../src/scoring/text.ts";
 import { makeSource } from "./helpers.ts";
 
 const TZ = "America/New_York";
@@ -218,6 +218,65 @@ describe("dedup", () => {
       starts_at: "2027-01-01",
     });
     expect(sameEvent(closedA, closedB, TZ)).toBe(false);
+  });
+
+  it("matches spelling and spacing slips between sources, but not different shows", () => {
+    const tourism = cand({
+      id: 7,
+      source_id: "tourism",
+      title: "A Gilded Age Christmas at Staatsburgh",
+      starts_at: "2026-12-20",
+    });
+    const parks = cand({
+      id: 8,
+      source_id: "nys-parks",
+      title: "A Guilded Age Christmass",
+      starts_at: "2026-12-20T15:00:00.000Z",
+      venue_name: "Staatsburgh State Historic Site",
+    });
+    expect(sameEvent(tourism, parks, TZ)).toBe(true);
+    const libA = cand({
+      id: 9,
+      source_id: "lib-a",
+      title: "Toddler Storytime",
+      venue_name: "Starr Library",
+    });
+    const libB = cand({
+      id: 10,
+      source_id: "newsletter",
+      title: "Toddler Story Time",
+      venue_name: "Starr Library",
+    });
+    expect(sameEvent(libA, libB, TZ)).toBe(true);
+    const other = cand({
+      id: 11,
+      source_id: "newsletter",
+      title: "Teen Movie Night",
+      venue_name: "Starr Library",
+    });
+    expect(sameEvent(libA, other, TZ)).toBe(false);
+    expect(dice("storytime", "storytime")).toBe(1);
+    expect(dice("abc", "xyz")).toBe(0);
+  });
+
+  it("prefers the richest copy among scraped listings", () => {
+    const thin = cand({
+      id: 12,
+      source_id: "newsletter",
+      title: "Gingerbread Craft",
+      extraction_method: "llm",
+      filled: 2,
+    });
+    const rich = cand({
+      id: 13,
+      source_id: "parks",
+      title: "Gingerbread Craft!",
+      extraction_method: "html",
+      filled: 7,
+    });
+    const groups = findDuplicates([thin, rich], TZ);
+    expect(groups.get(12)).toBe(13);
+    expect(groups.get(13)).toBe(13);
   });
 
   it("shows the feed copy over the scraped one", () => {

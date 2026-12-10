@@ -1,7 +1,7 @@
 import type { Db } from "../db/index.ts";
 import { localDate } from "../events/time.ts";
 import { isClosure } from "./score.ts";
-import { jaccard, titleTokens, words } from "./text.ts";
+import { dice, jaccard, titleTokens, words } from "./text.ts";
 
 export interface DedupCandidate {
   id: number;
@@ -19,6 +19,9 @@ export interface DedupCandidate {
 const MAX_START_GAP_MS = 30 * 60 * 1000;
 const TITLE_MATCH = 0.5;
 const TITLE_MATCH_SAME_VENUE = 0.3;
+/** Letter pair similarity of the titles with spaces removed, for spelling and spacing slips. */
+const FUZZY_MATCH = 0.85;
+const FUZZY_MATCH_SAME_VENUE = 0.7;
 
 function startMs(e: DedupCandidate): number | null {
   return e.starts_at.includes("T") ? Date.parse(e.starts_at) : null;
@@ -39,12 +42,18 @@ export function sameEvent(a: DedupCandidate, b: DedupCandidate, timeZone: string
     if (day(a, aMs) !== day(b, bMs)) return false;
   }
   const venueWords = new Set([...words(a.venue_name ?? ""), ...words(b.venue_name ?? "")]);
-  const similarity = jaccard(titleTokens(a.title, venueWords), titleTokens(b.title, venueWords));
+  const tokensA = titleTokens(a.title, venueWords);
+  const tokensB = titleTokens(b.title, venueWords);
+  const similarity = jaccard(tokensA, tokensB);
   if (similarity >= TITLE_MATCH) return true;
   const venueA = new Set(words(a.venue_name ?? ""));
   const venueB = new Set(words(b.venue_name ?? ""));
   const sameVenue = venueA.size > 0 && jaccard(venueA, venueB) >= 0.5;
-  return sameVenue && similarity >= TITLE_MATCH_SAME_VENUE;
+  if (sameVenue && similarity >= TITLE_MATCH_SAME_VENUE) return true;
+  const fuzzy = dice([...tokensA].sort().join(""), [...tokensB].sort().join(""));
+  const compact = dice([...tokensA].join(""), [...tokensB].join(""));
+  const best = Math.max(fuzzy, compact);
+  return best >= FUZZY_MATCH || (sameVenue && best >= FUZZY_MATCH_SAME_VENUE);
 }
 
 /** Feed data beats scraped pages; then the copy with more fields filled; then the lower id. */
@@ -102,7 +111,9 @@ export function dedupeUpcoming(db: Db, today: string, timeZone: string): number 
     .prepare(
       `SELECT id, source_id, title, starts_at, venue_name, town, extraction_method,
         (description IS NOT NULL) + (cost_text IS NOT NULL) + (age_text IS NOT NULL)
-          + (address IS NOT NULL) + (ends_at IS NOT NULL) + (image_url IS NOT NULL) AS filled
+          + (address IS NOT NULL) + (ends_at IS NOT NULL) + (image_url IS NOT NULL)
+          + (venue_name IS NOT NULL) + (age_min_months IS NOT NULL) + (registration IS NOT NULL)
+          + (source_url IS NOT NULL) + (lat IS NOT NULL) AS filled
        FROM events WHERE COALESCE(ends_at, starts_at) >= ?`,
     )
     .all(today) as DedupCandidate[];

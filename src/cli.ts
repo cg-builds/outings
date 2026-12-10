@@ -24,7 +24,7 @@ import { type ItemRun, markdownTable, runModel, score } from "./llm/evaluate.ts"
 import { type ExtractResult, extractEvents, extractFromImage } from "./llm/extract.ts";
 import { Ollama } from "./llm/ollama.ts";
 import { parseMessage } from "./mail/mime.ts";
-import { getSecret } from "./mail/secrets.ts";
+import { getSecret, setSecret } from "./mail/secrets.ts";
 import { resolvePaths } from "./paths.ts";
 import { buildWeek, type Week } from "./planner/week.ts";
 import { clock } from "./planner/weekend.ts";
@@ -37,6 +37,7 @@ import {
 } from "./schedule/windows.ts";
 import { type RankedEvent, rankUpcoming } from "./scoring/rank.ts";
 import { ageInMonths } from "./scoring/score.ts";
+import { detectSources, suggestionYaml } from "./sources/detect.ts";
 import { enrichUpcoming } from "./sync/enrich.ts";
 import { isSyncDue, lastGoodRunAt, sourceHealth } from "./sync/health.ts";
 import { acquireLock, LockHeldError } from "./sync/lock.ts";
@@ -58,7 +59,9 @@ const USAGE = `Usage:
                                                        share or add public calendars
   outings demo [--town "Hyde Park, NY"]                 build demo/index.html, a read-only snapshot
   outings extract --url URL | --file PATH              try the local LLM on a page, email or flyer
-  outings eval build | run --models a,b | report       LLM extraction eval`;
+  outings eval build | run --models a,b | report       LLM extraction eval
+  outings detect URL                                   which adapter can read a site's calendar
+  outings secret set NAME | status NAME                save an API key (read from stdin), e.g. api:nps`;
 
 const paths = resolvePaths();
 
@@ -655,6 +658,73 @@ function pack(args: string[]): number {
   return 2;
 }
 
+/** Suggests sources.yaml entries for a page, through the polite fetcher. */
+async function detect(args: string[]): Promise<number> {
+  const url = args[0];
+  if (!url || !/^https?:\/\//.test(url)) {
+    console.log("Usage: outings detect https://example.org/events");
+    return 2;
+  }
+  const config = loadConfig(paths.configDir);
+  const fetcher = new PoliteFetcher({
+    cacheDir: paths.cacheDir,
+    minIntervalMs: config.settings.request_interval_ms,
+  });
+  const found = await detectSources(fetcher, url);
+  if (found.length === 0) {
+    console.log("No calendar format found. The llm-page adapter can still read a plain page.");
+    return 1;
+  }
+  const host = new URL(url).hostname.replace(/^www\./, "");
+  const id = host.split(".")[0]?.replace(/[^a-z0-9-]/g, "") || "new-source";
+  console.log(`Found ${found.length}. Paste one into sources.yaml and set its name:\n`);
+  for (const s of found) {
+    console.log(`# ${s.why}`);
+    console.log(suggestionYaml(s, id, host));
+    console.log("");
+  }
+  return 0;
+}
+
+const SECRET_NAME = /^(api|imap|smtp):[a-z0-9-]+$/;
+
+/** Saves a key with DPAPI. The value comes from stdin so it never sits in shell history. */
+async function secret(args: string[]): Promise<number> {
+  const [action, name] = args;
+  if ((action !== "set" && action !== "status") || !name || !SECRET_NAME.test(name)) {
+    console.log("Usage: outings secret set api:nps   (then paste the key and press Enter)");
+    console.log("       outings secret status api:nps");
+    return 2;
+  }
+  if (action === "status") {
+    console.log(getSecret(paths.configDir, name) ? `${name} is saved.` : `${name} is not saved.`);
+    return 0;
+  }
+  process.stdout.write(`Paste the value for ${name}, then press Enter: `);
+  const value = await new Promise<string>((resolve) => {
+    let text = "";
+    process.stdin.setEncoding("utf8");
+    process.stdin.on("data", (chunk) => {
+      text += chunk;
+      if (text.includes("\n")) {
+        process.stdin.pause();
+        resolve(text);
+      }
+    });
+    process.stdin.on("end", () => resolve(text));
+  });
+  const trimmed = value.trim();
+  if (trimmed.length < 8 || /\s/.test(trimmed)) {
+    console.log("\nThat doesn't look like a key; nothing saved.");
+    return 2;
+  }
+  setSecret(paths.configDir, name, trimmed);
+  console.log(
+    `\nSaved ${name} in ${join(paths.configDir, "secrets.json")}, protected for this Windows user.`,
+  );
+  return 0;
+}
+
 async function main(argv: string[]): Promise<number> {
   const [command, ...rest] = argv;
   switch (command) {
@@ -684,6 +754,10 @@ async function main(argv: string[]): Promise<number> {
       return demo(rest);
     case "pack":
       return pack(rest);
+    case "detect":
+      return detect(rest);
+    case "secret":
+      return secret(rest);
     default:
       console.log(USAGE);
       return command ? 2 : 0;

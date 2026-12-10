@@ -1492,7 +1492,49 @@ function packStep() {
     ),
     error,
     result,
+    sourceHealthList(),
   );
+}
+
+/** How each calendar did on its last sync, so a quiet or broken one is easy to spot. */
+function sourceHealthList() {
+  const list = h("ul", { className: "pack-plan source-health" });
+  const box = h(
+    "div",
+    {},
+    h("p", { className: "setup-label" }, "How each calendar did last time"),
+    list,
+  );
+  api("/api/sources")
+    .then(({ sources }) => {
+      if (!sources.length) {
+        list.replaceChildren(h("li", { className: "setup-hint" }, "No sync has run yet."));
+        return;
+      }
+      list.replaceChildren(
+        ...sources.map((s) => {
+          const word = !s.enabled
+            ? "off"
+            : s.lastStatus === null
+              ? "not run yet"
+              : s.lastStatus === "ok"
+                ? "fine"
+                : s.lastStatus === "warning"
+                  ? "needs a look"
+                  : "failed";
+          const good = s.lastGoodAt ? s.lastGoodAt.slice(0, 10) : "never";
+          return h(
+            "li",
+            { className: s.lastStatus === "ok" || !s.enabled ? "" : "setup-hint" },
+            `${s.name}: ${word}. Last good ${good}, found ${s.lastFound ?? "-"}, ${s.upcoming} upcoming.`,
+            s.lastMessage && s.lastStatus !== "ok" ? h("br") : "",
+            s.lastMessage && s.lastStatus !== "ok" ? s.lastMessage : "",
+          );
+        }),
+      );
+    })
+    .catch(() => list.replaceChildren(h("li", { className: "setup-hint" }, "Couldn't load.")));
+  return box;
 }
 
 async function loadSetup() {
