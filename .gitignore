@@ -37,3 +37,14 @@ opencode.json
 # Local work log (kept on disk, not published).
 docs/STATUS.md
 docs/status-archive.md
+
+# Local AI tooling (kept on disk, not part of the project)
+.claude/
+.cursor/
+.taste-skill/
+.impeccable/
+.ai-memory.toml
+opencode.json
+AGENTS.md
+CLAUDE.md
+PRODUCT.md
