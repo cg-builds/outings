@@ -64,9 +64,12 @@ if ($scripts.test) {
     } else { Write-Output "TESTS: ok $summary" }
 } else { Write-Output "TESTS: skipped (no test script in package.json)" }
 
-# Shared AI context: AGENTS.md, CLAUDE.md, docs\STATUS.md, .ai-memory.toml (added by C:\Projects\AI-Memory\rollout)
-& powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "handoff-check.ps1")
-if ($LASTEXITCODE -ne 0) { $failed = $true }
+# Optional local checks, run only when present
+$handoff = Join-Path $PSScriptRoot "handoff-check.ps1"
+if (Test-Path -LiteralPath $handoff) {
+    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $handoff
+    if ($LASTEXITCODE -ne 0) { $failed = $true }
+}
 
 if ($failed) { Write-Output "CHECK: FAIL"; exit 1 }
 Write-Output "CHECK: PASS"
