@@ -5,6 +5,7 @@ import type { Settings } from "../config/schema.ts";
 import type { Db } from "../db/index.ts";
 import type { Fetcher } from "../fetch/polite.ts";
 import type { LatLng } from "../geo/distance.ts";
+import { sourceHealth } from "../sync/health.ts";
 import {
   type ApiContext,
   type Card,
@@ -92,7 +93,7 @@ export async function buildDemo(options: DemoOptions): Promise<{ html: string; e
     cards[String(c.id)] = {
       ...full,
       going: false,
-      icsUrl: dataUri("text/calendar", toIcs([row], options.now)),
+      icsUrl: dataUri("text/calendar", maskEmails(toIcs([row], options.now))),
     };
   }
   const m = { ...meta(ctx), demo: true };
@@ -125,7 +126,7 @@ export async function buildDemo(options: DemoOptions): Promise<{ html: string; e
   // Answers the app's own API calls from the snapshot. "Right now" and "we're going" need the
   // live app, so they say so instead of pretending.
   const shim = `
-window.OUTINGS_DEMO = ${JSON.stringify(snapshot).replace(/</g, "\\u003c")};
+window.OUTINGS_DEMO = ${maskEmails(JSON.stringify(snapshot)).replace(/</g, "\\u003c")};
 (function () {
   const D = window.OUTINGS_DEMO;
   const reply = (body, status) => Promise.resolve(new Response(JSON.stringify(body), {
@@ -150,6 +151,7 @@ window.OUTINGS_DEMO = ${JSON.stringify(snapshot).replace(/</g, "\\u003c")};
   };
 })();`;
 
+  const panel = calendarsPanel(options.db, today, all.length);
   const note = `<p class="demo-note" role="note">A read-only demo built from real public listings on ${today}, ranked for a sample 3 year old with drive times from ${escapeHtml(options.townLabel)} town center. "Right now" and "We're going" need the app running at home.</p>`;
   let html = read("index.html")
     .replace(/<link rel="preconnect"[^>]*>\s*/g, "")
@@ -157,13 +159,13 @@ window.OUTINGS_DEMO = ${JSON.stringify(snapshot).replace(/</g, "\\u003c")};
     .replace(
       /<link rel="stylesheet" href="\/app\.css" \/>/,
       () =>
-        `<style>\n${css}\n#now-button{display:none!important}\n.exports{display:none}\n#tab-family,#tab-setup{display:none!important}\n.demo-note{margin:.5rem 0 0;font:700 .85rem/1.4 var(--type);color:#2b1d0e;background:#f3ead2;display:inline-block;padding:.35rem .6rem;box-shadow:0 1px 2px rgb(40 22 6/.25)}\n</style>`,
+        `<style>\n${css}\n#now-button{display:none!important}\n.exports{display:none}\n#tab-family,#tab-setup{display:none!important}\n.demo-note{margin:.5rem 0 0;font:700 .85rem/1.4 var(--type);color:#2b1d0e;background:#f3ead2;display:inline-block;padding:.35rem .6rem;box-shadow:0 1px 2px rgb(40 22 6/.25)}\n.demo-sources{margin:.4rem 0 0;max-width:62rem;font:400 .85rem/1.45 var(--type);color:#2b1d0e;background:#f3ead2;padding:.35rem .6rem;box-shadow:0 1px 2px rgb(40 22 6/.25)}\n.demo-sources summary{cursor:pointer;font-weight:700}\n.demo-sources ul{margin:.4rem 0 .2rem;padding-left:1.1rem}\n.demo-sources i{font-style:normal;opacity:.75}\n</style>`,
     )
     .replace(
       /<script src="\/app\.js" defer><\/script>/,
       () => `<script>${shim}</script>\n<script>\n${js}\n</script>`,
     )
-    .replace(/<\/header>/, () => `${note}</header>`);
+    .replace(/<\/header>/, () => `${note}${panel}</header>`);
   // Scripts run at the end of the document so the elements exist (the original used defer).
   const scripts = html.match(/<script>[\s\S]*?<\/script>\s*<script>[\s\S]*?<\/script>/)?.[0] ?? "";
   html = html.replace(scripts, "").replace("</body>", () => `${scripts}\n</body>`);
@@ -174,6 +176,83 @@ window.OUTINGS_DEMO = ${JSON.stringify(snapshot).replace(/</g, "\\u003c")};
   if (/https?:\/\/fonts\./.test(html) || /src="\//.test(html) || /url\("\//.test(html))
     throw new Error("demo still loads something from outside");
   return { html, events: all.length };
+}
+
+/** Plain words for each adapter, so the panel says what kind of calendar each one is. */
+const KIND: Record<string, string> = {
+  ics: "iCal feed",
+  "tec-rest": "The Events Calendar API",
+  dutchess: "Destination Dutchess calendar",
+  "llm-page": "plain page, read by a local model",
+  newsletter: "newsletters and forwarded posts, read by a local model",
+  jsonld: "schema.org events in a page",
+  assabet: "Assabet Interactive library calendar",
+  libcal: "LibCal library calendar",
+  "engaged-patrons": "Engaged Patrons library calendar",
+  librarymarket: "LibraryMarket library calendar",
+  squarespace: "Squarespace events page",
+  "nys-parks": "NY State Parks events",
+  nps: "National Park Service API",
+  eventbrite: "Eventbrite organizers",
+};
+
+/**
+ * The calendars behind the board and how each did on its last sync. Names, kinds and counts
+ * only: no addresses, mail accounts or keys, and messages that could name a person are left out.
+ */
+export function calendarsPanel(db: Db, today: string, shown: number): string {
+  const kinds = new Map(
+    (db.prepare("SELECT id, adapter FROM sources").all() as { id: string; adapter: string }[]).map(
+      (r) => [r.id, r.adapter],
+    ),
+  );
+  const merged = (
+    db
+      .prepare(
+        "SELECT COUNT(*) AS n FROM events WHERE dedup_group_id IS NOT NULL AND dedup_group_id != id AND COALESCE(ends_at, starts_at) >= ?",
+      )
+      .get(today) as { n: number }
+  ).n;
+  const health = sourceHealth(db, today);
+  const on = health.filter((s) => s.enabled);
+  const rows = health.map((s) => {
+    const word = !s.enabled
+      ? "off"
+      : s.lastStatus === null
+        ? "not run yet"
+        : s.lastStatus === "ok"
+          ? "fine"
+          : s.lastStatus === "warning"
+            ? "needs a look"
+            : "failed";
+    const why = !s.enabled ? offReason(kinds.get(s.id)) : safeMessage(s.lastMessage, s.lastStatus);
+    return `<li><b>${escapeHtml(s.name)}</b> <i>(${escapeHtml(KIND[kinds.get(s.id) ?? ""] ?? "calendar")})</i> ${word}${
+      s.enabled ? `, ${s.upcoming} upcoming` : ""
+    }${why ? `. ${escapeHtml(why)}` : ""}</li>`;
+  });
+  return `<details class="demo-sources"><summary>${on.length} calendars on, ${health.length - on.length} off. ${merged} duplicate listings merged into ${shown} events. How each calendar did</summary><ul>${rows.join("")}</ul></details>`;
+}
+
+function offReason(adapter: string | undefined): string {
+  if (adapter === "eventbrite") return "Waits for a private Eventbrite token.";
+  if (adapter === "newsletter") return "Waits for a mail account to read.";
+  return "Built and tested, turned off in this setup.";
+}
+
+function safeMessage(message: string | null, status: string | null): string | null {
+  if (!message || status === "ok" || message.includes("@")) return null;
+  return message.replace(/https?:\/\/\S+/g, "the site").slice(0, 120);
+}
+
+/**
+ * A public page should not hand out contact addresses, even ones a listing printed (some are a
+ * volunteer's own mail). The app at home keeps the full text; the demo says where to look.
+ */
+export function maskEmails(text: string): string {
+  return text.replace(
+    /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.(?:com|org|net|edu|gov|us|info|io|co)\b/g,
+    "(email in the source listing)",
+  );
 }
 
 function escapeHtml(text: string): string {
