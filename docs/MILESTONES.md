@@ -5,9 +5,8 @@ gives one.
 
 ## M0: Project setup
 
-Repo, README stub, AGENTS.md, CLAUDE.md, docs/STATUS.md handoff file, docs/MILESTONES.md,
-docs/DESIGN.md, a tools/check script (typecheck, lint, tests). The opencode-project-setup skill
-adds the shared AI context once the repo exists.
+Repo, README stub, docs/MILESTONES.md, docs/DESIGN.md and a tools/check script (typecheck, lint,
+tests).
 
 **Done when:** `npm run check` passes locally and in GitHub Actions on Windows, and the docs above
 exist. (Not in the brief; set in the approved plan.)
@@ -34,8 +33,7 @@ factor; later optional self-hosted routing), nap windows, a sliding "worth the d
 ## M3: Bulletin board UI
 
 Board view, post-it calendar view, full card on click, filters, "what can we do right now" (next 3
-hours, in range, respecting nap time). Built with the frontend design skill, then audited with the
-app design critique skill. Design rules in [DESIGN.md](DESIGN.md).
+hours, in range, respecting nap time). Design rules in [DESIGN.md](DESIGN.md).
 
 **Done when:** CG would show it to a friend.
 
@@ -62,4 +60,4 @@ data.
 ## M7: Ready to share
 
 Plain language setup wizard, source pack import and export, Windows installer, README, portfolio
-write-up. The codebase interviewer audit and Loom pitch skills cover the docs and the demo script.
+write-up.

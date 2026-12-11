@@ -111,7 +111,3 @@ catch-up hours, schedule time, request interval, home, kids (name, birthday, nap
 drive (max minutes, road factor, average speed), digest, geocoding, llm (url, model, vision
 model). `sources.yaml`: one entry per source with `id`, `name`, `adapter`, `url` and adapter
 options. Environment variables are listed in the [README](../README.md#quickstart).
-
-## Decisions
-
-Decisions are recorded as a dated table in a local work log (`docs/STATUS.md`, kept out of the repo).

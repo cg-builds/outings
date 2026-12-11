@@ -10,8 +10,7 @@ every event detail it shows comes from the source listing or is shown as missing
 [![Outings explainer: the board, a full event card, the calendar and the weekend planner](docs/media/outings-explainer-preview.webp)](docs/media/outings-explainer.mp4)
 
 **50-second explainer:** [docs/media/outings-explainer.mp4](docs/media/outings-explainer.mp4) (1920x1080, no
-sound, recorded from the demo below). A script for a narrated walkthrough is in
-[docs/LOOM_SCRIPT.md](docs/LOOM_SCRIPT.md).
+sound, recorded from the demo below).
 
 A read-only snapshot built from real listings (sample kid, drives from the Hyde Park town center)
 is at https://claude.ai/artifact/81wZmZvxP2hnANJtN9hkPS.
