@@ -15,6 +15,7 @@ import {
 import { settingsSchema } from "../src/config/schema.ts";
 import { syncSourcesTable, upsertEvents } from "../src/db/events.ts";
 import { type Db, openDb } from "../src/db/index.ts";
+import { calendarsPanel, maskEmails } from "../src/demo/build.ts";
 import { blankEvent, type EventInput } from "../src/events/model.ts";
 import { needsBooking } from "../src/scoring/score.ts";
 import { type ApiContext, listEvents, rightNow } from "../src/web/api.ts";
@@ -171,6 +172,40 @@ describe("web app", () => {
     expect(listEvents(ctx, { kid: null, days: 14, all: true }).map((c) => c.title)).toContain(
       "Teen Gaming",
     );
+  });
+
+  it("names the other calendars that list the same event", () => {
+    syncSourcesTable(
+      db,
+      [
+        makeSource({ id: "lib", adapter: "ics" }),
+        makeSource({ id: "county", adapter: "dutchess" }),
+      ],
+      "2026-12-01T00:00:00Z",
+    );
+    upsertEvents(
+      db,
+      "county",
+      [ev("Toddler Storytime", { age_text: "ages 2-3" })],
+      "2026-12-01T00:00:00Z",
+    );
+    const ids = db
+      .prepare("SELECT id, source_id FROM events WHERE title = 'Toddler Storytime' ORDER BY id")
+      .all() as {
+      id: number;
+      source_id: string;
+    }[];
+    const kept = ids.find((r) => r.source_id === "lib")?.id;
+    db.prepare("UPDATE events SET dedup_group_id = ? WHERE title = 'Toddler Storytime'").run(kept);
+    const card = listEvents(ctx, { kid: null, days: 14, all: true }).find((c) => c.id === kept);
+    const countyName = (
+      db.prepare("SELECT name FROM sources WHERE id = 'county'").get() as { name: string }
+    ).name;
+    expect(card?.alsoOn).toEqual([countyName]);
+    const other = listEvents(ctx, { kid: null, days: 14, all: true }).find(
+      (c) => c.title === "Teen Gaming",
+    );
+    expect(other?.alsoOn).toEqual([]);
   });
 
   it("finds what starts in the next three hours", () => {
@@ -359,5 +394,41 @@ describe("web app", () => {
     expect(allowedHost(undefined, 4517)).toBe(false);
     expect((await fetch(`${origin}/../package.json`)).status).toBe(404);
     expect((await fetch(`${origin}/api/nope`)).status).toBe(404);
+  });
+});
+
+describe("demo safety", () => {
+  it("masks contact emails but keeps image names", () => {
+    expect(maskEmails("Questions? Write jane.doe@aol.com or info@library.org.")).toBe(
+      "Questions? Write (email in the source listing) or (email in the source listing).",
+    );
+    expect(maskEmails("photo-@noon-cropped.jpg")).toBe("photo-@noon-cropped.jpg");
+  });
+
+  it("lists each calendar with its kind and health, and no addresses", () => {
+    const db = openDb(":memory:");
+    syncSourcesTable(
+      db,
+      [
+        makeSource({ id: "lib", adapter: "assabet", name: "Town Library" }),
+        makeSource({
+          id: "mail",
+          adapter: "newsletter",
+          name: "Newsletters",
+          url: "imaps://imap.example.org:993/Outings",
+          user: "family@example.org",
+          enabled: false,
+        }),
+      ],
+      "2026-12-01T00:00:00Z",
+    );
+    const html = calendarsPanel(db, "2026-12-09", 0);
+    expect(html).toContain("1 calendars on, 1 off");
+    expect(html).toContain(
+      "Town Library</b> <i>(Assabet Interactive library calendar)</i> not run yet",
+    );
+    expect(html).toContain("Newsletters</b>");
+    expect(html).toContain("Waits for a mail account to read.");
+    expect(html).not.toMatch(/https?:\/\//);
   });
 });

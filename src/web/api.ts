@@ -58,6 +58,8 @@ export interface Card {
   registrationOpensAt: string | null;
   registrationUrl: string | null;
   going: boolean;
+  /** Other calendars that list the same event (grouped by cross-source dedupe). */
+  alsoOn: string[];
   reasons: string[];
   /** First 220 characters; the full text comes with the full card. */
   summary: string | null;
@@ -102,10 +104,37 @@ function firstImports(db: Db): Map<string, number> {
   return new Map(rows.map((r) => [r.source_id, Date.parse(r.first)]));
 }
 
+/**
+ * For each kept copy of a duplicated event, the names of the other sources that list it. Only
+ * groups (dedup_group_id) found by dedupe count; the kept copy is the group id itself.
+ */
+function otherListings(db: Db): Map<number, string[]> {
+  const rows = db
+    .prepare(
+      `SELECT e.dedup_group_id AS g, s.name AS name FROM events e JOIN sources s ON s.id = e.source_id
+       JOIN events k ON k.id = e.dedup_group_id
+       WHERE e.dedup_group_id IS NOT NULL AND e.id != e.dedup_group_id AND e.source_id != k.source_id
+       ORDER BY s.name`,
+    )
+    .all() as { g: number; name: string }[];
+  const out = new Map<number, string[]>();
+  for (const r of rows) {
+    const list = out.get(r.g) ?? [];
+    if (!list.includes(r.name)) list.push(r.name);
+    out.set(r.g, list);
+  }
+  return out;
+}
+
 /** A grace period after the first import, so one slow first sync still counts as the import. */
 const FIRST_IMPORT_GRACE_MS = 12 * 60 * 60 * 1000;
 
-function toCard(r: RankedEvent, now: Date, imports: Map<string, number>): Card {
+function toCard(
+  r: RankedEvent,
+  now: Date,
+  imports: Map<string, number>,
+  also: Map<number, string[]> = new Map(),
+): Card {
   const e = r.event;
   const newSince = Math.max(
     now.getTime() - NEW_DAYS * 24 * 60 * 60 * 1000,
@@ -137,6 +166,7 @@ function toCard(r: RankedEvent, now: Date, imports: Map<string, number>): Card {
     registrationOpensAt: e.registration_opens_at,
     registrationUrl: e.registration_url,
     going: e.going === 1,
+    alsoOn: also.get(e.id) ?? [],
     reasons: r.reasons,
     summary: summarize(e.description),
   };
@@ -167,9 +197,10 @@ export function listEvents(ctx: ApiContext, q: ListQuery): Card[] {
     return end > now.getTime();
   });
   const imports = firstImports(ctx.db);
+  const also = otherListings(ctx.db);
   return live
     .filter((r) => q.all || r.recommended || r.event.going === 1)
-    .map((r) => toCard(r, now, imports));
+    .map((r) => toCard(r, now, imports, also));
 }
 
 /**
@@ -234,8 +265,9 @@ export function fullCard(ctx: ApiContext, id: number, kidName: string | null): F
     home: ctx.home,
   }).find((r) => r.event.id === id);
   const imports = firstImports(ctx.db);
+  const also = otherListings(ctx.db);
   const base: Card = ranked
-    ? toCard(ranked, now, imports)
+    ? toCard(ranked, now, imports, also)
     : toCard(
         {
           event: row,
@@ -252,6 +284,7 @@ export function fullCard(ctx: ApiContext, id: number, kidName: string | null): F
         },
         now,
         imports,
+        also,
       );
   return {
     ...base,
@@ -348,7 +381,8 @@ export async function weekView(ctx: ApiContext, kidName: string | null): Promise
     kid: pickKid(ctx.settings, kidName),
   });
   const imports = firstImports(ctx.db);
-  const card = (r: RankedEvent) => toCard(r, now, imports);
+  const also = otherListings(ctx.db);
+  const card = (r: RankedEvent) => toCard(r, now, imports, also);
   return {
     today: week.today,
     weatherNote: week.weatherNote,

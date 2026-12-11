@@ -151,6 +151,8 @@ function stampsFor(c) {
   if (c.napConflict) out.push({ text: "Nap clash", tone: "dark" });
   if (c.isNew) out.push({ text: "New this week", tone: "dark" });
   if (c.regular) out.push({ text: "A regular", tone: "blue" });
+  const seen = (c.alsoOn?.length ?? 0) + 1;
+  if (seen > 1) out.push({ text: `On ${seen} calendars`, tone: "" });
   return out;
 }
 
@@ -567,6 +569,7 @@ function renderFullCard(c) {
           "Not mentioned in the listing.",
         ),
         fact("From", c.source, ""),
+        c.alsoOn?.length ? fact("Also listed by", c.alsoOn.join(", "), "") : [],
       ),
       stampsFor(c).length
         ? h(
