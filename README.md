@@ -34,7 +34,7 @@ is at https://claude.ai/artifact/81wZmZvxP2hnANJtN9hkPS.
   `http://127.0.0.1:11434`, default model `qwen3.8:27b`) for pages without a feed, newsletters and
   flyer photos. Free public services: OpenStreetMap Nominatim (geocoding) and api.weather.gov
   (forecasts).
-- **Testing and tooling:** Vitest 5.1.2 (241 tests in 18 files, all passing), TypeScript 7.0.2
+- **Testing and tooling:** Vitest 5.1.2 (291 tests in 21 files, all passing), TypeScript 7.0.2
   (`tsc --noEmit`), Biome 2.6.10 (lint and format), `tools/check.mjs` running all three.
 
 ## Architecture and data flow
