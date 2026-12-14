@@ -32,6 +32,30 @@ function htmlPass(html: string): string | null {
   return text === "" ? null : text;
 }
 
+/**
+ * Decodes entities left in a one line field ("Miss Julie&#039;s Room" to "Miss Julie's Room").
+ * Text without an entity is only trimmed, so ordinary text never goes through the HTML parser.
+ */
+export function cleanLine(raw: string | null): string | null {
+  if (raw === null) return null;
+  const text = LEFTOVER_ENTITY.test(raw) ? decodeTitle(raw) : raw.replace(/\s+/g, " ").trim();
+  return text === "" ? null : text;
+}
+
+/** The one line fields every adapter fills. Decoded once here so no source can show "&amp;". */
+export function cleanEventText<T extends EventTextFields>(e: T): T {
+  return {
+    ...e,
+    title: cleanLine(e.title) ?? e.title,
+    venue_name: cleanLine(e.venue_name),
+    address: cleanLine(e.address),
+    town: cleanLine(e.town),
+    cost_text: cleanLine(e.cost_text),
+  };
+}
+
+type EventTextFields = Pick<EventInput, "title" | "venue_name" | "address" | "town" | "cost_text">;
+
 /** Decodes entities in a one line title ("Toddler &#038; Me" to "Toddler & Me"). */
 export function decodeTitle(raw: string): string {
   return (htmlToText(raw) ?? "").replace(/\s+/g, " ").trim();

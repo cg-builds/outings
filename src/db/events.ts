@@ -1,12 +1,41 @@
 import { createHash } from "node:crypto";
 import type { SourceConfig } from "../config/schema.ts";
 import type { EventInput } from "../events/model.ts";
+import { cleanLine } from "../events/text.ts";
 import type { Db } from "./index.ts";
 
 export interface UpsertCounts {
   inserted: number;
   updated: number;
   unchanged: number;
+}
+
+/**
+ * Decodes HTML entities saved by older versions ("Miss Julie&#039;s"), in place. Runs on every
+ * open; rows without "&" are skipped by SQLite, so after the first run it costs one scan.
+ */
+export function repairEntityText(db: Db): number {
+  const columns = ["title", "venue_name", "address", "town", "cost_text"] as const;
+  const where = columns.map((c) => `${c} LIKE '%&%;%'`).join(" OR ");
+  const rows = db.prepare(`SELECT id, ${columns.join(", ")} FROM events WHERE ${where}`).all() as ({
+    id: number;
+  } & Record<(typeof columns)[number], string | null>)[];
+  const update = db.prepare(
+    `UPDATE events SET ${columns.map((c) => `${c} = @${c}`).join(", ")} WHERE id = @id`,
+  );
+  let changed = 0;
+  db.transaction(() => {
+    for (const row of rows) {
+      const fixed = { ...row };
+      for (const c of columns) fixed[c] = cleanLine(row[c]);
+      fixed.title = fixed.title ?? row.title;
+      if (columns.some((c) => fixed[c] !== row[c])) {
+        update.run(fixed);
+        changed++;
+      }
+    }
+  })();
+  return changed;
 }
 
 const boolOrNull = (v: boolean | null) => (v === null ? null : v ? 1 : 0);

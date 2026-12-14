@@ -1,6 +1,7 @@
 import { mkdirSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import Database from "better-sqlite3";
+import { repairEntityText } from "./events.ts";
 
 export type Db = Database.Database;
 
@@ -18,6 +19,7 @@ export function openDb(file: string): Db {
   db.pragma("foreign_keys = ON");
   db.pragma("busy_timeout = 5000");
   migrate(db);
+  repairEntityText(db);
   return db;
 }
 

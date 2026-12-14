@@ -109,8 +109,11 @@ export function splitAddress(text: string): PlaceParts {
     .split(",")
     .map((p) => p.trim())
     .filter(Boolean);
-  let venue: string | null = null;
-  if (parts.length > 2 && parts[0] && !/\d/.test(parts[0])) venue = parts.shift() ?? null;
+  // Leading parts with no digits are names: "Miss Julie's Project Room, Pleasant Valley Library,
+  // 1584 Main St, ..." keeps both names as the venue and the address starts at the house number.
+  const names: string[] = [];
+  while (parts.length > 2 && parts[0] && !/\d/.test(parts[0])) names.push(parts.shift() ?? "");
+  const venue = names.length > 0 ? names.join(", ") : null;
   const stateIndex = parts.findIndex((p) => /^[A-Z]{2}(?:\s+\d{5}(?:-\d{4})?)?$/.test(p));
   const town = stateIndex > 0 ? (parts[stateIndex - 1] ?? null) : null;
   return { venue, address: parts.join(", ") || null, town };

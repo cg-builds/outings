@@ -5,6 +5,7 @@ import { countGone, syncSourcesTable, upsertEvents } from "../db/events.ts";
 import type { Db } from "../db/index.ts";
 import { looksKidFriendly } from "../events/kid-filter.ts";
 import { type EventInput, eventInputSchema } from "../events/model.ts";
+import { cleanEventText } from "../events/text.ts";
 import { localDate, windowEndDate } from "../events/time.ts";
 import { FetchError, type Fetcher, type GetOptions } from "../fetch/polite.ts";
 
@@ -147,7 +148,7 @@ async function runSource(
     for (const raw of output.events) {
       const parsed = eventInputSchema.safeParse(raw);
       if (parsed.success) {
-        const e = parsed.data;
+        const e = cleanEventText(parsed.data);
         if (source.kid_filter && !looksKidFriendly(e)) {
           notKidFriendly++;
           continue;

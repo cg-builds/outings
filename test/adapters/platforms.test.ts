@@ -56,6 +56,18 @@ describe("jsonld helpers", () => {
     });
   });
 
+  it("keeps a room and building out of the street address", () => {
+    expect(
+      splitAddress(
+        "Miss Julie's Project Room, Pleasant Valley Library, 1584 Main St, Pleasant Valley, NY, 12569",
+      ),
+    ).toEqual({
+      venue: "Miss Julie's Project Room, Pleasant Valley Library",
+      address: "1584 Main St, Pleasant Valley, NY, 12569",
+      town: "Pleasant Valley",
+    });
+  });
+
   it("finds events in @graph blocks and skips broken blocks", () => {
     const html = `<script type="application/ld+json">{"@graph":[{"@type":"WebPage"},{"@type":"ChildrensEvent","name":"A"}]}</script>
       <script type="application/ld+json">{ broken</script>`;

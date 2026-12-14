@@ -451,11 +451,31 @@ function fact(label, value, missing) {
   ];
 }
 
+/**
+ * What to search the map for. Room and building names ("Miss Julie's Project Room, Pleasant
+ * Valley Library") make map search miss, so the street address goes alone, from the house number
+ * on. Without one, the saved location, then the venue and town.
+ */
+function mapQuery(card) {
+  const parts = (card.address ?? "")
+    .split(",")
+    .map((p) => p.trim())
+    .filter(Boolean);
+  const street = parts.findIndex((p) => /^\d+[A-Za-z]?\s+\D/.test(p));
+  if (street >= 0) return parts.slice(street).join(", ");
+  if (typeof card.lat === "number" && typeof card.lng === "number") {
+    return `${card.lat.toFixed(6)},${card.lng.toFixed(6)}`;
+  }
+  return [card.venue, card.address, card.town].filter(Boolean).join(", ") || null;
+}
+
+/** Google Maps search link: no key, and on a phone it opens the Maps app with directions ready. */
 function mapLink(card) {
-  const where = [card.venue, card.address, card.town].filter(Boolean).join(", ");
-  if (!where) return null;
-  const url = new URL("https://www.openstreetmap.org/search");
-  url.searchParams.set("query", where);
+  const query = mapQuery(card);
+  if (!query) return null;
+  const url = new URL("https://www.google.com/maps/search/");
+  url.searchParams.set("api", "1");
+  url.searchParams.set("query", query);
   return url.toString();
 }
 

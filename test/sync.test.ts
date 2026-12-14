@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import type { Adapter } from "../src/adapters/types.ts";
 import { type AdapterName, adapterNames, settingsSchema } from "../src/config/schema.ts";
+import { repairEntityText } from "../src/db/events.ts";
 import { type Db, openDb } from "../src/db/index.ts";
 import { blankEvent, type EventInput } from "../src/events/model.ts";
 import { isSyncDue, lastGoodRunAt, sourceHealth } from "../src/sync/health.ts";
@@ -119,6 +120,56 @@ describe("runSync upsert", () => {
       categories: "[]",
       cost_type: "free",
     });
+  });
+});
+
+describe("entities in place text", () => {
+  const room = "Miss Julie&#039;s Project Room, Pleasant Valley Library";
+
+  it("decodes venue, address and title before saving", async () => {
+    const a = controllable();
+    a.state.events = [
+      {
+        ...ev("1", "Tea &amp;amp; Stories"),
+        venue_name: room,
+        address: "1584 Main St, Pleasant Valley, NY, 12569",
+        town: "Pleasant Valley",
+      },
+    ];
+    await runSync({
+      db,
+      sources: [sourceA],
+      settings,
+      fetcher,
+      trigger: "manual",
+      now,
+      adapters: adaptersWith(a.adapter),
+    });
+    expect(rows()[0]).toMatchObject({
+      title: "Tea & Stories",
+      venue_name: "Miss Julie's Project Room, Pleasant Valley Library",
+    });
+  });
+
+  it("repairs rows saved before the fix", async () => {
+    const a = controllable();
+    a.state.events = [ev("1")];
+    await runSync({
+      db,
+      sources: [sourceA],
+      settings,
+      fetcher,
+      trigger: "manual",
+      now,
+      adapters: adaptersWith(a.adapter),
+    });
+    db.prepare("UPDATE events SET venue_name = ?, address = ?").run(room, "1 A &amp; B St");
+    expect(repairEntityText(db)).toBe(1);
+    expect(rows()[0]).toMatchObject({
+      venue_name: "Miss Julie's Project Room, Pleasant Valley Library",
+      address: "1 A & B St",
+    });
+    expect(repairEntityText(db)).toBe(0);
   });
 });
 

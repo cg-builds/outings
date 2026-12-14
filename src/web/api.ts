@@ -68,6 +68,8 @@ export interface Card {
 export interface FullCard extends Card {
   description: string | null;
   address: string | null;
+  lat: number | null;
+  lng: number | null;
   imageUrl: string | null;
   googleCalendarUrl: string;
   icsUrl: string;
@@ -290,6 +292,8 @@ export function fullCard(ctx: ApiContext, id: number, kidName: string | null): F
     ...base,
     description: row.description,
     address: row.address,
+    lat: row.lat,
+    lng: row.lng,
     imageUrl: row.image_url,
     googleCalendarUrl: googleCalendarUrl(row),
     icsUrl: `/api/events/${id}/calendar.ics`,
