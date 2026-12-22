@@ -1,5 +1,7 @@
 # Outings
 
+**See it and try the demo:** [cg-builds.com/tools/outings](https://cg-builds.com/tools/outings/)
+
 Outings reads the public event calendars of local libraries, museums and tourism sites, stores
 them in SQLite on the family's own PC, and ranks them for one child by age fit, drive time, nap,
 meals and the family's past ratings. It runs with no accounts, API keys or paid services, and
