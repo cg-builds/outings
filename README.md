@@ -2,6 +2,8 @@
 
 **See it and try the demo:** [cg-builds.com/tools/outings](https://cg-builds.com/tools/outings/)
 
+**MCP server:** a read-only [MCP server](https://github.com/cg-builds/outings-mcp) lets a local model query these events. In its eval, qwen3:4b makes the right first tool call on 79 of 85 questions and on 36 of 50 held-out ones it was never tuned on.
+
 Outings reads the public event calendars of local libraries, museums and tourism sites, stores
 them in SQLite on the family's own PC, and ranks them for one child by age fit, drive time, nap,
 meals and the family's past ratings. It runs with no accounts, API keys or paid services, and
