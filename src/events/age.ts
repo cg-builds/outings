@@ -178,6 +178,24 @@ const NUMERIC_MATCHERS: Matcher[] = [
     [...text.matchAll(/(?<![$\d.])\b(18|21)\s*(?:\+|and over|and older|or older)(?!\d)/gi)].map(
       (m) => ({ min: Number(m[1]) * 12, max: null, text: m[0].trim() }),
     ),
+  // Anyone 50 and up, adults 55+, seniors 60 and older, people 65 or over: a grown-up cutoff
+  // stated for people rather than "ages". Only 18 and over counts as an adult cutoff here.
+  (text) =>
+    [
+      ...text.matchAll(
+        /\b(?:anyone|adults?|people|persons|those|individuals|folks|residents|participants|members|men|women|seniors?)\s+(?:(?:ages?|aged)\s+)?(\d{2})\s*(?:\+|and up|& up|and older|or older|and over|or over|years? and (?:up|older|over)|years? or older)/gi,
+      ),
+    ]
+      .filter((m) => Number(m[1]) >= 18)
+      .map((m) => ({ min: Number(m[1]) * 12, max: null, text: m[0].trim() })),
+  // Fit 50+, the 55+ crowd, 60 and up: the usual senior cutoffs on their own. Only when nothing
+  // like "vendors" or "items" follows, so "50+ vendors" stays a count.
+  (text) =>
+    [
+      ...text.matchAll(
+        /(?<![$\d.])\b(50|55|60|62|65)\s*(?:\+|and up|& up)(?=\s*(?:$|[.,;:!?)\]–—-]|adults?\b|crowd\b|community\b|only\b|years?\b|yrs?\b|seniors?\b|club\b|group\b|fitness\b|exercise\b|yoga\b|living\b|welcome\b|are welcome\b|is welcome\b))/gi,
+      ),
+    ].map((m) => ({ min: Number(m[1]) * 12, max: null, text: m[0].trim() })),
   // all ages, kids of all ages, all-ages
   (text) =>
     [...text.matchAll(/\b(?:(?:kids|guests|children|families)\s+of\s+)?all[\s-]ages\b/gi)].map(
@@ -185,8 +203,14 @@ const NUMERIC_MATCHERS: Matcher[] = [
     ),
 ];
 
-/** Words that name an age group without numbers. Used only when no numbers are given. */
-const KEYWORDS: { pattern: RegExp; min: number; max: number | null }[] = [
+/** Senior programs: 50 and up is the youngest cutoff libraries and towns use. */
+const SENIOR_MONTHS = 50 * 12;
+
+/**
+ * Words that name an age group without numbers. Used only when no numbers are given.
+ * titleOnly patterns are too loose for a description, where "$10 seniors" is a price list.
+ */
+const KEYWORDS: { pattern: RegExp; min: number; max: number | null; titleOnly?: boolean }[] = [
   { pattern: /\b(babies|baby|infants?|lapsit)\b/i, min: 0, max: 17 },
   { pattern: /\btoddlers?\b/i, min: 12, max: 35 },
   { pattern: /\b(pre-?k|preschool(?:ers?)?)\b/i, min: 36, max: 59 },
@@ -203,6 +227,24 @@ const KEYWORDS: { pattern: RegExp; min: number; max: number | null }[] = [
   { pattern: /\badults?\s+(only|book club|program|class|workshop)\b/i, min: 216, max: null },
   { pattern: /\b(?:for|just for)\s+adults\b/i, min: 216, max: null },
   { pattern: /^adult\b/i, min: 216, max: null },
+  // Senior Exercise, Seniors Lunch, Senior Center Bingo (but not high school seniors).
+  {
+    pattern: /(?<!high[\s-]school\s)\bseniors?\b(?!\s+(?:night|year|photos?|portraits?|class of|prom|dogs?|pets?)\b)/i,
+    min: SENIOR_MONTHS,
+    max: null,
+    titleOnly: true,
+  },
+  { pattern: /\bsenior\s+(?:citizens?|adults?)\b/i, min: SENIOR_MONTHS, max: null },
+  { pattern: /\bolder\s+adults?\b/i, min: SENIOR_MONTHS, max: null },
+  { pattern: /\b(?:retirees|aarp)\b/i, min: SENIOR_MONTHS, max: null },
+  // a group of energetic Seniors, a program for local seniors, open to all seniors
+  {
+    pattern:
+      /\b(?:for|of|to|calling all|attention)\s+(?:(?:our|all|local|active|independent|energetic|area|community)\s+){0,3}seniors\b/i,
+    min: SENIOR_MONTHS,
+    max: null,
+  },
+  { pattern: /\b(?:grown[\s-]?ups|adults)\s+only\b/i, min: 216, max: null },
 ];
 
 /** Library style categories, the coarsest signal. */
@@ -214,6 +256,9 @@ const CATEGORY_RANGES: Record<string, { min: number; max: number | null }> = {
   adult: { min: 216, max: null },
   adults: { min: 216, max: null },
   board: { min: 216, max: null },
+  senior: { min: SENIOR_MONTHS, max: null },
+  seniors: { min: SENIOR_MONTHS, max: null },
+  "older adults": { min: SENIOR_MONTHS, max: null },
 };
 
 function combine(ranges: Range[]): AgeInfo {
@@ -235,8 +280,9 @@ function numericRanges(text: string): Range[] {
   );
 }
 
-function keywordRange(text: string): Range | null {
+function keywordRange(text: string, isTitle: boolean): Range | null {
   for (const k of KEYWORDS) {
+    if (k.titleOnly && !isTitle) continue;
     const m = text.match(k.pattern);
     if (m) return { min: k.min, max: k.max, text: m[0] };
   }
@@ -256,8 +302,11 @@ export function extractAge(
     const ranges = numericRanges(text);
     if (ranges.length > 0) return combine(ranges);
   }
-  for (const text of [title, description ?? ""]) {
-    const range = keywordRange(text);
+  for (const [text, isTitle] of [
+    [title, true],
+    [description ?? "", false],
+  ] as const) {
+    const range = keywordRange(text, isTitle);
     if (range) return combine([range]);
   }
   const known = categories

@@ -152,3 +152,42 @@ describe("ages and grades written in the listing text", () => {
     });
   });
 });
+
+describe("grown-up and senior programs", () => {
+  it.each([
+    // Pleasant Valley Free Library, Dec 29 2026: both scored 45 with no age before.
+    [
+      "Senior Exercise",
+      "Join this group of energetic Seniors as they do low impact exercise. Anyone 50 and up is welcome to join; no sign-up is required!",
+      600,
+    ],
+    [
+      "Brain Games",
+      "Brain Games is a volunteer-run program for local independent senior adults. Activities include puzzles, memory building activities, and connecting with other seniors. No registration is required.",
+      600,
+    ],
+    ["Chair Yoga", "Gentle stretching for older adults.", 600],
+    ["Fit 50+", null, 600],
+    ["Tech Help", "Open to adults 55 and older.", 660],
+    ["Seniors Lunch Bunch", null, 600],
+    ["Movie Night", "Grown-ups only, sorry kids.", 216],
+  ])("%s is not for kids", (title, description, min) => {
+    const age = extractAge(title, description, []);
+    expect(age.age_min_months).toBe(min);
+    expect(age.age_max_months).toBeNull();
+  });
+
+  it("reads a Seniors category", () => {
+    expect(extractAge("Coffee Hour", null, ["Seniors"]).age_min_months).toBe(600);
+  });
+
+  it.each([
+    ["Family Concert", "$12 adults; $10 seniors; free for kids", null],
+    ["Craft Fair", "Tickets $10+ at the door, 50+ vendors", null],
+    ["High School Seniors Art Show", null, 168],
+    ["Toddler Time", "Toddlers and their grandparents or senior friends welcome", 12],
+  ])("%s keeps its kid reading", (title, description, min) => {
+    expect(extractAge(title, description, []).age_min_months).toBe(min);
+  });
+});
+

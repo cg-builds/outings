@@ -73,6 +73,8 @@ describe("looksKidFriendly", () => {
     expect(looksKidFriendly({ ...base, title: "Paula Poundstone" })).toBe(false);
     expect(looksKidFriendly({ ...base, title: "Family Wine Tasting" })).toBe(false);
     expect(looksKidFriendly({ ...base, title: "Comedy Night", age_min_months: 252 })).toBe(false);
+    expect(looksKidFriendly({ ...base, title: "Senior Exercise for families" })).toBe(false);
+    expect(looksKidFriendly({ ...base, title: "Bingo", age_min_months: 600 })).toBe(false);
   });
 });
 

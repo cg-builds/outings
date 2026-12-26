@@ -96,6 +96,17 @@ describe("booking words", () => {
     [{ registration: null, cost_text: "$29 tickets", description: null }, true],
     [{ registration: "required", cost_text: null, description: null }, true],
     [{ registration: null, cost_text: "Free", description: "Drop in any time." }, false],
+    [
+      { registration: null, cost_text: null, description: "Anyone welcome; no sign-up is required!" },
+      false,
+    ],
+    [{ registration: null, cost_text: null, description: "No registration is required." }, false],
+    [{ registration: null, cost_text: null, description: "Registration is not required." }, false],
+    [{ registration: null, cost_text: "No tickets needed", description: null }, false],
+    [
+      { registration: null, cost_text: null, description: "No fee. Registration is required." },
+      true,
+    ],
   ])("%o -> %s", (event, expected) => {
     expect(needsBooking(event)).toBe(expected);
   });

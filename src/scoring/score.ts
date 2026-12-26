@@ -189,9 +189,18 @@ export function eventDate(startsAt: string, timeZone: string): string {
 const BOOKING_WORDS =
   /\b(registration (is )?(required|recommended|needed|encouraged)|pre-?regist\w*|register(ing)? (ahead|online|at|by|here)|tickets?|rsvp|sign[- ]up)\b/i;
 
+/** "No registration is required", "no sign-up needed", "tickets are not required". */
+const NO_BOOKING =
+  /\b(?:no|without)\s+(?:advance\s+|pre-?)?(?:registration|sign[- ]?ups?|tickets?|rsvps?)(?:\s+(?:is|are))?(?:\s+(?:required|needed|necessary))?|\b(?:registration|sign[- ]?ups?|tickets?|rsvps?)\s+(?:is|are)\s+(?:not|never)\s+(?:required|needed|necessary)|\b(?:registration|sign[- ]?ups?|tickets?|rsvps?)\s+not\s+(?:required|needed|necessary)/gi;
+
+function saysBooking(text: string | null): boolean {
+  return BOOKING_WORDS.test((text ?? "").replace(NO_BOOKING, " "));
+}
+
 /**
  * True when the source says to book ahead: a registration field, or words like "registration
- * required", "tickets" or "RSVP" in the cost or description. Never assumed otherwise.
+ * required", "tickets" or "RSVP" in the cost or description. Never assumed otherwise, and
+ * "no registration is required" doesn't count.
  */
 export function needsBooking(event: {
   registration: string | null;
@@ -199,5 +208,5 @@ export function needsBooking(event: {
   description: string | null;
 }): boolean {
   if (event.registration === "required" || event.registration === "recommended") return true;
-  return BOOKING_WORDS.test(event.cost_text ?? "") || BOOKING_WORDS.test(event.description ?? "");
+  return saysBooking(event.cost_text) || saysBooking(event.description);
 }
